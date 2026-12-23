@@ -1,0 +1,583 @@
+# cancer-recog-apoptosis — run log
+# step          : rung30c_protenix
+# utc           : 20261223T194419Z
+# commit_short  : 88ea485
+# commit_full   : 88ea485f29e1370f0a0f3ababa0f2f8b49ab8a8b
+# branch        : main
+# python        : 3.13.18
+# platform      : Linux-6.6.159+-x86_64-with-glibc2.39
+#================================================================
+[run  ] start; timebox 6.0 h
+  [hb     0s] 0/16 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT | gpu=3 MiB
+[FAIL ] r30c_kras_g12d_odesign_seed123_bb1_MUT exit=1 in 9s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed123_bb1_WT exit=1 in 4s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed2024_bb1_MUT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed2024_bb1_WT exit=1 in 4s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed2024_bb7_MUT exit=1 in 4s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+  [hb    30s] 5/16 done | cur=r30c_kras_g12d_odesign_seed2024_bb7_WT | gpu=3 MiB
+[FAIL ] r30c_kras_g12d_odesign_seed2024_bb7_WT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed31337_bb1_MUT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed31337_bb1_WT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed31337_bb2_MUT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed31337_bb2_WT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed42_bb3_MUT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+  [hb    60s] 11/16 done | cur=r30c_kras_g12d_odesign_seed42_bb3_WT | gpu=3 MiB
+[FAIL ] r30c_kras_g12d_odesign_seed42_bb3_WT exit=1 in 4s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed42_bb4_MUT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed42_bb4_WT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed777_bb9_MUT exit=1 in 4s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[FAIL ] r30c_kras_g12d_odesign_seed777_bb9_WT exit=1 in 5s
+ages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 899, in predict
+    inference_jsons(
+    ~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<28 lines>...
+        nhmmer_n_cpu=nhmmer_n_cpu,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 505, in inference_jsons
+    runner = get_default_runner(
+        seeds=seeds,
+    ...<15 lines>...
+        kalign_binary_path=kalign_binary_path,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/runner/batch_inference.py", line 393, in get_default_runner
+    raise RuntimeError(
+    ...<6 lines>...
+    )
+RuntimeError: Kalign binary not found in system PATH. To install kalign, you can use one of the following methods:
+1. Using conda: conda install -c bioconda kalign
+2. Using apt (Ubuntu/Debian): apt-get install kalign
+3. Download from: https://github.com/TimoLassmann/kalign
+After installation, make sure the binary is accessible in PATH or provide kalign_binary_path.
+
+[CELL 3] scoring loop done
+[rank ] 0 folds harvested
+
+binder                              MUTiptm   WTiptm   d_iptm  MUTptm   WTptm
+-----------------------------------------------------------------------------
+
+[VERDICT] Protenix i_ptm >= 0.8 on MUT **and** MUT > WT: 0/0
+[VERDICT] This is the PROTENIX half. Co-certification needs AF2-IG too, which returned
+          0/8 (nothing bound either state). AnewFold v1 was run separately as a THIRD
+          oracle and is NOT a substitute for this one.
