@@ -7,3 +7,71 @@
 # python        : 3.13.18
 # platform      : Linux-6.6.159+-x86_64-with-glibc2.39
 #================================================================
+
+#================================================================
+# [RECONSTRUCTED 2026-12-23] The lines below are NOT an original tee.
+#
+# This run shipped with a header-only log: new_log() writes the header, but the
+# teeing is done by run_logged(), which tees a SUBPROCESS. Cell 2 did its work
+# IN-PROCESS, so every print() went to the Colab cell and nowhere else. Fixed for
+# future runs by runlog.tee_prints(), now wired into the notebook.
+#
+# Provenance of what follows: captured live from the Colab DOM by the session's
+# watcher process (polling stdout every 60 s) and replayed here with the watcher's
+# own wall-clock prefix stripped. The text is the cell's real stdout, verbatim.
+# It is COMPLETE for the scoring loop ([target] through [CELL 2] done) but does NOT
+# include Cell 1's setup output or Cell 3's ranking, which the watcher never sampled.
+# The authoritative data are the 8 per-binder JSONs and rung30c_summary.json here.
+#================================================================
+watcher start
+[GPU] GPU 0: Tesla T4 (UUID: GPU-aec2b4d8-0077-342e-2a09-45e79742b544)
+[repo] 021c4a0
+[work ] /content/drive/MyDrive/cancer-recon/rung30c_odesign_score
+[af2  ] downloading params once into Drive (~4 GB, a few minutes)...
+[af2  ] 15 param files ready
+[CELL 1] done — ColabDesign ready on GPU
+[target] MUT pep=VVVGADGVGK  WT pep=VVVGAGGVGK  hotspot=B6 (G->D at p6)
+[input ] 50 binder sequences in odesign_binders.fasta
+[input ] scoring top 8 by hotspot engagement (16 folds: MUT + WT each)
+[run   ] start; timebox 3.0 h -> 19:56
+[hb    30s] scored=0/8 gpu_mem=11301 MiB
+[hb    60s] scored=0/8 gpu_mem=11309 MiB
+[hb    90s] scored=0/8 gpu_mem=11331 MiB
+[hb   120s] scored=0/8 gpu_mem=11331 MiB
+[1/8] kras_g12d_odesign_seed2024_bb7: MUT pae=28.599 iptm=0.111 | WT pae=29.024 iptm=0.1185 | DISC pae=+0.425 iptm=-0.0075
+[hb   150s] scored=1/8 gpu_mem=11331 MiB
+[hb   180s] scored=1/8 gpu_mem=11331 MiB
+[hb   210s] scored=1/8 gpu_mem=11331 MiB
+[hb   240s] scored=1/8 gpu_mem=11331 MiB
+[2/8] kras_g12d_odesign_seed777_bb9: MUT pae=28.162 iptm=0.1458 | WT pae=28.721 iptm=0.1476 | DISC pae=+0.559 iptm=-0.0018
+[hb   270s] scored=2/8 gpu_mem=11331 MiB
+[hb   300s] scored=2/8 gpu_mem=11331 MiB
+[hb   330s] scored=2/8 gpu_mem=11331 MiB
+[hb   360s] scored=2/8 gpu_mem=11331 MiB
+[3/8] kras_g12d_odesign_seed31337_bb2: MUT pae=26.408 iptm=0.1818 | WT pae=27.166 iptm=0.1804 | DISC pae=+0.758 iptm=+0.0014
+[hb   390s] scored=3/8 gpu_mem=11331 MiB
+[hb   420s] scored=3/8 gpu_mem=11331 MiB
+[hb   450s] scored=3/8 gpu_mem=11331 MiB
+[hb   480s] scored=3/8 gpu_mem=11331 MiB
+[4/8] kras_g12d_odesign_seed123_bb1: MUT pae=27.044 iptm=0.1957 | WT pae=27.696 iptm=0.1934 | DISC pae=+0.652 iptm=+0.0023
+[hb   510s] scored=4/8 gpu_mem=11331 MiB
+[hb   540s] scored=4/8 gpu_mem=11331 MiB
+[hb   570s] scored=4/8 gpu_mem=11331 MiB
+[hb   600s] scored=4/8 gpu_mem=11331 MiB
+[5/8] kras_g12d_odesign_seed2024_bb1: MUT pae=27.481 iptm=0.148 | WT pae=27.968 iptm=0.1494 | DISC pae=+0.487 iptm=-0.0014
+[hb   630s] scored=5/8 gpu_mem=11331 MiB
+[hb   660s] scored=5/8 gpu_mem=11331 MiB
+[hb   690s] scored=5/8 gpu_mem=11331 MiB
+[hb   720s] scored=5/8 gpu_mem=11331 MiB
+[6/8] kras_g12d_odesign_seed42_bb4: MUT pae=28.518 iptm=0.1273 | WT pae=28.596 iptm=0.1317 | DISC pae=+0.078 iptm=-0.0044
+[hb   750s] scored=6/8 gpu_mem=11331 MiB
+[hb   781s] scored=6/8 gpu_mem=11331 MiB
+[hb   811s] scored=6/8 gpu_mem=11331 MiB
+[hb   841s] scored=6/8 gpu_mem=11331 MiB
+[7/8] kras_g12d_odesign_seed31337_bb1: MUT pae=28.466 iptm=0.1319 | WT pae=28.06 iptm=0.1589 | DISC pae=-0.406 iptm=-0.027
+[hb   871s] scored=7/8 gpu_mem=11331 MiB
+[hb   901s] scored=7/8 gpu_mem=11331 MiB
+[hb   931s] scored=7/8 gpu_mem=11331 MiB
+[hb   961s] scored=7/8 gpu_mem=11331 MiB
+[8/8] kras_g12d_odesign_seed42_bb3: MUT pae=28.759 iptm=0.1105 | WT pae=29.18 iptm=0.114 | DISC pae=+0.421 iptm=-0.0035
+[CELL 2] scoring loop done

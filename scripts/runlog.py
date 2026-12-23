@@ -27,6 +27,7 @@ import datetime
 import platform
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 
@@ -90,6 +91,51 @@ def new_log(step: str, repo_dir: str | Path = ".", logs_dir: str | Path | None =
     path.write_text("\n".join(header), encoding="utf-8")
     print(f"[runlog] writing -> {path}  (commit {short}{'+dirty' if dirty else ''})")
     return path
+
+
+def tee_prints(log_path: str | Path) -> "callable":
+    """Make every subsequent print() ALSO land in log_path. Returns an undo callable.
+
+    WHY THIS EXISTS: new_log() only writes the header; run_logged() does the teeing, but it
+    tees a SUBPROCESS. A notebook that does its work INLINE in the cell (no subprocess) gets
+    a header and nothing else -- which is exactly how RUNG-30c shipped a 377-byte log while
+    the real output went only to the Colab cell. Call this right after new_log() in any
+    in-process run.
+
+    Patches builtins.print, so the daemon heartbeat thread is captured too (rule 7 wants the
+    heartbeat visible in the record, not just on screen). Appends under a lock because the
+    heartbeat thread and the main loop both print. Never raises: a logging failure must not
+    kill a GPU run that has already burned an hour.
+    """
+    import builtins
+
+    log_path = Path(log_path)
+    real_print = builtins.print
+    lock = threading.Lock()
+
+    def tee_print(*args, **kwargs):
+        # Render once, then write to both sinks. The console half MUST go through _echo:
+        # a raw print() of a non-latin-1 char (checkmark, em-dash, a unicode traceback)
+        # raises UnicodeEncodeError on Windows cp1252 and would kill the run before the
+        # log write is even reached -- the selftest caught exactly that.
+        sep = kwargs.get("sep", " ")
+        end = kwargs.get("end", "\n")
+        text = sep.join(str(a) for a in args) + end
+        _echo(text)
+        try:
+            with lock:
+                # errors="replace": a unicode traceback must never abort the run
+                with open(log_path, "a", encoding="utf-8", errors="replace") as fh:
+                    fh.write(text)
+        except Exception:
+            pass
+
+    builtins.print = tee_print
+
+    def undo():
+        builtins.print = real_print
+
+    return undo
 
 
 def run_logged(cmd: list[str], log_path: str | Path, label: str | None = None) -> int:
