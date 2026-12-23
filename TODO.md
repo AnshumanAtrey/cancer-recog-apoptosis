@@ -75,6 +75,16 @@ Colab. Honest negatives are first-class. See `README.md` for the full hypothesis
       **Scope:** 50 binders × 2 states × 2 oracles = 200 folds — **start with the top-8 by hotspot engagement (32 folds)**
       to gauge, expand only if a discriminator surfaces. *Reuse:* the KRAS scoring path (`notebooks/binder_score_colab.ipynb`
       / `binder_specificity_*`) + `scripts/02` two-axis interface_metrics logic.
+      **✅ NOTEBOOK BUILT + LOCALLY VALIDATED (2026-12-23):** `notebooks/binder_score_r30c_colab.ipynb`.
+      Rule-7 gates passed on the laptop: AST-check clean; deps resolve (gemmi + ColabDesign v1.1.1, unpinned);
+      logic dry-run with `score()` mocked confirms CSV→FASTA join 50/50, top-8 == the pre-registered priority
+      order, and — the load-bearing check — the MUT and WT pMHCs differ at **position 6 ONLY**, so any MUT−WT
+      delta is attributable to the mutation. GPU-guard + 30 s heartbeat + Drive-resume + AF2-params Drive cache
+      + emits `rung30c_run_<UTC>_<sha>.zip` for `archive_colab_run.py`. **Runs the AF2-IG half (16 folds);
+      Protenix remains to be run on the same binder × {MUT,WT} set.**
+      **KEY FIX — why v2 never tested discrimination:** the KRAS-v2 scorer folded WT *only if* MUT passed
+      (pae≤10 ∧ plddt≥80). Nothing passed, so WT never ran — that gate is the reason the ledger records
+      "MUT-vs-WT never triggered" across 80 designs. R30c folds **both states unconditionally**.
       **Decision rule:** HIGH-MUT + LOW-WT dual-certified (Protenix **and** AF2-IG) = a discriminating binder = the
       breakthrough artifact. **0 dual-certified discriminators across all 50 = strong 2nd-generator confirmation** the
       external neoantigen binder is in-silico-bounded → recognition rests on the validated **internal key**
