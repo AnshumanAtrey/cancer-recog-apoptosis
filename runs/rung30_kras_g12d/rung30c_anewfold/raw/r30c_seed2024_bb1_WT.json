@@ -1,0 +1,160 @@
+{
+  "code": 200,
+  "total": 5,
+  "data": {
+    "id": "t-20261223183347-83e71687",
+    "task_name": "r30c_seed2024_bb1_WT",
+    "new_task_name": null,
+    "status": "Finished",
+    "progress": 1.0,
+    "created_at": "2026-12-23T18:33:47Z",
+    "finished_at": "2026-12-23T18:37:40Z",
+    "input": {
+      "useremail": "anshumanatrey@gmail.com",
+      "task_info": {
+        "name": "r30c_seed2024_bb1_WT",
+        "model_name": "auto",
+        "use_msa": true,
+        "use_template": true,
+        "sequences": [
+          {
+            "proteinChain": {
+              "sequence": "SHSMRYFYTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASQRMEPRAPWIEQEGPEYWDQETRNVKAQSQTDRVDLGTLRGYYNQSEDGSHTIQIMYGCDVGPDGRFLRGYRQDAYDGKDYIALNEDLRSWTAADMAAQITKRKWEAAHAAEQQRAYLEGRCVEWLRRYLENGKETLQRTD",
+              "count": 1
+            }
+          },
+          {
+            "proteinChain": {
+              "sequence": "VVVGAGGVGK",
+              "count": 1
+            }
+          },
+          {
+            "proteinChain": {
+              "sequence": "TTKGLARSGRKANSTFGAQLGLHMTTEMVQLTVAMEDIILKANSSVSLQVHVCGEPTRHQLEMIGRIRQLVAQNNANLRT",
+              "count": 1
+            }
+          }
+        ],
+        "covalent_bonds": [],
+        "constraint": {},
+        "N_sample": 5,
+        "N_cycle": 10,
+        "N_step": 200,
+        "model_seeds": [
+          42
+        ]
+      }
+    },
+    "note": "",
+    "ptm": 0.6959052681922913,
+    "iptm": 0.6426588892936707,
+    "error": null,
+    "chain_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "chains": [
+      {
+        "id": "A",
+        "length": 182
+      },
+      {
+        "id": "B",
+        "length": 10
+      },
+      {
+        "id": "C",
+        "length": 80
+      }
+    ],
+    "results": [
+      {
+        "id": "42-4",
+        "seed": 42,
+        "sample": 4,
+        "rank": 1,
+        "format": "cif",
+        "plddt": 78.09907531738281,
+        "ptm": 0.6960273385047913,
+        "iptm": 0.642796516418457,
+        "ranking_score": 0.6534426808357239,
+        "has_clash": false,
+        "num_recycles": 10,
+        "structure_url": "/api/infer/detail/cif?id=t-20261223183347-83e71687&seed=42&index=4",
+        "confidence_url": "/api/infer/detail/confidence?id=t-20261223183347-83e71687&seed=42&index=4",
+        "residue_confidence_url": "/api/infer/detail/residue-confidence?id=t-20261223183347-83e71687&seed=42&index=4"
+      },
+      {
+        "id": "42-1",
+        "seed": 42,
+        "sample": 1,
+        "rank": 2,
+        "format": "cif",
+        "plddt": 78.09852600097656,
+        "ptm": 0.696086585521698,
+        "iptm": 0.6427780985832214,
+        "ranking_score": 0.6534398198127747,
+        "has_clash": false,
+        "num_recycles": 10,
+        "structure_url": "/api/infer/detail/cif?id=t-20261223183347-83e71687&seed=42&index=1",
+        "confidence_url": "/api/infer/detail/confidence?id=t-20261223183347-83e71687&seed=42&index=1",
+        "residue_confidence_url": "/api/infer/detail/residue-confidence?id=t-20261223183347-83e71687&seed=42&index=1"
+      },
+      {
+        "id": "42-2",
+        "seed": 42,
+        "sample": 2,
+        "rank": 3,
+        "format": "cif",
+        "plddt": 78.1044921875,
+        "ptm": 0.6960911750793457,
+        "iptm": 0.6427595019340515,
+        "ranking_score": 0.6534258127212524,
+        "has_clash": false,
+        "num_recycles": 10,
+        "structure_url": "/api/infer/detail/cif?id=t-20261223183347-83e71687&seed=42&index=2",
+        "confidence_url": "/api/infer/detail/confidence?id=t-20261223183347-83e71687&seed=42&index=2",
+        "residue_confidence_url": "/api/infer/detail/residue-confidence?id=t-20261223183347-83e71687&seed=42&index=2"
+      },
+      {
+        "id": "42-0",
+        "seed": 42,
+        "sample": 0,
+        "rank": 4,
+        "format": "cif",
+        "plddt": 78.0936050415039,
+        "ptm": 0.6959052681922913,
+        "iptm": 0.6426588892936707,
+        "ranking_score": 0.6533082127571106,
+        "has_clash": false,
+        "num_recycles": 10,
+        "structure_url": "/api/infer/detail/cif?id=t-20261223183347-83e71687&seed=42&index=0",
+        "confidence_url": "/api/infer/detail/confidence?id=t-20261223183347-83e71687&seed=42&index=0",
+        "residue_confidence_url": "/api/infer/detail/residue-confidence?id=t-20261223183347-83e71687&seed=42&index=0"
+      },
+      {
+        "id": "42-3",
+        "seed": 42,
+        "sample": 3,
+        "rank": 5,
+        "format": "cif",
+        "plddt": 78.09632873535156,
+        "ptm": 0.695979654788971,
+        "iptm": 0.6426376700401306,
+        "ranking_score": 0.6533060669898987,
+        "has_clash": false,
+        "num_recycles": 10,
+        "structure_url": "/api/infer/detail/cif?id=t-20261223183347-83e71687&seed=42&index=3",
+        "confidence_url": "/api/infer/detail/confidence?id=t-20261223183347-83e71687&seed=42&index=3",
+        "residue_confidence_url": "/api/infer/detail/residue-confidence?id=t-20261223183347-83e71687&seed=42&index=3"
+      }
+    ],
+    "output": "/api/infer/detail/archive?id=t-20261223183347-83e71687",
+    "log": "/api/infer/detail/log?id=t-20261223183347-83e71687",
+    "owned": true,
+    "seed": 42,
+    "index": 0
+  }
+}
