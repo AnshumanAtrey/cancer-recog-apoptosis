@@ -67,8 +67,17 @@ Colab. Honest negatives are first-class. See `README.md` for the full hypothesis
       two non-binding poses. v2's gate (fold WT only if MUT passes) was removed, so WT numbers exist now.
       **Caveat that matters:** TOOLS.md records this ColabDesign no-multimer config under-calls binding →
       the Protenix half matters MORE, not less (AF3-class, proper multimer handling).
-      **⇒ NEXT: submit `runs/rung30_kras_g12d/rung30c_protenix/jobs/*.json` (16 three-chain jobs, staged +
-      guard-checked to differ at peptide p6 only) on protenix-server.com; record ptx_iptm; MUT−WT per binder.**
+      **⚠ protenix-server.com NOW REDIRECTS to Anew Labs' AnewFold server, where Protenix is NOT
+      selectable (menu: Auto / AnewFold v1 / AnewFold v1-Constraint). Do NOT file AnewFold output as
+      the Protenix half — that silently swaps the oracle.**
+      **✅ AnewFold run as a THIRD oracle (2026-12-24):** 4 complete MUT/WT pairs, MSA+templates on.
+      **The binder does not engage in either state** — C↔B 0.04–0.09, C↔A 0.08–0.16, against a
+      **built-in positive control A↔B (native pMHC) 0.91–0.95 in all 8 folds.** Not oracle blindness.
+      Full table: `runs/rung30_kras_g12d/rung30c_anewfold/RESULTS.md`. Quota is 10/24 h, 2 concurrent,
+      so 4 binders (seed31337_bb1, seed42_bb3, seed42_bb4, seed777_bb9) need the next window.
+      **⇒ NEXT: run `notebooks/protenix_r30c_colab.ipynb` (real Protenix, protenix_base_default_v1.0.0,
+      Apache-2.0 weights, no daily quota) for the formal co-certification half. Report CHAIN-PAIR
+      i_ptm, never the whole-complex average — the native A↔B interface inflates it to ~0.65.**
       🌐 Protenix webserver (protenix-server.com — Anshuman runs; see memory `pxdesign-protenix-tool`) + ⚡ AF2-IG (Colab).
       **Why:** ODesign made binders that DOCK on the G12D Asp — but "contacts the Asp" ≠ "reads the Asp": a binder can
       touch pos6 through backbone geometry and grip WT (Gly) just as hard. Discrimination is the bar that actually
