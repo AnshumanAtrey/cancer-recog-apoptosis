@@ -1,0 +1,23 @@
+{
+  "rung": "30c",
+  "purpose": "MUT-vs-WT discrimination, Protenix half of the dual-oracle bar",
+  "allele": "HLA-A*11:01",
+  "pep_mut": "VVVGADGVGK",
+  "pep_wt": "VVVGAGGVGK",
+  "mutated_position": 6,
+  "mhc_len": 182,
+  "n_binders": 8,
+  "n_jobs": 16,
+  "binders": [
+    "kras_g12d_odesign_seed2024_bb7",
+    "kras_g12d_odesign_seed777_bb9",
+    "kras_g12d_odesign_seed31337_bb2",
+    "kras_g12d_odesign_seed123_bb1",
+    "kras_g12d_odesign_seed2024_bb1",
+    "kras_g12d_odesign_seed42_bb4",
+    "kras_g12d_odesign_seed31337_bb1",
+    "kras_g12d_odesign_seed42_bb3"
+  ],
+  "scoring": "ptx_iptm per job; discrimination = MUT - WT per binder; a binder passes only if it ALSO passes on AF2-IG (see notebooks/binder_score_r30c_colab.ipynb)",
+  "note": "MSA paths intentionally omitted; the webserver computes them on submit."
+}
