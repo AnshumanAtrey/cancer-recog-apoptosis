@@ -1,0 +1,54 @@
+[GPU] GPU 0: Tesla T4 (UUID: GPU-1298e56e-ce0e-db70-df5d-e1160e359dce)
+Mounted at /content/drive
+[work ] /content/drive/MyDrive/cancer-recon/rung30c_protenix | drive: True
+[repo ] 1529c85
+[apt  ] installing kalign + hmmer ...
+[apt  ] exit 0 | kalign: /usr/bin/kalign | hmmsearch: /usr/bin/hmmsearch
+[pip  ] protenix CLI: /usr/local/bin/protenix
+[torch] 2.7.1+cu126 | cuda avail: True
+[torch] Tesla T4
+[cache] /content/drive/MyDrive/cancer-recon/rung30c_protenix/cache
+--- protenix pred --help (first 2500 chars) ---
+Usage: protenix pred [OPTIONS]
+
+  Run predictions with Protenix using various input formats.
+
+  Args:     input (str): Input JSON file or directory.     out_dir (str):
+  Output directory for results.     seeds (str): Comma-separated seeds.
+  cycle (int): Number of cycles.     step (int): Number of diffusion steps.
+  sample (int): Number of samples.     dtype (str): Data type.     model_name
+  (str): Model name.     use_msa (bool): Use MSA.     use_default_params
+  (bool): Use default parameters for the model.     trimul_kernel (str):
+  Kernel for triangle multiplicative.     triatt_kernel (str): Kernel for
+  triangle attention.     enable_cache (bool): Enable shared variables cache.
+  enable_fusion (bool): Enable efficient fusion.     enable_tf32 (bool):
+  Enable TF32.     msa_server_mode (str): MSA server mode.     use_template
+  (bool): Use templates.     use_rna_msa (bool): Use RNA MSA.
+  use_seeds_in_json (bool): Use seeds from JSON.     need_atom_confidence
+  (bool): Compute atom-level confidence scores.     kalign_binary_path
+  (Optional[str]): Path to kalign binary.     hmmsearch_binary_path
+  (Optional[str]): Path to hmmsearch binary.     hmmbuild_binary_path
+  (Optional[str]): Path to hmmbuild binary.     seqres_database_path
+  (Optional[str]): Path to sequence database.     nhmmer_binary_path
+  (Optional[str]): Path to nhmmer binary.     hmmalign_binary_path
+  (Optional[str]): Path to hmmalign binary.     hmmbuild_rna_binary_path
+  (Optional[str]): Path to RNA hmmbuild binary.     ntrna_database_path
+  (Optional[str]): NT-RNA database path.     rfam_database_path
+  (Optional[str]): Rfam database path.     rna_central_database_path
+  (Optional[str]): RNAcentral database path.     nhmmer_n_cpu (Optional[int]):
+  Number of CPUs for nhmmer.
+
+Options:
+  -i, --input TEXT                Input JSON file or directory.  [required]
+  -o, --out_dir TEXT              Output directory.  [default: ./output]
+  -s, --seeds TEXT                Seeds (comma-separated).  [default: 101]
+  -c, --cycle INTEGER             Pairformer cycle number.  [default: 10]
+  -p, --step INTEGER              Diffusion steps.  [default: 200]
+  -e, --sample INTEGER            Number of samples.  [default: 5]
+  -d, --dtype TEXT                Inference dtype.  [default: bf16]
+  -n, --model_name TEXT           Model checkpoint name.  [default:
+                                  protenix_base_default_v1.0.0]
+  --use_msa BOOLEAN               Whether to use MSA for inference.  [default:
+  
+[flags] {'--use_msa': True, '--use_template': True, '--use_default_params': True, '--use_rna_msa': True}
+[CELL 1] done

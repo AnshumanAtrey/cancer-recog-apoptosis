@@ -1,0 +1,103 @@
+POST-MORTEM PROBES - run interactively in the same Colab kernel AFTER Cell 4,
+before the runtime hit its max duration. Captured from the notebook DOM.
+
+########## [A] GPU / dtype sanity (is bf16 broken on this T4?)
+cc (7, 5)
+name Tesla T4
+bf16_supported True
+BF16 matmul nan? False
+FP32 matmul nan? False
+FP16 matmul nan? False
+
+########## [B] Are the predicted COORDINATES NaN, or only the confidences?
+CIF_EXISTS yes
+NAN_HITS 2159
+ATOM_LINES 2159
+ATOM N N   . SER A 1 1   . 1   SER A N   nan nan nan nan 1 1    1.0
+ATOM C CA  . SER A 1 1   . 1   SER A CA  nan nan nan nan 1 2    1.0
+ATOM C C   . SER A 1 1   . 1   SER A C   nan nan nan nan 1 3    1.0
+--- md5 of the 5 samples (identical => diffusion produced same output) ---
+      1 366459b879db125682113950030bd95f
+      1 4c4be74c2631094c79b1af3e416ee085
+      1 7daf08580443706cc8b8b578c1064a7d
+      1 e442f0f125e5c59638c93f8a38df9372
+      1 fcdd92240cb038d7ed9e7b0b2e0a7c0b
+--- processed MSA for chain 0 (the 182aa MHC) ---
+>query
+SHSMRYFYTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASQRMEPRAPWIEQEGPEYWDQETRNVKAQSQTDRVDLGTLRGYYNQSEDGSHTIQIMYGCDVGPDGRFLRGYRQDAYDGKDYIALNEDLRSWTAADMAAQITKRKWEAAHAAEQQRAYLEGRCVEWLRRYLENGKETLQRTD
+
+HMMSEARCH_SEQS 2323
+NONPAIR_SEQS 1
+PROBE3_END
+
+STDERR 
+
+########## [C] What landed on Drive vs local disk
+MARKERS 18
+CIF_COUNT 0
+SUM_COUNT 0
+CIFFILE
+CIF_NAN_LINES
+PROBE_END
+
+STDERR 
+
+--- /content preds ---
+/content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_2.cif
+/content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_0.cif
+/content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_3.cif
+/content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_4.cif
+/content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_1.cif
+CIF_TOTAL 256
+SUM_TOTAL 125
+CIFFILE /content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_2.cif
+CIF_NAN 2159
+ATOM N N   . SER A 1 1   . 1   SER A N   nan nan nan nan 1 1    1.0
+ATOM C CA  . SER A 1 1   . 1   SER A CA  nan nan nan nan 1 2    1.0
+SUMFILE /content/smoke_out/r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_0.json
+{
+    "plddt": NaN,
+    "gpde": NaN,
+    "ptm": NaN,
+    "iptm": NaN,
+    "chain_gpde": [
+        NaN,
+        NaN,
+        NaN
+    ],
+    "chain_pair_gpde": [
+        [
+            0.0,
+            NaN,
+            NaN
+        ],
+        [
+            NaN,
+            0.0,
+            NaN
+        ],
+        [
+            NaN,
+            NaN,
+            0.0
+        ]
+    ],
+    "chain_ptm": [
+  
+--- runlog warnings ---
+LOG /content/cancer-recog-apoptosis/runs/logs/rung30c_protenix_20261223T200348Z_1529c85.log
+  [hb   240s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=3 MiB
+  [hb   270s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=3 MiB
+  [hb   300s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=3 MiB
+  [hb   330s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=3 MiB
+  [hb   360s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=4199 MiB
+  [hb   390s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=4199 MiB
+  [hb   420s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=4201 MiB
+  [hb   450s] 1/18 done | cur=r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa | gpu=4201 MiB
+[2/18] r30c_kras_g12d_odesign_seed123_bb1_MUT-update-msa  ok in 234s  (5 json)
+seed123_bb1                             nan      nan      nan     nan     nan
+seed2024_bb1                            nan      nan      nan     nan     nan
+seed2024_bb7                            nan      nan      nan     nan     nan
+PROBE2_END
+
+STDERR 

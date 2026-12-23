@@ -1,0 +1,185 @@
+[input] 16 job files
+[smoke] r30c_kras_g12d_odesign_seed123_bb1_MUT.json
+[cmd  ] protenix pred -i /content/cancer-recog-apoptosis/runs/rung30_kras_g12d/rung30c_protenix/jobs/r30c_kras_g12d_odesign_seed123_bb1_MUT.json -o /content/smoke_out -n protenix_base_default_v1.0.0 -s 42 --use_template true --use_msa true --use_default_params true
+[smoke] exit=0 in 609s
+--- stdout tail ---
+99.6%
+[=============================-] 99.6%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.7%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.8%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 99.9%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[=============================-] 100.0%
+[==============================] 100.0%
+
+--- stderr tail ---
+2026-12-23 20:01:48,320 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:423] INFO protenix.data.template.template_utils: Fetching mmCIF for 6mqt from https://www.ebi.ac.uk/pdbe/entry-files/download/6mqt.cif
+2026-12-23 20:01:49,358 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:431] INFO protenix.data.template.template_utils: Cached mmCIF for 6mqt at /root/mmcif/6mqt.cif
+2026-12-23 20:01:50,581 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:423] INFO protenix.data.template.template_utils: Fetching mmCIF for 421p from https://www.ebi.ac.uk/pdbe/entry-files/download/421p.cif
+2026-12-23 20:01:51,231 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:431] INFO protenix.data.template.template_utils: Cached mmCIF for 421p at /root/mmcif/421p.cif
+2026-12-23 20:01:51,332 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_featurizer.py:715] INFO protenix.data.template.template_featurizer: Found 4 templates for sequence VVVGADGVGK
+2026-12-23 20:01:51,338 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:423] INFO protenix.data.template.template_utils: Fetching mmCIF for 6f7j from https://www.ebi.ac.uk/pdbe/entry-files/download/6f7j.cif
+2026-12-23 20:01:52,055 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:431] INFO protenix.data.template.template_utils: Cached mmCIF for 6f7j at /root/mmcif/6f7j.cif
+2026-12-23 20:01:52,214 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:423] INFO protenix.data.template.template_utils: Fetching mmCIF for 5ixh from https://www.ebi.ac.uk/pdbe/entry-files/download/5ixh.cif
+2026-12-23 20:01:53,040 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:431] INFO protenix.data.template.template_utils: Cached mmCIF for 5ixh at /root/mmcif/5ixh.cif
+2026-12-23 20:01:53,349 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:423] INFO protenix.data.template.template_utils: Fetching mmCIF for 2qz7 from https://www.ebi.ac.uk/pdbe/entry-files/download/2qz7.cif
+2026-12-23 20:01:54,032 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:431] INFO protenix.data.template.template_utils: Cached mmCIF for 2qz7 at /root/mmcif/2qz7.cif
+2026-12-23 20:01:54,170 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:423] INFO protenix.data.template.template_utils: Fetching mmCIF for 5hkj from https://www.ebi.ac.uk/pdbe/entry-files/download/5hkj.cif
+2026-12-23 20:01:55,019 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_utils.py:431] INFO protenix.data.template.template_utils: Cached mmCIF for 5hkj at /root/mmcif/5hkj.cif
+2026-12-23 20:01:55,281 [/usr/local/lib/python3.13/dist-packages/protenix/data/template/template_featurizer.py:715] INFO protenix.data.template.template_featurizer: Found 4 templates for sequence VRYTGSMSIMEAWLDSALFTDQSTKAAQQMLDSATLTAEVTVAQENAHDFSDGVDTAGRVATEERRDIMAQITAAEAAFA
+2026-12-23 20:01:55,490 [/usr/local/lib/python3.13/dist-packages/runner/inference.py:470] INFO runner.inference: [Rank 0 (1/1)] r30c_kras_g12d_odesign_seed123_bb1_MUT [seed:42]: N_asym 3, N_token 272, N_atom 2159, N_msa 1
+2026-12-23 20:03:44,775 [/usr/local/lib/python3.13/dist-packages/runner/inference.py:492] INFO runner.inference: [Rank 0] r30c_kras_g12d_odesign_seed123_bb1_MUT [seed:42] succeeded. Model forward time: 109.28s. Results saved to /content/smoke_out
+2026-12-23 20:03:44,793 [/usr/local/lib/python3.13/dist-packages/runner/inference.py:512] INFO runner.inference: [Rank 0] Seed 42 completed in 134.62s.
+2026-12-23 20:03:44,793 [/usr/local/lib/python3.13/dist-packages/runner/inference.py:524] INFO runner.inference: [Rank 0] Job completed in 134.63s.
+
+100%|██████████| 1/1 [03:52<00:00, 232.12s/it]
+100%|██████████| 1/1 [03:52<00:00, 232.12s/it]
+
+--- output tree ---
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/0/hmmsearch.a3m  (657012 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/0/non_pairing.a3m  (190 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/0/pairing.a3m  (190 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/1/hmmsearch.a3m  (17872 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/1/non_pairing.a3m  (88 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/1/pairing.a3m  (88 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/2/hmmsearch.a3m  (28726 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/2/non_pairing.a3m  (18 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/2/pairing.a3m  (18 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/msa/tmp_1139a1e912424f258a2370845a141d9c.fasta  (301 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_0.cif  (152339 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_1.cif  (152339 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_2.cif  (152339 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_3.cif  (152339 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_sample_4.cif  (152339 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_0.json  (1409 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_1.json  (1409 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_2.json  (1409 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_3.json  (1409 bytes)
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_4.json  (1409 bytes)
+--- any JSON with confidence keys ---
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_0.json -> ['plddt', 'gpde', 'ptm', 'iptm', 'chain_gpde', 'chain_pair_gpde', 'chain_ptm', 'chain_iptm', 'chain_pair_iptm', 'chain_pair_iptm_global', 'chain_plddt', 'chain_pair_plddt', 'has_clash', 'disorder', 'ranking_score', 'num_recycles']
+       iptm: nan
+       ptm: nan
+       ranking_score: nan
+       chain_pair_iptm: [[0.0, nan, nan], [nan, 0.0, nan], [nan, nan, 0.0]]
+       plddt: nan
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_1.json -> ['plddt', 'gpde', 'ptm', 'iptm', 'chain_gpde', 'chain_pair_gpde', 'chain_ptm', 'chain_iptm', 'chain_pair_iptm', 'chain_pair_iptm_global', 'chain_plddt', 'chain_pair_plddt', 'has_clash', 'disorder', 'ranking_score', 'num_recycles']
+       iptm: nan
+       ptm: nan
+       ranking_score: nan
+       chain_pair_iptm: [[0.0, nan, nan], [nan, 0.0, nan], [nan, nan, 0.0]]
+       plddt: nan
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_2.json -> ['plddt', 'gpde', 'ptm', 'iptm', 'chain_gpde', 'chain_pair_gpde', 'chain_ptm', 'chain_iptm', 'chain_pair_iptm', 'chain_pair_iptm_global', 'chain_plddt', 'chain_pair_plddt', 'has_clash', 'disorder', 'ranking_score', 'num_recycles']
+       iptm: nan
+       ptm: nan
+       ranking_score: nan
+       chain_pair_iptm: [[0.0, nan, nan], [nan, 0.0, nan], [nan, nan, 0.0]]
+       plddt: nan
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_3.json -> ['plddt', 'gpde', 'ptm', 'iptm', 'chain_gpde', 'chain_pair_gpde', 'chain_ptm', 'chain_iptm', 'chain_pair_iptm', 'chain_pair_iptm_global', 'chain_plddt', 'chain_pair_plddt', 'has_clash', 'disorder', 'ranking_score', 'num_recycles']
+       iptm: nan
+       ptm: nan
+       ranking_score: nan
+       chain_pair_iptm: [[0.0, nan, nan], [nan, 0.0, nan], [nan, nan, 0.0]]
+       plddt: nan
+   r30c_kras_g12d_odesign_seed123_bb1_MUT/seed_42/predictions/r30c_kras_g12d_odesign_seed123_bb1_MUT_summary_confidence_sample_4.json -> ['plddt', 'gpde', 'ptm', 'iptm', 'chain_gpde', 'chain_pair_gpde', 'chain_ptm', 'chain_iptm', 'chain_pair_iptm', 'chain_pair_iptm_global', 'chain_plddt', 'chain_pair_plddt', 'has_clash', 'disorder', 'ranking_score', 'num_recycles']
+       iptm: nan
+       ptm: nan
+       ranking_score: nan
+       chain_pair_iptm: [[0.0, nan, nan], [nan, 0.0, nan], [nan, nan, 0.0]]
+       plddt: nan
+[CELL 2] done

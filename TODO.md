@@ -75,8 +75,27 @@ Colab. Honest negatives are first-class. See `README.md` for the full hypothesis
       **built-in positive control A↔B (native pMHC) 0.91–0.95 in all 8 folds.** Not oracle blindness.
       Full table: `runs/rung30_kras_g12d/rung30c_anewfold/RESULTS.md`. Quota is 10/24 h, 2 concurrent,
       so 4 binders (seed31337_bb1, seed42_bb3, seed42_bb4, seed777_bb9) need the next window.
-      **⇒ NEXT: run `notebooks/protenix_r30c_colab.ipynb` (real Protenix, protenix_base_default_v1.0.0,
-      Apache-2.0 weights, no daily quota) for the formal co-certification half. Report CHAIN-PAIR
+      **⚠ TWO VOID ATTEMPTS at the Protenix half, 2026-12-24 — both recorded, neither is a result:**
+      1. `colab_runs/20261223T194541Z_88ea485/` — 16/16 folds died in ~9 s: `kalign` is an **apt**
+         dependency Protenix shells out to, not a PyPI one. Bundled a `0/0` "verdict". Fixed in Cell 1.
+      2. `colab_runs/20261223T200348Z_1529c85/` — 18/18 folds **exit 0**, ~88 min of T4, and **every
+         number NaN — including all 2159 atom coordinates of all 5 samples.** Cell 4 printed `0/8`.
+         **That `0/8` is arithmetic on NaN. Do not cite it.** Root cause NOT established: plain bf16
+         matmul on that T4 is clean (tested), so it is deeper — a reduction or a fused triangle kernel.
+         Untested candidates, in order: `--dtype fp32`, `--trimul_kernel/--triatt_kernel torch`,
+         `--enable_fusion false`. The runtime hit its max duration before any could be tried.
+      **Both runs shared one shape: a gate that checked the wrong thing.** #1's gate checked nothing,
+      #2's checked only the exit code. Cell 2 now probes configs cheaply (1 cycle/10 steps/1 sample)
+      until one yields **finite coordinates AND a finite i_ptm**, confirms it at full budget, and
+      otherwise refuses to let Cell 3 start. Cell 3 refuses to run without that proof.
+      **Also found in #2:** `N_msa 1` — hmmsearch found 2323 sequences and the MSA fed to the model
+      held exactly 1. `--use_msa true` is accepted but no MSA server is configured, so Protenix ran
+      **single-sequence**. Cell 2 now warns loudly and the caveat is written into the summary JSON.
+      (AF2-IG was also MSA-free, so the two oracles stay comparable to each other — both weaker than
+      the pre-registered design assumed.)
+      **⇒ NEXT: re-run `notebooks/protenix_r30c_colab.ipynb` (real Protenix, protenix_base_default_v1.0.0,
+      Apache-2.0 weights, no daily quota) for the formal co-certification half. Needs a fresh GPU
+      allowance — the free tier was exhausted on 2026-12-24. Report CHAIN-PAIR
       i_ptm, never the whole-complex average — the native A↔B interface inflates it to ~0.65.**
       🌐 Protenix webserver (protenix-server.com — Anshuman runs; see memory `pxdesign-protenix-tool`) + ⚡ AF2-IG (Colab).
       **Why:** ODesign made binders that DOCK on the G12D Asp — but "contacts the Asp" ≠ "reads the Asp": a binder can
