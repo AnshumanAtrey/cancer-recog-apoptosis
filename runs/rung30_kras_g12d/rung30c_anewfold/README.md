@@ -41,29 +41,33 @@ sampling budget.
 orchestrator submits in an order that **completes MUT/WT pairs first** — a lone MUT says
 nothing about discrimination, so an unpaired fold is a wasted slot out of only ten.
 
-## The result that matters so far
+## The result — see `RESULTS.md` for the full table
 
-First fold back, `r30c_seed31337_bb2_MUT` (4 min 21 s):
+**The designed binder does not engage the pMHC, in either state, and both oracles agree.**
 
-| metric | AnewFold v1 (MSA+tmpl) | AF2 (no MSA, no template) |
-|---|---|---|
-| i_ptm | **0.661** | 0.182 |
-| pTM | 0.696 | 0.696 |
-| binder pLDDT | **80.4** | 60.4 |
-| clash | none | — |
+A first pass here reported i_ptm 0.661 for `seed31337_bb2_MUT` against AF2's 0.182 and called
+the AF2 half a methodology artifact. **That was wrong and is retracted.** The server's headline
+`iptm` is a WHOLE-COMPLEX average, and this complex contains the real native pMHC interface
+(A↔B), which alone scores ~0.93 and drags the global number to ~0.65 even when the binder does
+nothing. Compared like for like — binder interface vs binder interface — AF2 and AnewFold agree.
 
-**3.6× higher i_ptm and +20 pLDDT on the identical binder and identical complex.** This is
-direct evidence for the caveat `docs/TOOLS.md` already carried: the AF2 configuration used in
-the AF2-IG half folds the binder from **bare sequence with no MSA and no template**, which is
-AF2's weakest regime. The AF2 half's "0/8 — nothing binds either state" is therefore
-**substantially a methodology artifact**, not a property of the designs.
+Chain-pair resolved (A=MHC, B=peptide, C=binder), across 4 complete MUT/WT pairs:
 
-**This does NOT yet say the binders discriminate.** i_ptm 0.661 is a confident *interface*,
-but discrimination is a MUT-vs-WT comparison and the WT partner of this binder had not been
-folded when this was written. A binder that grips MUT at 0.66 and WT at 0.66 is useless — WT
-KRAS sits on normal lung and testis (R32). The pair is the experiment; the single number is not.
+* **C↔B** (binder·peptide) = **0.040–0.091**
+* **C↔A** (binder·MHC) = **0.083–0.158**
+* **A↔B** (native pMHC) = **0.910–0.949**  ← built-in positive control, every run
+
+The A↔B control is what makes this a well-controlled negative rather than another "maybe the
+oracle under-calls" result: the model resolves a real interface in the same forward pass, with
+the same inputs, at 0.93. The binder's own interfaces are an order of magnitude below that.
+
+MUT−WT on C↔B is +0.002, −0.009, −0.002, −0.005 — centred on zero, inconsistent in sign. No
+discrimination signal, though discrimination remains not *directly* testable while nothing binds.
 
 ## Files
 
-* `submissions.json` — task ids, submit times, and harvested metrics per job.
+* `RESULTS.md` — the full table and what it closes.
+* `submissions.json` — task ids, submit times, harvested metrics per job.
 * `raw/<job>.json` — unmodified `/api/infer/detail/task` response per finished job.
+* `chainpair/<job>.json` — chain-level confidence (`chain_pair_iptm` etc). The full PAE matrix
+  is ~2.7 MB per fold and is left on the server; each file records its refetch URL.
