@@ -59,7 +59,16 @@ Colab. Honest negatives are first-class. See `README.md` for the full hypothesis
       exact checkpoints): `notebooks/binder_odesign_kras_colab.ipynb` + memory `cancer-recon-apoptosis-project`.
       **Generation ≠ discrimination — the two REAL bars are UNTESTED → the R30c scoring item below.**
 
-- [ ] **P0 · THE REAL TEST — MUT-vs-WT discrimination scoring of the 50 ODesign binders (R30c). ⇐ START HERE NEXT SESSION.**
+- [~] **P0 · THE REAL TEST — MUT-vs-WT discrimination (R30c). AF2-IG HALF DONE 2026-12-23; PROTENIX HALF IS NOW THE FRONTIER.**
+      **✅ AF2-IG half RAN** (Colab T4, 16 folds, commit 021c4a0, ~16 min): **0/8**. Artifacts:
+      `runs/rung30_kras_g12d/rung30c_af2/RESULTS.md` + `colab_runs/20261223T171705Z_021c4a0/`.
+      **Read it correctly:** nothing binds EITHER state (MUT pae 26–29 vs bar 10, iptm 0.11–0.20, plddt ~60),
+      so discrimination is **unmeasurable from this oracle**, NOT refuted. The MUT−WT deltas are noise between
+      two non-binding poses. v2's gate (fold WT only if MUT passes) was removed, so WT numbers exist now.
+      **Caveat that matters:** TOOLS.md records this ColabDesign no-multimer config under-calls binding →
+      the Protenix half matters MORE, not less (AF3-class, proper multimer handling).
+      **⇒ NEXT: submit `runs/rung30_kras_g12d/rung30c_protenix/jobs/*.json` (16 three-chain jobs, staged +
+      guard-checked to differ at peptide p6 only) on protenix-server.com; record ptx_iptm; MUT−WT per binder.**
       🌐 Protenix webserver (protenix-server.com — Anshuman runs; see memory `pxdesign-protenix-tool`) + ⚡ AF2-IG (Colab).
       **Why:** ODesign made binders that DOCK on the G12D Asp — but "contacts the Asp" ≠ "reads the Asp": a binder can
       touch pos6 through backbone geometry and grip WT (Gly) just as hard. Discrimination is the bar that actually
