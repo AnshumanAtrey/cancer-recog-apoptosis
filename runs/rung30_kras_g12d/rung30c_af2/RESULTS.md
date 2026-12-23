@@ -58,6 +58,31 @@ do not discriminate" would overclaim — v2's failure mode has changed shape, no
    bounded PXDesign in v2 — now reproduced with a *different* generator. That pattern is
    itself a finding: the bottleneck may be oracle disagreement, not binder quality.
 
+## UPDATE 2026-12-24 — caveat 1 is now ANSWERED (AnewFold, third oracle)
+
+Caveat 1 above said the absolute numbers here may be pessimistic because this config folds the
+binder with no MSA and no template. That is now settled, and **it does not rescue the designs**.
+
+AnewFold v1 was run on the same 8-binder × {MUT, WT} set **with MSA and templates ON**
+(`../rung30c_anewfold/RESULTS.md`, 5 complete pairs so far). Reading the **chain-pair** numbers
+rather than the whole-complex average:
+
+* binder↔peptide (C↔B) = 0.040–0.091, **mean 0.062**
+* binder↔MHC (C↔A) = 0.083–0.158
+* **native pMHC (A↔B) = 0.910–0.949, mean 0.930 — a built-in positive control in every fold**
+
+The designed interface is **15× below** the control. So with MSA, with templates, and with a
+different model, the binder still does not engage — and the control proves the oracle was not
+blind. **Compared like for like, this AF2 half and AnewFold agree.**
+
+One trap worth recording: AnewFold's headline `iptm` is ~0.65 for these complexes, which looks
+like success. It is a whole-complex average inflated by the native A↔B interface. An earlier
+reading of mine used it and wrongly concluded the AF2 half was a methodology artifact; retracted
+in `954c69c`. **Never compare a whole-complex i_ptm against a binder-interface i_ptm.**
+
+Caveat 2 (ODesign vs AF2 disagreement) is likewise resolved in the same direction: two
+independent evaluators now disagree with the generator, not with each other.
+
 ## Status
 
 - AF2-IG half: **DONE**, 0/8, discrimination unmeasurable (above).
