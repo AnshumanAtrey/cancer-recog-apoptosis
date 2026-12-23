@@ -38,6 +38,23 @@ def _git(repo_dir: Path, *args: str) -> str:
         return ""
 
 
+def _echo(text: str) -> None:
+    """Write to stdout WITHOUT ever dying on the console's encoding.
+
+    The log file is UTF-8, but the console is not: on Windows sys.stdout defaults to cp1252,
+    so a single non-latin-1 character (an arrow in a banner, a Greek letter in a tool's
+    traceback) raised UnicodeEncodeError and killed the whole run_logged call — losing the
+    log at precisely the moment something was going wrong. Degrade the console copy; never
+    let it take the run down.
+    """
+    try:
+        sys.stdout.write(text)
+    except UnicodeEncodeError:
+        enc = sys.stdout.encoding or "ascii"
+        sys.stdout.write(text.encode(enc, "replace").decode(enc, "replace"))
+    sys.stdout.flush()
+
+
 def _utc_stamp() -> str:
     # timezone-aware UTC (utcnow() is deprecated in 3.12+)
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -68,30 +85,36 @@ def new_log(step: str, repo_dir: str | Path = ".", logs_dir: str | Path | None =
         "#" + "=" * 64,
         "",
     ]
-    path.write_text("\n".join(header))
-    print(f"[runlog] writing → {path}  (commit {short}{'+dirty' if dirty else ''})")
+    # encoding is EXPLICIT: Windows defaults to cp1252, which mangles the em-dash in the
+    # header and raises UnicodeEncodeError on any non-latin-1 byte a subprocess emits.
+    path.write_text("\n".join(header), encoding="utf-8")
+    print(f"[runlog] writing -> {path}  (commit {short}{'+dirty' if dirty else ''})")
     return path
 
 
 def run_logged(cmd: list[str], log_path: str | Path, label: str | None = None) -> int:
     """Run `cmd`, tee each line to stdout AND append to `log_path`. Returns exit code."""
     log_path = Path(log_path)
-    with open(log_path, "a") as f:
+    with open(log_path, "a", encoding="utf-8", errors="replace") as f:
         banner = f"\n$ {label or ' '.join(cmd)}\n"
-        sys.stdout.write(banner); sys.stdout.flush(); f.write(banner); f.flush()
+        _echo(banner); f.write(banner); f.flush()
         try:
+            # encoding/errors are EXPLICIT: without them Python decodes the child's output
+            # with the OS default (cp1252 on Windows) and dies on the first UTF-8 byte —
+            # losing the whole run log at the moment a tool prints a unicode traceback.
             proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    text=True, bufsize=1)
+                                    text=True, bufsize=1,
+                                    encoding="utf-8", errors="replace")
         except FileNotFoundError as e:
             msg = f"[runlog] command not found: {e}\n"
-            sys.stdout.write(msg); f.write(msg)
+            _echo(msg); f.write(msg)
             return 127
         for line in proc.stdout:
-            sys.stdout.write(line); sys.stdout.flush()
+            _echo(line)
             f.write(line); f.flush()
         rc = proc.wait()
         tail = f"[exit {rc}]\n"
-        sys.stdout.write(tail); sys.stdout.flush(); f.write(tail); f.flush()
+        _echo(tail); f.write(tail); f.flush()
     return rc
 
 
@@ -99,14 +122,14 @@ def finalize(log_path: str | Path, download: bool = True) -> Path:
     """Print the log path and (in Colab) trigger a browser download."""
     log_path = Path(log_path)
     size = log_path.stat().st_size if log_path.exists() else 0
-    print(f"\n[runlog] complete → {log_path}  ({size} bytes)")
-    print(f"[runlog] share this file; commit it to runs/logs/ to link output ↔ commit")
+    print(f"\n[runlog] complete -> {log_path}  ({size} bytes)")
+    print(f"[runlog] share this file; commit it to runs/logs/ to link output <-> commit")
     if download:
         try:
             from google.colab import files  # type: ignore
             files.download(str(log_path))
         except ImportError:
-            print("[runlog] (not in Colab — download skipped)")
+            print("[runlog] (not in Colab - download skipped)")
         except Exception as e:
             print(f"[runlog] (download skipped: {type(e).__name__}: {e})")
     return log_path

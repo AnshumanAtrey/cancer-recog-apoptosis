@@ -29,13 +29,46 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = Path(os.path.expanduser("~/Downloads"))
 # rung-agnostic: any  <rungN>_run_<UTC-timestamp>_<git-sha>.zip  is archived to that rung's runs/ dir.
-BUNDLE_RE = re.compile(r"(rung\d+[a-z]?)_run_(\d{8}T\d{6}Z)_([0-9a-f]+)\.zip$")
+# [a-zA-Z]* (not [a-z]?) so multi-letter / mixed-case sub-rungs match too: rung26b, rung12pB.
+BUNDLE_RE = re.compile(r"(rung\d+[a-zA-Z]*)_run_(\d{8}T\d{6}Z)_([0-9a-f]+)\.zip$")
 # map a bundle prefix -> the rung's results directory under runs/ (fallback: runs/<prefix>)
 RUNG_DIRS = {"rung5": "rung5_logicgate", "rung8": "rung8_hla", "rung9": "rung9_ifn", "rung10": "rung10_andnot3", "rung10b": "rung10b_blocker", "rung12p": "rung12p_connexin", "rung12": "rung12_pmhc"}
 
 
 def _rung_dir(prefix: str) -> Path:
-    return PROJECT_ROOT / "runs" / RUNG_DIRS.get(prefix, prefix)
+    """Resolve a bundle prefix (e.g. 'rung30c') to its results dir (runs/rung30_kras_g12d).
+
+    The hardcoded RUNG_DIRS map only ever covered 7 of 54 rungs; everything else silently
+    fell through to runs/<prefix>, which CREATES AN ORPHAN DIR instead of filing the run
+    with its rung (a rung30c bundle landed in runs/rung30c/, not runs/rung30_kras_g12d/).
+    Resolution order: explicit map -> unique runs/<prefix>_* match -> unique runs/<base>_*
+    match after stripping a trailing sub-rung letter -> refuse loudly. Never guess silently.
+    """
+    runs = PROJECT_ROOT / "runs"
+    if prefix in RUNG_DIRS:
+        return runs / RUNG_DIRS[prefix]
+
+    for candidate in (prefix, re.sub(r"[a-z]+$", "", prefix)):
+        if not candidate:
+            continue
+        exact = runs / candidate
+        if exact.is_dir():
+            return exact
+        matches = sorted(p for p in runs.glob(f"{candidate}_*") if p.is_dir())
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            names = ", ".join(p.name for p in matches)
+            raise SystemExit(
+                f"[archive] AMBIGUOUS: prefix '{prefix}' matches {len(matches)} dirs ({names}).\n"
+                f"[archive] Add an explicit entry to RUNG_DIRS rather than let the log be misfiled."
+            )
+
+    raise SystemExit(
+        f"[archive] NO RUNG DIR for prefix '{prefix}'. Expected runs/{prefix}_* to exist.\n"
+        f"[archive] Create the rung dir first, or add it to RUNG_DIRS. Refusing to make an "
+        f"orphan directory that hides the run from its rung."
+    )
 
 
 def _newest_bundle() -> Path | None:
