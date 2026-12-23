@@ -12,18 +12,24 @@ number to ~0.65 **even when the designed binder does nothing**. The hypothesis i
 binder, so the statistics that matter are `chain_pair_iptm[C][B]` (does it read the mutated
 peptide?) and `chain_pair_iptm[C][A]` (does it sit on the groove?).
 
-## Result — 4 complete MUT/WT pairs
+## Result — 5 complete MUT/WT pairs (10 folds)
 
-| binder | state | **C↔B** binder·peptide | **C↔A** binder·MHC | A↔B native pMHC | C i_ptm | global i_ptm |
-|---|---|---|---|---|---|---|
-| seed123_bb1 | MUT | 0.0877 | 0.1423 | 0.9348 | 0.1150 | 0.6550 |
-| seed123_bb1 | WT | 0.0914 | 0.1575 | 0.9250 | 0.1245 | 0.6464 |
-| seed2024_bb1 | MUT | 0.0606 | 0.1293 | 0.9099 | 0.0949 | 0.6426 |
-| seed2024_bb1 | WT | 0.0694 | 0.1498 | 0.9172 | 0.1096 | 0.6428 |
-| seed2024_bb7 | MUT | 0.0501 | 0.0929 | 0.9144 | 0.0715 | 0.6421 |
-| seed2024_bb7 | WT | 0.0483 | 0.1044 | 0.9333 | 0.0763 | 0.6511 |
-| seed31337_bb2 | MUT | 0.0403 | 0.0888 | 0.9491 | 0.0645 | 0.6612 |
-| seed31337_bb2 | WT | 0.0457 | 0.0831 | 0.9460 | 0.0644 | 0.6679 |
+Reproduce with `python scripts/78_rung30c_anewfold_analysis.py`.
+
+| binder | C↔B MUT | C↔B WT | **Δ(C↔B)** | C↔A MUT | C↔A WT | A↔B MUT | A↔B WT |
+|---|---|---|---|---|---|---|---|
+| seed123_bb1 | 0.0877 | 0.0914 | −0.0037 | 0.1423 | 0.1575 | 0.9348 | 0.9250 |
+| seed2024_bb1 | 0.0606 | 0.0694 | −0.0087 | 0.1293 | 0.1498 | 0.9099 | 0.9172 |
+| seed2024_bb7 | 0.0501 | 0.0483 | +0.0018 | 0.0929 | 0.1044 | 0.9144 | 0.9333 |
+| seed31337_bb1 | 0.0619 | 0.0602 | +0.0017 | 0.1287 | 0.1278 | 0.9432 | 0.9239 |
+| seed31337_bb2 | 0.0403 | 0.0457 | −0.0055 | 0.0888 | 0.0831 | 0.9491 | 0.9460 |
+
+```
+POSITIVE CONTROL  A<->B (native pMHC):  0.9099-0.9491   mean 0.9297
+DESIGNED INTERFACE C<->B (binder-pep):  0.0403-0.0914   mean 0.0616  -> 15x BELOW the control
+  passers at bar 0.80: 0/5
+DISCRIMINATION  MUT-WT on C<->B: mean -0.0029  sd 0.0046  positive in 2/5
+```
 
 ## Why this is a *well-controlled* negative
 
