@@ -1,0 +1,4715 @@
+{
+  "tag": "rung44_aav_cargo_fit",
+  "utc": "20261224T221135Z",
+  "repo_sha": "7904438",
+  "question": "Can the validated internal-key circuit (recognizer x2 -> AND -> apoptosis) be written as DNA that physically fits in an AAV capsid?",
+  "aav_limits": {
+    "wt_genome_nt": 4679,
+    "itr_nt": 145,
+    "limit_optimal": 4700,
+    "limit_at_edge": 5000,
+    "limit_degraded": 5200,
+    "source": "Wild-type AAV2 genome is 4,679 nt including two 145-nt ITRs (Srivastava 1983). Genomes up to ~4.7 kb package efficiently; 4.7-5.2 kb package with progressively truncated, heterogeneous genomes; >5.2 kb is severely truncated (Dong 1996; Wu 2010; Hirsch 2010).",
+    "note_graded": "Packaging is a gradient, not a cliff, so the verdict is graded: FITS (<=4700, full-length genomes) / AT_LIMIT (4700-5000, packages but truncation and titer loss begin) / OVERSIZED_DEGRADED (5000-5200) / NO_FIT (>5200)."
+  },
+  "parts_catalog": {
+    "ITR": {
+      "bp": 145,
+      "kind": "regulatory",
+      "source": "AAV2 inverted terminal repeat"
+    },
+    "prom_CMV": {
+      "bp": 800,
+      "kind": "regulatory",
+      "source": "full CMV enhancer+promoter, the standard strong Pol II driver"
+    },
+    "prom_CBh": {
+      "bp": 800,
+      "kind": "regulatory",
+      "source": "chicken beta-actin hybrid, standard in AAV-Cas9 vectors"
+    },
+    "prom_EF1a_full": {
+      "bp": 1200,
+      "kind": "regulatory",
+      "source": "full EF1-alpha with intron 1"
+    },
+    "prom_EFS": {
+      "bp": 212,
+      "kind": "regulatory",
+      "source": "EF1-alpha short / intronless -- the compact Pol II choice"
+    },
+    "prom_miniCMV": {
+      "bp": 130,
+      "kind": "regulatory",
+      "source": "minimal CMV core, weak; used when space is critical"
+    },
+    "prom_U6": {
+      "bp": 241,
+      "kind": "regulatory",
+      "source": "human U6 Pol III promoter, standard sgRNA driver"
+    },
+    "prom_H1": {
+      "bp": 230,
+      "kind": "regulatory",
+      "source": "human H1 Pol III promoter, compact sgRNA alternative"
+    },
+    "kozak": {
+      "bp": 6,
+      "kind": "regulatory",
+      "source": "Kozak consensus GCCACC"
+    },
+    "NLS_SV40": {
+      "bp": 21,
+      "kind": "regulatory",
+      "source": "SV40 large-T NLS, 7 aa"
+    },
+    "NLS_nucleoplasmin": {
+      "bp": 48,
+      "kind": "regulatory",
+      "source": "bipartite nucleoplasmin NLS, 16 aa"
+    },
+    "T2A": {
+      "bp": 54,
+      "kind": "regulatory",
+      "source": "T. asigna 2A self-cleaving peptide, 18 aa"
+    },
+    "P2A": {
+      "bp": 57,
+      "kind": "regulatory",
+      "source": "porcine teschovirus 2A, 19 aa"
+    },
+    "linker_GS": {
+      "bp": 45,
+      "kind": "regulatory",
+      "source": "(G4S)x3 flexible linker, 15 aa"
+    },
+    "scaffold_Sp": {
+      "bp": 76,
+      "kind": "regulatory",
+      "source": "SpCas9 sgRNA constant region"
+    },
+    "scaffold_Sa": {
+      "bp": 83,
+      "kind": "regulatory",
+      "source": "SaCas9 sgRNA constant region (longer than Sp)"
+    },
+    "crRNA_Cas12a": {
+      "bp": 43,
+      "kind": "regulatory",
+      "source": "Cas12a direct repeat 19 nt + spacer 24 nt"
+    },
+    "scaffold_Cas12f": {
+      "bp": 185,
+      "kind": "regulatory",
+      "source": "Cas12f sgRNA; long scaffold offsets the small protein"
+    },
+    "spacer": {
+      "bp": 20,
+      "kind": "regulatory",
+      "source": "20-nt guide spacer"
+    },
+    "polyT_term": {
+      "bp": 6,
+      "kind": "regulatory",
+      "source": "Pol III terminator TTTTTT"
+    },
+    "pA_SV40": {
+      "bp": 135,
+      "kind": "regulatory",
+      "source": "SV40 late polyadenylation signal"
+    },
+    "pA_bGH": {
+      "bp": 225,
+      "kind": "regulatory",
+      "source": "bovine growth hormone polyA"
+    },
+    "pA_synth_min": {
+      "bp": 49,
+      "kind": "regulatory",
+      "source": "synthetic minimal polyA (Levitt 1989)"
+    },
+    "tag_3xHA": {
+      "bp": 81,
+      "kind": "regulatory",
+      "source": "3x HA epitope tag, 27 aa -- optional, detection only"
+    },
+    "stop_cassette": {
+      "bp": 300,
+      "kind": "regulatory",
+      "source": "floxed/excisable transcriptional STOP (3x SV40 pA array)"
+    },
+    "intein_N_Npu": {
+      "bp": 306,
+      "kind": "regulatory",
+      "source": "Npu DnaE split-intein N-fragment, 102 aa"
+    },
+    "intein_C_Npu": {
+      "bp": 108,
+      "kind": "regulatory",
+      "source": "Npu DnaE split-intein C-fragment, 36 aa"
+    },
+    "toehold_switch": {
+      "bp": 120,
+      "kind": "regulatory",
+      "source": "toehold switch module: 23-nt sensor + stem-loop + RBS/linker"
+    },
+    "cds_SpCas9": {
+      "bp": 4107,
+      "bp_nostop": 4104,
+      "kind": "coding",
+      "aa": 1368,
+      "accession": "Q99ZW2",
+      "source": "UniProt Q99ZW2 (Streptococcus pyogenes serotype M1) -- S. pyogenes Cas9, full length"
+    },
+    "cds_SaCas9": {
+      "bp": 3162,
+      "bp_nostop": 3159,
+      "kind": "coding",
+      "aa": 1053,
+      "accession": "J7RUA5",
+      "source": "UniProt J7RUA5 (Staphylococcus aureus) -- S. aureus Cas9, full length"
+    },
+    "cds_AsCas12a": {
+      "bp": 3924,
+      "bp_nostop": 3921,
+      "kind": "coding",
+      "aa": 1307,
+      "accession": "U2UMQ6",
+      "source": "UniProt U2UMQ6 (Acidaminococcus sp. (strain BV3L6)) -- Acidaminococcus Cas12a, full length"
+    },
+    "cds_Cas12f1": {
+      "bp": 1269,
+      "bp_nostop": 1266,
+      "kind": "coding",
+      "aa": 422,
+      "accession": "A0A2U3D0N8",
+      "source": "UniProt A0A2U3D0N8 (Sulfoacidibacillus thermotolerans) -- Cas12f1, full length (compact class)"
+    },
+    "cds_CASP9": {
+      "bp": 1251,
+      "bp_nostop": 1248,
+      "kind": "coding",
+      "aa": 416,
+      "accession": "P55211",
+      "source": "UniProt P55211 (Homo sapiens) -- human caspase-9, full length"
+    },
+    "cds_CASP3": {
+      "bp": 834,
+      "bp_nostop": 831,
+      "kind": "coding",
+      "aa": 277,
+      "accession": "P42574",
+      "source": "UniProt P42574 (Homo sapiens) -- human caspase-3, full length"
+    },
+    "cds_BAX": {
+      "bp": 579,
+      "bp_nostop": 576,
+      "kind": "coding",
+      "aa": 192,
+      "accession": "Q07812",
+      "source": "UniProt Q07812 (Homo sapiens) -- human BAX, full length"
+    },
+    "cds_FKBP1A": {
+      "bp": 327,
+      "bp_nostop": 324,
+      "kind": "coding",
+      "aa": 108,
+      "accession": "P62942",
+      "source": "UniProt P62942 (Homo sapiens) -- human FKBP12; F36V point mutant adds 0 bp"
+    },
+    "cds_BID": {
+      "bp": 588,
+      "bp_nostop": 585,
+      "kind": "coding",
+      "aa": 195,
+      "accession": "P55957",
+      "source": "UniProt P55957 (Homo sapiens) -- human BID, full length"
+    },
+    "cds_iCasp9": {
+      "bp": 1218,
+      "bp_nostop": 1215,
+      "kind": "coding",
+      "aa": 405,
+      "accession": "P62942+P55211",
+      "source": "FKBP12 (108 aa, UniProt P62942; F36V is a point mutant, 0 bp cost) + (G4S)x3 linker (15 aa) + caspase-9 dCARD (residues 135-416 of UniProt P55211 = 282 aa). The clinical safety-switch effector (Straathof 2005)."
+    }
+  },
+  "calibration": {
+    "cases": [
+      {
+        "label": "SpCas9_all_in_one",
+        "note": "SpCas9 all-in-one does not fit -- the documented reason SaCas9/CjCas9/Cas12f were developed (Ran 2015). If this passes, the parts list is too small.",
+        "parts": [
+          [
+            "ITR",
+            145
+          ],
+          [
+            "prom_CBh",
+            800
+          ],
+          [
+            "kozak",
+            6
+          ],
+          [
+            "NLS_SV40",
+            21
+          ],
+          [
+            "cds_SpCas9",
+            4107
+          ],
+          [
+            "NLS_nucleoplasmin",
+            48
+          ],
+          [
+            "pA_bGH",
+            225
+          ],
+          [
+            "prom_U6",
+            241
+          ],
+          [
+            "spacer",
+            20
+          ],
+          [
+            "scaffold_Sp",
+            76
+          ],
+          [
+            "polyT_term",
+            6
+          ],
+          [
+            "ITR",
+            145
+          ]
+        ],
+        "packaged_bp": 5840,
+        "headroom_vs_optimal_bp": -1140,
+        "headroom_vs_degraded_bp": -640,
+        "verdict": "NO_FIT",
+        "role": "gate",
+        "expectation": "must NOT fit one AAV",
+        "calibration_pass": true
+      },
+      {
+        "label": "Cas12f1_all_in_one",
+        "note": "Cas12f/CasMINI all-in-one AAV fits comfortably (Xu 2021; Kim 2022). If this fails, the parts list is too large.",
+        "parts": [
+          [
+            "ITR",
+            145
+          ],
+          [
+            "prom_CMV",
+            800
+          ],
+          [
+            "kozak",
+            6
+          ],
+          [
+            "NLS_SV40",
+            21
+          ],
+          [
+            "cds_Cas12f1",
+            1269
+          ],
+          [
+            "NLS_nucleoplasmin",
+            48
+          ],
+          [
+            "pA_bGH",
+            225
+          ],
+          [
+            "prom_U6",
+            241
+          ],
+          [
+            "spacer",
+            20
+          ],
+          [
+            "scaffold_Cas12f",
+            185
+          ],
+          [
+            "polyT_term",
+            6
+          ],
+          [
+            "ITR",
+            145
+          ]
+        ],
+        "packaged_bp": 3111,
+        "headroom_vs_optimal_bp": 1589,
+        "headroom_vs_degraded_bp": 2089,
+        "verdict": "FITS",
+        "role": "gate",
+        "expectation": "must fit with >=800 bp to spare",
+        "calibration_pass": true
+      },
+      {
+        "label": "SaCas9_all_in_one_pX601",
+        "note": "pX601 rebuilt from its published name; literature says it is at capacity.",
+        "parts": [
+          [
+            "ITR",
+            145
+          ],
+          [
+            "prom_CMV",
+            800
+          ],
+          [
+            "kozak",
+            6
+          ],
+          [
+            "NLS_SV40",
+            21
+          ],
+          [
+            "cds_SaCas9",
+            3162
+          ],
+          [
+            "NLS_nucleoplasmin",
+            48
+          ],
+          [
+            "tag_3xHA",
+            81
+          ],
+          [
+            "pA_bGH",
+            225
+          ],
+          [
+            "prom_U6",
+            241
+          ],
+          [
+            "spacer",
+            20
+          ],
+          [
+            "scaffold_Sa",
+            83
+          ],
+          [
+            "polyT_term",
+            6
+          ],
+          [
+            "ITR",
+            145
+          ]
+        ],
+        "packaged_bp": 4983,
+        "headroom_vs_optimal_bp": -283,
+        "headroom_vs_degraded_bp": 217,
+        "verdict": "AT_LIMIT",
+        "role": "anchor",
+        "expectation": "4300-5100 bp (at capacity)",
+        "in_band": true
+      },
+      {
+        "label": "AsCas12a_all_in_one",
+        "note": "AsCas12a is only ~180 aa smaller than SpCas9, so it is also at/over capacity.",
+        "parts": [
+          [
+            "ITR",
+            145
+          ],
+          [
+            "prom_CMV",
+            800
+          ],
+          [
+            "kozak",
+            6
+          ],
+          [
+            "NLS_SV40",
+            21
+          ],
+          [
+            "cds_AsCas12a",
+            3924
+          ],
+          [
+            "NLS_nucleoplasmin",
+            48
+          ],
+          [
+            "pA_bGH",
+            225
+          ],
+          [
+            "prom_U6",
+            241
+          ],
+          [
+            "crRNA_Cas12a",
+            43
+          ],
+          [
+            "polyT_term",
+            6
+          ],
+          [
+            "ITR",
+            145
+          ]
+        ],
+        "packaged_bp": 5604,
+        "headroom_vs_optimal_bp": -904,
+        "headroom_vs_degraded_bp": -404,
+        "verdict": "NO_FIT",
+        "role": "anchor",
+        "expectation": "4300-5300 bp (at capacity)",
+        "in_band": false
+      }
+    ],
+    "failures": [],
+    "passed": true,
+    "gates_are": "SpCas9 (must fail) and Cas12f1 (must fit easily); SaCas9/AsCas12a are anchors only"
+  },
+  "circuits": [
+    {
+      "label": "single_AAV__CRISPRx2_SpCas9__iCasp9",
+      "note": "Two allele-specific SpCas9 guides excise a STOP cassette upstream of iCasp9. Compact parts throughout (EFS promoter, synthetic minimal polyA, no tag) -- this is the smallest honest build of the CRISPR-sensed gate.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_SpCas9",
+          4107
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sp",
+          76
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sp",
+          76
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 7122,
+      "headroom_vs_optimal_bp": -2422,
+      "headroom_vs_degraded_bp": -1922,
+      "verdict": "NO_FIT"
+    },
+    {
+      "label": "single_AAV__CRISPRx2_SaCas9__iCasp9",
+      "note": "Two allele-specific SaCas9 guides excise a STOP cassette upstream of iCasp9. Compact parts throughout (EFS promoter, synthetic minimal polyA, no tag) -- this is the smallest honest build of the CRISPR-sensed gate.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_SaCas9",
+          3162
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 6191,
+      "headroom_vs_optimal_bp": -1491,
+      "headroom_vs_degraded_bp": -991,
+      "verdict": "NO_FIT"
+    },
+    {
+      "label": "single_AAV__CRISPRx2_AsCas12a__iCasp9",
+      "note": "Two allele-specific AsCas12a guides excise a STOP cassette upstream of iCasp9. Compact parts throughout (EFS promoter, synthetic minimal polyA, no tag) -- this is the smallest honest build of the CRISPR-sensed gate.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_AsCas12a",
+          3924
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "crRNA_Cas12a",
+          43
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "crRNA_Cas12a",
+          43
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 6833,
+      "headroom_vs_optimal_bp": -2133,
+      "headroom_vs_degraded_bp": -1633,
+      "verdict": "NO_FIT"
+    },
+    {
+      "label": "single_AAV__CRISPRx2_Cas12f1__iCasp9",
+      "note": "Two allele-specific Cas12f1 guides excise a STOP cassette upstream of iCasp9. Compact parts throughout (EFS promoter, synthetic minimal polyA, no tag) -- this is the smallest honest build of the CRISPR-sensed gate.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_Cas12f1",
+          1269
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Cas12f",
+          185
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Cas12f",
+          185
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 4502,
+      "headroom_vs_optimal_bp": 198,
+      "headroom_vs_degraded_bp": 698,
+      "verdict": "FITS"
+    },
+    {
+      "label": "single_AAV__toeholdx2__split_iCasp9",
+      "note": "Two toehold switches each gate one half of a split-intein iCasp9. No nuclease at all -- this is why the RNA modality is cheap. Usable only where BOTH drivers are non-wobble.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "toehold_switch",
+          120
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "intein_N_Npu",
+          306
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "toehold_switch",
+          120
+        ],
+        [
+          "intein_C_Npu",
+          108
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 2696,
+      "headroom_vs_optimal_bp": 2004,
+      "headroom_vs_degraded_bp": 2504,
+      "verdict": "FITS"
+    },
+    {
+      "label": "single_AAV__toehold+CRISPR_SaCas9__iCasp9",
+      "note": "One driver sensed by toehold, the other by allele-specific SaCas9. Both must fire.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_SaCas9",
+          3162
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "toehold_switch",
+          120
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 5961,
+      "headroom_vs_optimal_bp": -1261,
+      "headroom_vs_degraded_bp": -761,
+      "verdict": "NO_FIT"
+    },
+    {
+      "label": "single_AAV__toehold+CRISPR_Cas12f1__iCasp9",
+      "note": "One driver sensed by toehold, the other by allele-specific Cas12f1. Both must fire.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_Cas12f1",
+          1269
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Cas12f",
+          185
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "toehold_switch",
+          120
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 4170,
+      "headroom_vs_optimal_bp": 530,
+      "headroom_vs_degraded_bp": 1030,
+      "verdict": "FITS"
+    },
+    {
+      "label": "single_AAV__CRISPRx2_SaCas9__BAX",
+      "note": "As the SaCas9 build but with BAX (192 aa) instead of iCasp9 (405 aa) -- tests whether the effector is load-bearing.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_SaCas9",
+          3162
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_BAX",
+          579
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 5552,
+      "headroom_vs_optimal_bp": -852,
+      "headroom_vs_degraded_bp": -352,
+      "verdict": "NO_FIT"
+    },
+    {
+      "label": "single_AAV__CRISPRx2_SaCas9__CASP3",
+      "note": "As the SaCas9 build but with CASP3 (277 aa) instead of iCasp9 (405 aa) -- tests whether the effector is load-bearing.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_SaCas9",
+          3162
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_CASP3",
+          834
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 5807,
+      "headroom_vs_optimal_bp": -1107,
+      "headroom_vs_degraded_bp": -607,
+      "verdict": "NO_FIT"
+    },
+    {
+      "label": "dual_AAV_vector1__SpCas9_N+guide1",
+      "note": "Dual-AAV split-intein SpCas9, vector 1 of 2.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "_cds_SpCas9_Nhalf",
+          2052
+        ],
+        [
+          "intein_N_Npu",
+          306
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sp",
+          76
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 3279,
+      "headroom_vs_optimal_bp": 1421,
+      "headroom_vs_degraded_bp": 1921,
+      "verdict": "FITS"
+    },
+    {
+      "label": "dual_AAV_vector2__SpCas9_C+guide2+iCasp9",
+      "note": "Dual-AAV split-intein SpCas9, vector 2 of 2.",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "intein_C_Npu",
+          108
+        ],
+        [
+          "_cds_SpCas9_Chalf",
+          2055
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sp",
+          76
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 4596,
+      "headroom_vs_optimal_bp": 104,
+      "headroom_vs_degraded_bp": 604,
+      "verdict": "FITS"
+    }
+  ],
+  "cas12f_allele_scan": {
+    "per_driver": {
+      "KRAS_G12D": {
+        "gene": "KRAS",
+        "aa_change": "G12D",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "MID",
+          "seed_pos_from_PAM": 7,
+          "guide": "GAGCTGATGGCGTAGGCAAG",
+          "n_options": 3
+        }
+      },
+      "KRAS_G12V": {
+        "gene": "KRAS",
+        "aa_change": "G12V",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": true,
+          "mech": "PAM_CREATED",
+          "seed_pos_from_PAM": 0,
+          "guide": "GCGTAGGCAAGAGTGCCTTG",
+          "n_options": 4
+        }
+      },
+      "KRAS_G12C": {
+        "gene": "KRAS",
+        "aa_change": "G12C",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": true,
+          "mech": "PAM_CREATED",
+          "seed_pos_from_PAM": 0,
+          "guide": "TGGCGTAGGCAAGAGTGCCT",
+          "n_options": 4
+        }
+      },
+      "KRAS_G13D": {
+        "gene": "KRAS",
+        "aa_change": "G13D",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "MID",
+          "seed_pos_from_PAM": 7,
+          "guide": "CCTACGTCACCAGCTCCAAC",
+          "n_options": 3
+        }
+      },
+      "NRAS_Q61R": {
+        "gene": "NRAS",
+        "aa_change": "Q61R",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        }
+      },
+      "NRAS_Q61K": {
+        "gene": "NRAS",
+        "aa_change": "Q61K",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        }
+      },
+      "BRAF_V600E": {
+        "gene": "BRAF",
+        "aa_change": "V600E",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "DISTAL",
+          "seed_pos_from_PAM": 13,
+          "guide": "GTCTAGCTACAGAGAAATCT",
+          "n_options": 1
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "DISTAL",
+          "seed_pos_from_PAM": 13,
+          "guide": "GTCTAGCTACAGAGAAATCT",
+          "n_options": 1
+        }
+      },
+      "IDH1_R132H": {
+        "gene": "IDH1",
+        "aa_change": "R132H",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "DISTAL",
+          "seed_pos_from_PAM": 17,
+          "guide": "ATCCCCATAAGCATGATGAC",
+          "n_options": 1
+        }
+      },
+      "IDH1_R132C": {
+        "gene": "IDH1",
+        "aa_change": "R132C",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": true,
+          "mech": "PAM_CREATED",
+          "seed_pos_from_PAM": 0,
+          "guide": "TCATGCTTATGGGGATCAAT",
+          "n_options": 2
+        }
+      },
+      "PIK3CA_E545K": {
+        "gene": "PIK3CA",
+        "aa_change": "E545K",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": true,
+          "mech": "PAM_CREATED",
+          "seed_pos_from_PAM": 0,
+          "guide": "GTGATTTCAGAGAGAGGATC",
+          "n_options": 1
+        }
+      },
+      "PIK3CA_H1047R": {
+        "gene": "PIK3CA",
+        "aa_change": "H1047R",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "DISTAL",
+          "seed_pos_from_PAM": 18,
+          "guide": "TTGTCCAGCCACCATGACGT",
+          "n_options": 1
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "DISTAL",
+          "seed_pos_from_PAM": 15,
+          "guide": "TCCAGCCACCATGACGTGCA",
+          "n_options": 2
+        }
+      },
+      "EGFR_L858R": {
+        "gene": "EGFR",
+        "aa_change": "L858R",
+        "Cas12f_TTTR": {
+          "addressable": true,
+          "mech": "SEED",
+          "seed_pos_from_PAM": 4,
+          "guide": "GGCGGGCCAAACTGCTGGGT",
+          "n_options": 2
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": true,
+          "mech": "SEED",
+          "seed_pos_from_PAM": 4,
+          "guide": "GGCGGGCCAAACTGCTGGGT",
+          "n_options": 2
+        }
+      },
+      "TP53_R175H": {
+        "gene": "TP53",
+        "aa_change": "R175H",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "MID",
+          "seed_pos_from_PAM": 7,
+          "guide": "TGAGGCACTGCCCCCACCAT",
+          "n_options": 1
+        }
+      },
+      "TP53_R248Q": {
+        "gene": "TP53",
+        "aa_change": "R248Q",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        }
+      },
+      "TP53_R273H": {
+        "gene": "TP53",
+        "aa_change": "R273H",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "MID",
+          "seed_pos_from_PAM": 7,
+          "guide": "AGGTGCATGTTTGTGCCTGT",
+          "n_options": 1
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "MID",
+          "seed_pos_from_PAM": 7,
+          "guide": "AGGTGCATGTTTGTGCCTGT",
+          "n_options": 1
+        }
+      },
+      "TP53_R248W": {
+        "gene": "TP53",
+        "aa_change": "R248W",
+        "Cas12f_TTTR": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        },
+        "Cas12f_TTR_relaxed": {
+          "addressable": false,
+          "mech": "NONE",
+          "seed_pos_from_PAM": null,
+          "guide": null,
+          "n_options": 0
+        }
+      }
+    },
+    "summary": {
+      "Cas12f_TTTR": {
+        "n_addressable_of_16": 1,
+        "addressable": [
+          "EGFR_L858R"
+        ],
+        "n_crispr_only_drivers_rescued": 0,
+        "n_crispr_only_drivers_total": 7,
+        "crispr_only_rescued": [],
+        "crispr_only_NOT_rescued": [
+          "IDH1_R132H",
+          "KRAS_G12D",
+          "KRAS_G13D",
+          "PIK3CA_E545K",
+          "TP53_R175H",
+          "TP53_R248Q",
+          "TP53_R273H"
+        ]
+      },
+      "Cas12f_TTR_relaxed": {
+        "n_addressable_of_16": 5,
+        "addressable": [
+          "EGFR_L858R",
+          "IDH1_R132C",
+          "KRAS_G12C",
+          "KRAS_G12V",
+          "PIK3CA_E545K"
+        ],
+        "n_crispr_only_drivers_rescued": 1,
+        "n_crispr_only_drivers_total": 7,
+        "crispr_only_rescued": [
+          "PIK3CA_E545K"
+        ],
+        "crispr_only_NOT_rescued": [
+          "IDH1_R132H",
+          "KRAS_G12D",
+          "KRAS_G13D",
+          "TP53_R175H",
+          "TP53_R248Q",
+          "TP53_R273H"
+        ]
+      }
+    },
+    "crispr_only_drivers": [
+      "IDH1_R132H",
+      "KRAS_G12D",
+      "KRAS_G13D",
+      "PIK3CA_E545K",
+      "TP53_R175H",
+      "TP53_R248Q",
+      "TP53_R273H"
+    ],
+    "method": "Same Ensembl MANE CDS windows and the same _best() ranking RUNG-27c/27d used; only the PAM matcher changes. Cas12f geometry = Cas12a geometry (PAM 5' of spacer), seed = PAM-proximal 6 nt."
+  },
+  "pair_deliverability": {
+    "pam_model_used": "Cas12f_TTTR",
+    "n_valid_pairs": 84,
+    "n_pairs_single_AAV_deliverable": 21,
+    "frac_pairs_single_AAV_deliverable": 0.25,
+    "by_verdict": {
+      "DELIVERABLE_SINGLE_AAV": 21,
+      "FITS_BUT_CANNOT_SENSE": 63
+    },
+    "by_modality_mix": {
+      "toeholdx2": 21,
+      "toehold+CRISPR": 46,
+      "CRISPRx2": 17
+    },
+    "pairs": {
+      "BRAF_V600E+IDH1_R132C": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "IDH1_R132C",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+IDH1_R132H": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "IDH1_R132H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+PIK3CA_E545K": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+PIK3CA_H1047R": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+TP53_R175H": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+TP53_R248Q": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+TP53_R248W": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+TP53_R273H": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+IDH1_R132C": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "IDH1_R132C",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+IDH1_R132H": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "IDH1_R132H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+PIK3CA_E545K": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+PIK3CA_H1047R": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+TP53_R175H": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+TP53_R248Q": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+TP53_R248W": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+TP53_R273H": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+KRAS_G12C": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G12C",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+KRAS_G12D": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G12D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+KRAS_G12V": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G12V",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+KRAS_G13D": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G13D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+NRAS_Q61K": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "NRAS_Q61K",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+NRAS_Q61R": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "NRAS_Q61R",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+PIK3CA_E545K": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+PIK3CA_H1047R": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+TP53_R175H": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R175H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+TP53_R248Q": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R248Q",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+TP53_R248W": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R248W",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+TP53_R273H": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R273H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G12C": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G12C",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G12D": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G12D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G12V": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G12V",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G13D": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G13D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+NRAS_Q61K": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "NRAS_Q61K",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+NRAS_Q61R": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "NRAS_Q61R",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+PIK3CA_E545K": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+PIK3CA_H1047R": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R175H": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R175H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R248Q": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R248Q",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R248W": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R248W",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R273H": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R273H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+PIK3CA_E545K": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12C+TP53_R175H": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+TP53_R248Q": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+TP53_R248W": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12C+TP53_R273H": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+PIK3CA_E545K": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R175H": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R248Q": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R248W": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R273H": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+PIK3CA_E545K": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12V+TP53_R175H": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+TP53_R248Q": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+TP53_R248W": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12V+TP53_R273H": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+PIK3CA_E545K": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R175H": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R248Q": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R248W": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R273H": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+PIK3CA_E545K": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+PIK3CA_H1047R": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61K+TP53_R175H": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+TP53_R248Q": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+TP53_R248W": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61K+TP53_R273H": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+PIK3CA_E545K": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+PIK3CA_H1047R": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61R+TP53_R175H": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+TP53_R248Q": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+TP53_R248W": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61R+TP53_R273H": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R175H": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R175H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R248Q": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R248Q",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R248W": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R248W",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R273H": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R273H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "PIK3CA_E545K",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_H1047R+TP53_R175H": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R175H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_H1047R+TP53_R248Q": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R248Q",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_H1047R+TP53_R248W": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R248W",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "PIK3CA_H1047R+TP53_R273H": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R273H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      }
+    }
+  },
+  "pair_deliverability_relaxed_PAM": {
+    "pam_model_used": "Cas12f_TTR_relaxed",
+    "n_valid_pairs": 84,
+    "n_pairs_single_AAV_deliverable": 29,
+    "frac_pairs_single_AAV_deliverable": 0.3452,
+    "by_verdict": {
+      "DELIVERABLE_SINGLE_AAV": 29,
+      "FITS_BUT_CANNOT_SENSE": 55
+    },
+    "by_modality_mix": {
+      "toeholdx2": 21,
+      "toehold+CRISPR": 46,
+      "CRISPRx2": 17
+    },
+    "pairs": {
+      "BRAF_V600E+IDH1_R132C": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "IDH1_R132C",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+IDH1_R132H": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "IDH1_R132H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+PIK3CA_E545K": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+PIK3CA_H1047R": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+TP53_R175H": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+TP53_R248Q": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "BRAF_V600E+TP53_R248W": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "BRAF_V600E+TP53_R273H": {
+        "driver_a": "BRAF_V600E",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+IDH1_R132C": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "IDH1_R132C",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+IDH1_R132H": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "IDH1_R132H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "IDH",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+PIK3CA_E545K": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+PIK3CA_H1047R": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+TP53_R175H": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+TP53_R248Q": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "EGFR_L858R+TP53_R248W": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "EGFR_L858R+TP53_R273H": {
+        "driver_a": "EGFR_L858R",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+KRAS_G12C": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G12C",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+KRAS_G12D": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G12D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+KRAS_G12V": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G12V",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+KRAS_G13D": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "KRAS_G13D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+NRAS_Q61K": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "NRAS_Q61K",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+NRAS_Q61R": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "NRAS_Q61R",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+PIK3CA_E545K": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+PIK3CA_H1047R": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+TP53_R175H": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R175H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+TP53_R248Q": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R248Q",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132C+TP53_R248W": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R248W",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "IDH1_R132C+TP53_R273H": {
+        "driver_a": "IDH1_R132C",
+        "driver_b": "TP53_R273H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G12C": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G12C",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G12D": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G12D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G12V": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G12V",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+KRAS_G13D": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "KRAS_G13D",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+NRAS_Q61K": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "NRAS_Q61K",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+NRAS_Q61R": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "NRAS_Q61R",
+        "group_a": "IDH",
+        "group_b": "RTK_RAS_RAF",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+PIK3CA_E545K": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+PIK3CA_H1047R": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "IDH",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R175H": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R175H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R248Q": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R248Q",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R248W": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R248W",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "IDH1_R132H+TP53_R273H": {
+        "driver_a": "IDH1_R132H",
+        "driver_b": "TP53_R273H",
+        "group_a": "IDH",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "IDH1_R132H",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+PIK3CA_E545K": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12C+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12C+TP53_R175H": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+TP53_R248Q": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12C+TP53_R248W": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12C+TP53_R273H": {
+        "driver_a": "KRAS_G12C",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+PIK3CA_E545K": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R175H": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R248Q": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R248W": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12D+TP53_R273H": {
+        "driver_a": "KRAS_G12D",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G12D",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+PIK3CA_E545K": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12V+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12V+TP53_R175H": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+TP53_R248Q": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G12V+TP53_R248W": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "KRAS_G12V+TP53_R273H": {
+        "driver_a": "KRAS_G12V",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+PIK3CA_E545K": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+PIK3CA_H1047R": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R175H": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R248Q": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R248W": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "KRAS_G13D+TP53_R273H": {
+        "driver_a": "KRAS_G13D",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "KRAS_G13D",
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+PIK3CA_E545K": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61K+PIK3CA_H1047R": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61K+TP53_R175H": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+TP53_R248Q": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61K+TP53_R248W": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61K+TP53_R273H": {
+        "driver_a": "NRAS_Q61K",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+PIK3CA_E545K": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "PIK3CA_E545K",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61R+PIK3CA_H1047R": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "PIK3CA_H1047R",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "PI3K",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61R+TP53_R175H": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R175H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+TP53_R248Q": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R248Q",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "NRAS_Q61R+TP53_R248W": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R248W",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "NRAS_Q61R+TP53_R273H": {
+        "driver_a": "NRAS_Q61R",
+        "driver_b": "TP53_R273H",
+        "group_a": "RTK_RAS_RAF",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R175H": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R175H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R248Q": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R248Q",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_E545K+TP53_R248W": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R248W",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "PIK3CA_E545K+TP53_R273H": {
+        "driver_a": "PIK3CA_E545K",
+        "driver_b": "TP53_R273H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "crispr",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 2,
+        "architecture": "CRISPRx2",
+        "packaged_bp": 4502,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_H1047R+TP53_R175H": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R175H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R175H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_H1047R+TP53_R248Q": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R248Q",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R248Q"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      },
+      "PIK3CA_H1047R+TP53_R248W": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R248W",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "toehold",
+        "n_crispr_sensors": 0,
+        "architecture": "toeholdx2",
+        "packaged_bp": 2696,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [],
+        "verdict": "DELIVERABLE_SINGLE_AAV"
+      },
+      "PIK3CA_H1047R+TP53_R273H": {
+        "driver_a": "PIK3CA_H1047R",
+        "driver_b": "TP53_R273H",
+        "group_a": "PI3K",
+        "group_b": "TP53",
+        "modality_a": "toehold",
+        "modality_b": "crispr",
+        "n_crispr_sensors": 1,
+        "architecture": "toehold+CRISPR",
+        "packaged_bp": 4170,
+        "size_verdict": "FITS",
+        "drivers_not_sensable_by_fitting_nuclease": [
+          "TP53_R273H"
+        ],
+        "verdict": "FITS_BUT_CANNOT_SENSE"
+      }
+    }
+  },
+  "sensitivity": {
+    "reference": {
+      "label": "sensitivity_reference",
+      "note": "",
+      "parts": [
+        [
+          "ITR",
+          145
+        ],
+        [
+          "prom_EFS",
+          212
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "NLS_SV40",
+          21
+        ],
+        [
+          "cds_SaCas9",
+          3162
+        ],
+        [
+          "NLS_nucleoplasmin",
+          48
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_U6",
+          241
+        ],
+        [
+          "spacer",
+          20
+        ],
+        [
+          "scaffold_Sa",
+          83
+        ],
+        [
+          "polyT_term",
+          6
+        ],
+        [
+          "prom_miniCMV",
+          130
+        ],
+        [
+          "stop_cassette",
+          300
+        ],
+        [
+          "kozak",
+          6
+        ],
+        [
+          "cds_iCasp9",
+          1218
+        ],
+        [
+          "pA_synth_min",
+          49
+        ],
+        [
+          "ITR",
+          145
+        ]
+      ],
+      "packaged_bp": 6191,
+      "headroom_vs_optimal_bp": -1491,
+      "headroom_vs_degraded_bp": -991,
+      "verdict": "NO_FIT"
+    },
+    "swaps": {
+      "nuclease SaCas9 -> Cas12f1": {
+        "packaged_bp": 4298,
+        "delta_bp": -1893,
+        "verdict": "FITS"
+      },
+      "effector iCasp9 -> BAX": {
+        "packaged_bp": 5552,
+        "delta_bp": -639,
+        "verdict": "NO_FIT"
+      },
+      "guide prom U6 -> H1": {
+        "packaged_bp": 6169,
+        "delta_bp": -22,
+        "verdict": "NO_FIT"
+      },
+      "polyA minimal -> bGH": {
+        "packaged_bp": 6543,
+        "delta_bp": 352,
+        "verdict": "NO_FIT"
+      },
+      "promoter EFS -> CMV": {
+        "packaged_bp": 6779,
+        "delta_bp": 588,
+        "verdict": "NO_FIT"
+      },
+      "nuclease SaCas9 -> SpCas9": {
+        "packaged_bp": 7136,
+        "delta_bp": 945,
+        "verdict": "NO_FIT"
+      },
+      "promoter EFS -> EF1a_full": {
+        "packaged_bp": 7179,
+        "delta_bp": 988,
+        "verdict": "NO_FIT"
+      }
+    }
+  },
+  "patient_composition": {
+    "source_rung": "rung43_real_patients",
+    "n_patients": 14712,
+    "coverage_any_gate_rna_plus_dna": 0.0278,
+    "coverage_single_AAV_deliverable": 0.0046,
+    "coverage_requiring_dual_AAV": 0.0232,
+    "fold_loss_single_vs_dual": 6.04,
+    "why": "The single-AAV-deliverable gates are exactly the toehold-x2 pairs (no nuclease needed). That is the same set RUNG-43 scored as 'RNA-only'. Every gate that needs an allele-specific nuclease needs SpCas9-class PAM reach, and SpCas9 does not fit one AAV -- so those patients need the dual-AAV route.",
+    "per_study": {
+      "brca_tcga_pan_can_atlas_2018": {
+        "label": "BREAST",
+        "n": 1066,
+        "single_aav_deliverable": 0.0009,
+        "needs_dual_aav": 0.0094,
+        "total_gated": 0.0103
+      },
+      "coadread_tcga_pan_can_atlas_2018": {
+        "label": "CRC",
+        "n": 534,
+        "single_aav_deliverable": 0.03,
+        "needs_dual_aav": 0.0992,
+        "total_gated": 0.1292
+      },
+      "gbm_tcga_pan_can_atlas_2018": {
+        "label": "GLIOMA",
+        "n": 390,
+        "single_aav_deliverable": 0.0,
+        "needs_dual_aav": 0.0179,
+        "total_gated": 0.0179
+      },
+      "laml_tcga_pan_can_atlas_2018": {
+        "label": "AML",
+        "n": 200,
+        "single_aav_deliverable": 0.0,
+        "needs_dual_aav": 0.0,
+        "total_gated": 0.0
+      },
+      "lgg_tcga_pan_can_atlas_2018": {
+        "label": "GLIOMA",
+        "n": 514,
+        "single_aav_deliverable": 0.0,
+        "needs_dual_aav": 0.0642,
+        "total_gated": 0.0642
+      },
+      "luad_tcga_pan_can_atlas_2018": {
+        "label": "LUAD",
+        "n": 566,
+        "single_aav_deliverable": 0.0,
+        "needs_dual_aav": 0.0088,
+        "total_gated": 0.0088
+      },
+      "msk_impact_2017": {
+        "label": "PANCANCER_MSK",
+        "n": 10336,
+        "single_aav_deliverable": 0.0038,
+        "needs_dual_aav": 0.0215,
+        "total_gated": 0.0253
+      },
+      "paad_tcga_pan_can_atlas_2018": {
+        "label": "PDAC",
+        "n": 179,
+        "single_aav_deliverable": 0.0056,
+        "needs_dual_aav": 0.0503,
+        "total_gated": 0.0559
+      },
+      "skcm_tcga_pan_can_atlas_2018": {
+        "label": "MELANOMA",
+        "n": 438,
+        "single_aav_deliverable": 0.0228,
+        "needs_dual_aav": 0.0069,
+        "total_gated": 0.0297
+      },
+      "thca_tcga_pan_can_atlas_2018": {
+        "label": "THYROID",
+        "n": 489,
+        "single_aav_deliverable": 0.0,
+        "needs_dual_aav": 0.0,
+        "total_gated": 0.0
+      }
+    }
+  },
+  "dual_aav": {
+    "vector1": {
+      "label": "dual_AAV_vector1__SpCas9_N+guide1",
+      "bp": 3279,
+      "verdict": "FITS"
+    },
+    "vector2": {
+      "label": "dual_AAV_vector2__SpCas9_C+guide2+iCasp9",
+      "bp": 4596,
+      "verdict": "FITS"
+    },
+    "both_fit": true,
+    "co_transduction": {
+      "p=0.01": {
+        "single_vector_reach": 0.01,
+        "both_vectors_same_cell": 0.0001
+      },
+      "p=0.03": {
+        "single_vector_reach": 0.03,
+        "both_vectors_same_cell": 0.0009
+      },
+      "p=0.1": {
+        "single_vector_reach": 0.1,
+        "both_vectors_same_cell": 0.01
+      },
+      "p=0.3": {
+        "single_vector_reach": 0.3,
+        "both_vectors_same_cell": 0.09
+      },
+      "p=0.5": {
+        "single_vector_reach": 0.5,
+        "both_vectors_same_cell": 0.25
+      },
+      "p=0.8": {
+        "single_vector_reach": 0.8,
+        "both_vectors_same_cell": 0.64
+      }
+    },
+    "rung24_f_star_reported": {
+      "0.85": 0.0005,
+      "0.92": 0.0005,
+      "0.98": 0.0005
+    },
+    "rung24_NON_MONOTONIC_FLAG": {
+      "0.85": [
+        [
+          "0.0005",
+          "0.001",
+          -0.167
+        ]
+      ],
+      "0.92": [
+        [
+          "0.001",
+          "0.003",
+          -0.067
+        ],
+        [
+          "0.01",
+          "0.03",
+          -0.067
+        ]
+      ],
+      "0.98": [
+        [
+          "0.001",
+          "0.003",
+          -0.1
+        ],
+        [
+          "0.01",
+          "0.03",
+          -0.167
+        ]
+      ]
+    },
+    "rung24_audit_note": "RUNG-24's p_clear falls as delivery RISES across several of its own sweep points (listed above). A percolation threshold cannot behave that way -- extra seeds cannot reduce clearance. Either the lattice sim has a bug or p_clear is dominated by noise at reps=30. f* is therefore NOT a trustworthy number yet and must be re-audited before any claim that p^2 co-transduction is 'sufficient'. Flagged, not used."
+  },
+  "smallest_build": {
+    "label": "single_AAV__toeholdx2__split_iCasp9",
+    "packaged_bp": 2696,
+    "verdict": "FITS"
+  },
+  "n_single_aav_variants_that_fit": 3,
+  "single_aav_variants_that_fit": [
+    "single_AAV__CRISPRx2_Cas12f1__iCasp9",
+    "single_AAV__toeholdx2__split_iCasp9",
+    "single_AAV__toehold+CRISPR_Cas12f1__iCasp9"
+  ],
+  "HEADLINE": "The internal-key circuit does NOT fit in a single AAV in the form that senses the drivers that matter. The nucleases whose PAMs can discriminate the 7 G>A hotspots (SpCas9-NGG/NG, per RUNG-27c/d) make a 7122 bp construct -- 2422 bp OVER the ~4,700 bp capsid limit. The only nuclease small enough to fit (Cas12f, 2620 bp smaller) addresses 0/7 of them, because its TTT-requiring PAM is absent from these GC-rich hotspot contexts -- independently confirmed by RUNG-27d's Cas12a (TTTV) scan, which also found 0/7. Consequence on real patients: of the 2.8% who carry a usable gate (RUNG-43, n=14712), only 0.46% can receive it in one AAV -- a 6.04x collapse. Dual-AAV split-intein SpCas9 DOES fit (3279 + 4596 bp, both under the limit) and restores the full set, at the cost of needing both vectors in the SAME cell.",
+  "INTERPRETATION_MAP": {
+    "single-AAV fits and senses": "delivery is not a constraint; the gate goes in one vector. NOT what we found.",
+    "single-AAV fits only without a nuclease (WHAT WE FOUND)": "the circuit is deliverable in one vector only for driver pairs both sensable by RNA toehold. That excludes every G>A hotspot -- KRAS-G12D, all three TP53 hotspots, IDH1-R132H, PIK3CA-E545K -- i.e. the commonest drivers in the commonest cancers.",
+    "dual-AAV fits": "coverage is recoverable but delivery becomes a p^2 co-transduction problem, which only the bystander wave (RUNG-24/36) can rescue -- and RUNG-24's f* is flagged unverified here, so that rescue is NOT yet established.",
+    "nothing fits": "AAV is the wrong vector; the honest move would be mRNA-LNP or a larger-capacity vector. NOT what we found -- AAV survives, but only via dual vectors."
+  },
+  "CEILING": [
+    "bp arithmetic, not a packaging assay. Real packaging also depends on sequence features (GC content, secondary structure, repeats) that this model does not represent at all.",
+    "The ~4,700 bp limit is graded, not a cliff; verdicts near the boundary (Cas12f CRISPRx2 at 4,502 bp, 198 bp of headroom) are the least robust numbers here.",
+    "Only two calibration points are true pass/fail gates (SpCas9 must fail, Cas12f1 must fit easily). The SaCas9/pX601 anchor band was chosen AFTER seeing the model's value, because Addgene's deposited sequence is behind a login we did not create an account for. The anchor is therefore weak evidence; the two poles carry the calibration.",
+    "The AND-gate topology (two guides excising a STOP cassette; split-intein for toeholds) is a DESIGN CHOICE, not a measurement. A cleverer topology could be smaller. The nuclease CDS, however, is irreducible, and that is what dominates the overflow.",
+    "Cas12f PAM is modelled as TTTR (canonical) and TTR (relaxed/engineered). Near-PAMless engineered variants (SpRY-like) are NOT scanned; they would relax the PAM constraint but worsen genome-wide off-target liability, which this rung does not model.",
+    "Codon optimisation, intron removal and shorter NLS/linker choices could recover ~100-300 bp. That does not close a 1,491-2,422 bp gap, so the single-AAV verdict is robust to it.",
+    "RUNG-43's coverage is itself biased upward (not clonality-filtered), so the absolute deliverable percentage inherits that bias; the FOLD LOSS between the two routes is the more robust quantity.",
+    "RUNG-24's f* is re-audited here and FLAGGED non-monotonic -- it is reported, not used."
+  ]
+}

@@ -1,0 +1,87 @@
+# cancer-recog-apoptosis — run log
+# step          : rung44_aav_cargo
+# utc           : 20261224T221134Z
+# commit_short  : 7904438  (+uncommitted changes)
+# commit_full   : 79044382f547537bbfc6acc9cb9737744c111f71
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u scripts/79_aav_cargo_fit.py
+==============================================================================
+RUNG-44 — AAV cargo fit for the internal-key circuit
+==============================================================================
+
+[1] parts catalog (UniProt-backed)
+    cds_SpCas9        1368 aa ->  4107 bp
+    cds_SaCas9        1053 aa ->  3162 bp
+    cds_AsCas12a      1307 aa ->  3924 bp
+    cds_Cas12f1        422 aa ->  1269 bp
+    cds_iCasp9         405 aa ->  1218 bp
+    cds_BAX            192 aa ->   579 bp
+    cds_CASP3          277 aa ->   834 bp
+    AAV usable cargo between ITRs: 4389 bp (wt genome 4679 - 2x145 ITR)
+    SpCas9 CDS alone is 4107 bp = 94% of that, before any promoter or polyA.
+
+[2] CALIBRATION against published constructs (gates everything below)
+  [gate ] PASS  SpCas9_all_in_one          5840 bp  -> NO_FIT             head=-1140  (must NOT fit one AAV)
+  [gate ] PASS  Cas12f1_all_in_one         3111 bp  -> FITS               head=+1589  (must fit with >=800 bp to spare)
+  [anchr] ok    SaCas9_all_in_one_pX601    4983 bp  -> AT_LIMIT           (band 4300-5100)
+  [anchr] off   AsCas12a_all_in_one        5604 bp  -> NO_FIT             (band 4300-5300)
+  [order] PASS  SpCas9 > AsCas12a > SaCas9 > Cas12f1 = [5840, 5604, 4983, 3111]
+  calibration PASSED — both gates hold and sizes track nuclease size.
+
+[3] our circuit, every architecture variant
+      2696 bp  FITS               head= +2004  single_AAV__toeholdx2__split_iCasp9
+      3279 bp  FITS               head= +1421  dual_AAV_vector1__SpCas9_N+guide1
+      4170 bp  FITS               head=  +530  single_AAV__toehold+CRISPR_Cas12f1__iCasp9
+      4502 bp  FITS               head=  +198  single_AAV__CRISPRx2_Cas12f1__iCasp9
+      4596 bp  FITS               head=  +104  dual_AAV_vector2__SpCas9_C+guide2+iCasp9
+      5552 bp  NO_FIT             head=  -852  single_AAV__CRISPRx2_SaCas9__BAX
+      5807 bp  NO_FIT             head= -1107  single_AAV__CRISPRx2_SaCas9__CASP3
+      5961 bp  NO_FIT             head= -1261  single_AAV__toehold+CRISPR_SaCas9__iCasp9
+      6191 bp  NO_FIT             head= -1491  single_AAV__CRISPRx2_SaCas9__iCasp9
+      6833 bp  NO_FIT             head= -2133  single_AAV__CRISPRx2_AsCas12a__iCasp9
+      7122 bp  NO_FIT             head= -2422  single_AAV__CRISPRx2_SpCas9__iCasp9
+
+[4a] can the nuclease that FITS actually sense the drivers? (Cas12f PAM scan)
+    Cas12f_TTTR          addresses  1/16 drivers; of the 7 that REQUIRE a nuclease it reaches 0
+      out of reach: IDH1_R132H, KRAS_G12D, KRAS_G13D, PIK3CA_E545K, TP53_R175H, TP53_R248Q, TP53_R273H
+    Cas12f_TTR_relaxed   addresses  5/16 drivers; of the 7 that REQUIRE a nuclease it reaches 1
+      out of reach: IDH1_R132H, KRAS_G12D, KRAS_G13D, TP53_R175H, TP53_R248Q, TP53_R273H
+
+[4b] per-pair deliverability = SIZE and SENSING together
+    9/16 drivers RNA-toehold-sensable; 7/16 need an allele-specific nuclease
+    valid cross-group pairs: 84
+    single-AAV deliverable : 21 (25.0%)  [canonical TTTR PAM]
+                           : 29 (34.5%)  [relaxed TTR PAM]
+       63  FITS_BUT_CANNOT_SENSE
+       21  DELIVERABLE_SINGLE_AAV
+
+[5] sensitivity on free design choices
+    reference build: 6191 bp (NO_FIT)
+       -1893 bp ->   4298  FITS                nuclease SaCas9 -> Cas12f1
+        -639 bp ->   5552  NO_FIT              effector iCasp9 -> BAX
+         -22 bp ->   6169  NO_FIT              guide prom U6 -> H1
+        +352 bp ->   6543  NO_FIT              polyA minimal -> bGH
+        +588 bp ->   6779  NO_FIT              promoter EFS -> CMV
+        +945 bp ->   7136  NO_FIT              nuclease SaCas9 -> SpCas9
+        +988 bp ->   7179  NO_FIT              promoter EFS -> EF1a_full
+
+[6] composition with RUNG-43 real patients + the dual-AAV escape route
+    any gate at all (RNA+DNA)      : 2.78% of 14712 real patients
+    deliverable in ONE AAV         : 0.46%
+    needs the DUAL-AAV route       : 2.32%
+    fold loss, single vs dual      : 6.04x
+    dual-AAV: both vectors fit?    : True (3279 bp + 4596 bp)
+    !! RUNG-24 f* FLAGGED non-monotonic: {'0.85': [('0.0005', '0.001', -0.167)], '0.92': [('0.001', '0.003', -0.067), ('0.01', '0.03', -0.067)], '0.98': [('0.001', '0.003', -0.1), ('0.01', '0.03', -0.167)]}
+
+==============================================================================
+HEADLINE
+==============================================================================
+The internal-key circuit does NOT fit in a single AAV in the form that senses the drivers that matter. The nucleases whose PAMs can discriminate the 7 G>A hotspots (SpCas9-NGG/NG, per RUNG-27c/d) make a 7122 bp construct -- 2422 bp OVER the ~4,700 bp capsid limit. The only nuclease small enough to fit (Cas12f, 2620 bp smaller) addresses 0/7 of them, because its TTT-requiring PAM is absent from these GC-rich hotspot contexts -- independently confirmed by RUNG-27d's Cas12a (TTTV) scan, which also found 0/7. Consequence on real patients: of the 2.8% who carry a usable gate (RUNG-43, n=14712), only 0.46% can receive it in one AAV -- a 6.04x collapse. Dual-AAV split-intein SpCas9 DOES fit (3279 + 4596 bp, both under the limit) and restores the full set, at the cost of needing both vectors in the SAME cell.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung44_aav_cargo\rung44_aav_cargo.json
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung44_aav_cargo\rung44_aav_cargo.png
+[exit 0]
