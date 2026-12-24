@@ -68,8 +68,31 @@ RUNG-44's escape hatch was dual-AAV, justified by RUNG-24's delivery threshold f
   co-transduction must succeed in *every* focus, so "p² is small but non-zero" does not carry a
   metastatic tumour. Real tissue sits **between** the arms (bystander range is finite but non-zero,
   R12p/36) — the rung **brackets**, it does not pinpoint.
-- **Consequence:** any claim resting on f\* — including **R36's "delivery ⊥ kill above p_c"** —
-  needs re-deriving on a model that actually has a transition.
+- **⚠️ SCOPE CORRECTION (R50).** I first wrote that *any* claim resting on f\* — including R36's
+  "delivery ⊥ kill above p_c" — needed re-deriving. **That was too strong.** R24 has **regrowth**
+  and its flat P(clear) came from regrowth re-merging the tumour; **R36 has no regrowth**, is a
+  clean percolation model, and its threshold in the coupling `b` is genuine. R45's verdict does
+  **not** transfer to it. The axis R36/37/38 actually miss is **focus count**.
+
+## 🔁 R36/R37/R38 RE-DERIVED ACROSS FOCUS COUNT (R50) — the rim, not the leak, is binding
+
+All three assume **one contiguous tumour** (R36 a full lattice; R37/R38 a single centred disk,
+`frac=0.126`). R50 re-runs *their own code* with the tumour split into F equal foci of the **same
+total area**, so only geometry changes. All four controls reproduce first — including R38's
+molecular leak **exactly** (4.6296e-06) — and measured perimeter ratios are **1.00/2.00/2.95/4.00**
+against √F.
+
+| | finding |
+|---|---|
+| **R36** | ⚠️ **"delivery ⊥ kill" is an F=1 statement.** Minimum delivery for 99% clearance rises **0.002 → 0.020 (10×)** from one mass to 16 foci at b_t=0.8. Also: the collapse to "a few percent" needs b well above p_c — at b=0.6 f\* is still 0.70–0.90 |
+| **R37** | ⚠️ **the rim is not a fixed cost — it scales with boundary.** rim(16)/rim(1) = **3.55–4.47×** against predicted √16=4.00, and the **rim DEPTH is constant** across F (0.5 cells at b_n=0.2 for both F=1 and F=16), so the mechanism is verified, not merely correlated. At b_n=0.45, F=16 the contained wave takes **26% of normal tissue** |
+| **R38** | ⚠️ **the composition law optimises the wrong term.** leak×amp is **F-independent** at 1.3e-05, while R37's rim at the same gate is **3.45e-03**, rising to **4.83e-02** at b_n=0.35/F=16 — the rim exceeds the leak term by **4–5 orders of magnitude**, so R38's levers (N, ρ, transience) move a ~1e-7 term beside an unoptimised ~1e-2 one. **Not reported as an R38 error:** R37 named the rim an intrinsic *surgical margin* and R38's law is about body-wide leak-driven death. The new result is the **scaling** |
+
+**Net:** R38 unified efficacy and safety through localised delivery — that unification is an **F=1
+artifact**. Fragmenting forces **broader** delivery *and* yields **more** boundary, so both move the
+wrong way together. **Metastatic disease — the case systemic delivery exists for — is exactly where
+the envelope is weakest.** Distinct from R39, which covers *distant* deposits that never received
+the circuit.
 
 ## External key — where we are RIGHT NOW
 - ❌ **IDH1-R132H** CLOSED — His↔Arg too subtle; binder binds but can't discriminate (NULL ×4 incl. negative design). R26c/d/f.
