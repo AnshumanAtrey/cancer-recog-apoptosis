@@ -65,3 +65,45 @@ RUNG-45 — re-audit of RUNG-24's delivery threshold f*
     p_wave=0.85  k=5     f=0.00217  p_clear=0.730 [0.677,0.777]
     p_wave=0.85  k=8     f=0.00347  p_clear=0.770 [0.719,0.814]
     p_wave=0.85  k=12    f=0.00521  p_clear=0.700 [0.646,0.749]
+    p_wave=0.85  k=20    f=0.00868  p_clear=0.737 [0.684,0.783]
+    p_wave=0.85  k=35    f=0.01519  p_clear=0.717 [0.663,0.765]
+    p_wave=0.85  k=60    f=0.02604  p_clear=0.753 [0.702,0.799]
+    p_wave=0.85  k=100   f=0.04340  p_clear=0.703 [0.649,0.752]
+    p_wave=0.85  k=180   f=0.07812  p_clear=0.730 [0.677,0.777]
+    p_wave=0.85  k=320   f=0.13889  p_clear=0.783 [0.733,0.826]
+    -> p_wave=0.85: f* interval [None, 0.000434]
+    p_wave=0.92  k=1     f=0.00043  p_clear=0.920 [0.884,0.946]
+    p_wave=0.92  k=2     f=0.00087  p_clear=0.880 [0.838,0.912]
+    p_wave=0.92  k=3     f=0.00130  p_clear=0.917 [0.880,0.943]
+    p_wave=0.92  k=5     f=0.00217  p_clear=0.900 [0.861,0.929]
+    p_wave=0.92  k=8     f=0.00347  p_clear=0.880 [0.838,0.912]
+    p_wave=0.92  k=12    f=0.00521  p_clear=0.900 [0.861,0.929]
+    p_wave=0.92  k=20    f=0.00868  p_clear=0.870 [0.827,0.903]
+    p_wave=0.92  k=35    f=0.01519  p_clear=0.883 [0.842,0.915]
+    p_wave=0.92  k=60    f=0.02604  p_clear=0.893 [0.853,0.923]
+    p_wave=0.92  k=100   f=0.04340  p_clear=0.897 [0.857,0.926]
+    p_wave=0.92  k=180   f=0.07812  p_clear=0.887 [0.846,0.918]
+    p_wave=0.92  k=320   f=0.13889  p_clear=0.907 [0.868,0.935]
+    -> p_wave=0.92: f* interval [None, 0.000434]
+    p_wave=0.98  k=1     f=0.00043  p_clear=0.887 [0.846,0.918]
+    p_wave=0.98  k=2     f=0.00087  p_clear=0.887 [0.846,0.918]
+    p_wave=0.98  k=3     f=0.00130  p_clear=0.873 [0.831,0.906]
+    p_wave=0.98  k=5     f=0.00217  p_clear=0.900 [0.861,0.929]
+    p_wave=0.98  k=8     f=0.00347  p_clear=0.913 [0.876,0.940]
+    p_wave=0.98  k=12    f=0.00521  p_clear=0.883 [0.842,0.915]
+    p_wave=0.98  k=20    f=0.00868  p_clear=0.893 [0.853,0.923]
+    p_wave=0.98  k=35    f=0.01519  p_clear=0.913 [0.876,0.940]
+    p_wave=0.98  k=60    f=0.02604  p_clear=0.887 [0.846,0.918]
+    p_wave=0.98  k=100   f=0.04340  p_clear=0.890 [0.850,0.921]
+    p_wave=0.98  k=180   f=0.07812  p_clear=0.910 [0.872,0.937]
+    p_wave=0.98  k=320   f=0.13889  p_clear=0.867 [0.824,0.901]
+    -> p_wave=0.98: f* interval [None, 0.000434]
+
+[S4] what RUNG-44 needs: dual-AAV co-transduction requirement
+    p_wave=0.85: dual-AAV needs p^2 >= 0.000434, i.e. each vector must independently reach >= 2.08% of tumour cells
+    p_wave=0.92: dual-AAV needs p^2 >= 0.000434, i.e. each vector must independently reach >= 2.08% of tumour cells
+    p_wave=0.98: dual-AAV needs p^2 >= 0.000434, i.e. each vector must independently reach >= 2.08% of tumour cells
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung45_delivery_audit\rung45_delivery_audit.json
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung45_delivery_audit\rung45_delivery_audit.png
+[exit 0]

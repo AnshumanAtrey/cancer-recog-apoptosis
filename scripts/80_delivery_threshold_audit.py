@@ -231,6 +231,11 @@ def dual_aav_requirement(s3: dict, params: dict) -> dict:
         rows[pw] = {
             "f_star_upper": f_need,
             "p_required_single_vector": round(math.sqrt(f_need), 4),
+            "CAVEAT": ("f_star_upper is an UPPER BOUND ON A THRESHOLD THAT DOES NOT EXIST in this "
+                       "model. S3 found P(clear) FLAT across k=1..320 (three orders of magnitude), "
+                       "so this value is merely the smallest seeding tested, not a transition. Do "
+                       "NOT quote the per-vector figure without this caveat: RUNG-24 cannot "
+                       "validate RUNG-44's dual-AAV route, and that question remains OPEN."),
             "meaning": (f"dual-AAV needs p^2 >= {f_need}, i.e. each vector must independently "
                         f"reach >= {100*math.sqrt(f_need):.2f}% of tumour cells"),
         }

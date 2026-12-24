@@ -1,0 +1,628 @@
+{
+  "tag": "rung45_delivery_threshold_audit",
+  "utc": "20261224T230134Z",
+  "repo_sha": "3a46e48",
+  "question": "Is RUNG-24's f* trustworthy? RUNG-44 made it load-bearing for the dual-AAV escape route, and RUNG-24's own sweep is non-monotonic in f.",
+  "stage1": {
+    "reproduced": true,
+    "mismatches": [],
+    "rerun_sweep": {
+      "0.85": {
+        "0.0005": 0.8666666666666667,
+        "0.001": 0.7,
+        "0.003": 0.7,
+        "0.01": 0.7,
+        "0.03": 0.7666666666666667,
+        "0.1": 0.7333333333333333
+      },
+      "0.92": {
+        "0.0005": 0.8333333333333334,
+        "0.001": 0.9333333333333333,
+        "0.003": 0.8666666666666667,
+        "0.01": 0.9666666666666667,
+        "0.03": 0.9,
+        "0.1": 0.8666666666666667
+      },
+      "0.98": {
+        "0.0005": 0.9,
+        "0.001": 0.9333333333333333,
+        "0.003": 0.8333333333333334,
+        "0.01": 0.9666666666666667,
+        "0.03": 0.8,
+        "0.1": 0.8666666666666667
+      }
+    },
+    "params": {
+      "grid": 120,
+      "N0": 2304,
+      "reps": 30,
+      "fs": [
+        0.0005,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1
+      ],
+      "p_waves": [
+        0.85,
+        0.92,
+        0.98
+      ]
+    }
+  },
+  "stage2": {
+    "reps": 400,
+    "sweep": {
+      "0.85": {
+        "0.0005": {
+          "p_clear": 0.7875,
+          "ci95": [
+            0.7448,
+            0.8248
+          ],
+          "n": 400,
+          "k_seeds": 1
+        },
+        "0.001": {
+          "p_clear": 0.7825,
+          "ci95": [
+            0.7395,
+            0.8201
+          ],
+          "n": 400,
+          "k_seeds": 2
+        },
+        "0.003": {
+          "p_clear": 0.7125,
+          "ci95": [
+            0.6663,
+            0.7547
+          ],
+          "n": 400,
+          "k_seeds": 7
+        },
+        "0.01": {
+          "p_clear": 0.7175,
+          "ci95": [
+            0.6715,
+            0.7594
+          ],
+          "n": 400,
+          "k_seeds": 23
+        },
+        "0.03": {
+          "p_clear": 0.6925,
+          "ci95": [
+            0.6456,
+            0.7357
+          ],
+          "n": 400,
+          "k_seeds": 69
+        },
+        "0.1": {
+          "p_clear": 0.7425,
+          "ci95": [
+            0.6975,
+            0.7829
+          ],
+          "n": 400,
+          "k_seeds": 230
+        }
+      },
+      "0.92": {
+        "0.0005": {
+          "p_clear": 0.89,
+          "ci95": [
+            0.8555,
+            0.917
+          ],
+          "n": 400,
+          "k_seeds": 1
+        },
+        "0.001": {
+          "p_clear": 0.87,
+          "ci95": [
+            0.8335,
+            0.8995
+          ],
+          "n": 400,
+          "k_seeds": 2
+        },
+        "0.003": {
+          "p_clear": 0.8825,
+          "ci95": [
+            0.8472,
+            0.9105
+          ],
+          "n": 400,
+          "k_seeds": 7
+        },
+        "0.01": {
+          "p_clear": 0.9,
+          "ci95": [
+            0.8667,
+            0.9257
+          ],
+          "n": 400,
+          "k_seeds": 23
+        },
+        "0.03": {
+          "p_clear": 0.9175,
+          "ci95": [
+            0.8864,
+            0.9407
+          ],
+          "n": 400,
+          "k_seeds": 69
+        },
+        "0.1": {
+          "p_clear": 0.905,
+          "ci95": [
+            0.8723,
+            0.93
+          ],
+          "n": 400,
+          "k_seeds": 230
+        }
+      },
+      "0.98": {
+        "0.0005": {
+          "p_clear": 0.885,
+          "ci95": [
+            0.85,
+            0.9127
+          ],
+          "n": 400,
+          "k_seeds": 1
+        },
+        "0.001": {
+          "p_clear": 0.8725,
+          "ci95": [
+            0.8362,
+            0.9017
+          ],
+          "n": 400,
+          "k_seeds": 2
+        },
+        "0.003": {
+          "p_clear": 0.8975,
+          "ci95": [
+            0.8639,
+            0.9235
+          ],
+          "n": 400,
+          "k_seeds": 7
+        },
+        "0.01": {
+          "p_clear": 0.8975,
+          "ci95": [
+            0.8639,
+            0.9235
+          ],
+          "n": 400,
+          "k_seeds": 23
+        },
+        "0.03": {
+          "p_clear": 0.9125,
+          "ci95": [
+            0.8807,
+            0.9364
+          ],
+          "n": 400,
+          "k_seeds": 69
+        },
+        "0.1": {
+          "p_clear": 0.9025,
+          "ci95": [
+            0.8695,
+            0.9279
+          ],
+          "n": 400,
+          "k_seeds": 230
+        }
+      }
+    },
+    "significant_inversions": {},
+    "verdict": "NOISE \u2014 no inversion survives a 95% CI at this rep count; RUNG-24's non-monotonicity was an artifact of reps=30 on arithmetically-derived, correlated seeds"
+  },
+  "stage3": {
+    "reps": 300,
+    "k_levels": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12,
+      20,
+      35,
+      60,
+      100,
+      180,
+      320
+    ],
+    "sweep": {
+      "0.85": {
+        "1": {
+          "k": 1,
+          "f_equivalent": 0.000434,
+          "p_clear": 0.7733,
+          "ci95": [
+            0.7227,
+            0.8171
+          ]
+        },
+        "2": {
+          "k": 2,
+          "f_equivalent": 0.000868,
+          "p_clear": 0.71,
+          "ci95": [
+            0.6563,
+            0.7584
+          ]
+        },
+        "3": {
+          "k": 3,
+          "f_equivalent": 0.001302,
+          "p_clear": 0.7067,
+          "ci95": [
+            0.6528,
+            0.7553
+          ]
+        },
+        "5": {
+          "k": 5,
+          "f_equivalent": 0.00217,
+          "p_clear": 0.73,
+          "ci95": [
+            0.6771,
+            0.7771
+          ]
+        },
+        "8": {
+          "k": 8,
+          "f_equivalent": 0.003472,
+          "p_clear": 0.77,
+          "ci95": [
+            0.7191,
+            0.814
+          ]
+        },
+        "12": {
+          "k": 12,
+          "f_equivalent": 0.005208,
+          "p_clear": 0.7,
+          "ci95": [
+            0.6459,
+            0.7491
+          ]
+        },
+        "20": {
+          "k": 20,
+          "f_equivalent": 0.008681,
+          "p_clear": 0.7367,
+          "ci95": [
+            0.6841,
+            0.7833
+          ]
+        },
+        "35": {
+          "k": 35,
+          "f_equivalent": 0.015191,
+          "p_clear": 0.7167,
+          "ci95": [
+            0.6632,
+            0.7647
+          ]
+        },
+        "60": {
+          "k": 60,
+          "f_equivalent": 0.026042,
+          "p_clear": 0.7533,
+          "ci95": [
+            0.7016,
+            0.7987
+          ]
+        },
+        "100": {
+          "k": 100,
+          "f_equivalent": 0.043403,
+          "p_clear": 0.7033,
+          "ci95": [
+            0.6493,
+            0.7522
+          ]
+        },
+        "180": {
+          "k": 180,
+          "f_equivalent": 0.078125,
+          "p_clear": 0.73,
+          "ci95": [
+            0.6771,
+            0.7771
+          ]
+        },
+        "320": {
+          "k": 320,
+          "f_equivalent": 0.138889,
+          "p_clear": 0.7833,
+          "ci95": [
+            0.7333,
+            0.8262
+          ]
+        }
+      },
+      "0.92": {
+        "1": {
+          "k": 1,
+          "f_equivalent": 0.000434,
+          "p_clear": 0.92,
+          "ci95": [
+            0.8837,
+            0.9457
+          ]
+        },
+        "2": {
+          "k": 2,
+          "f_equivalent": 0.000868,
+          "p_clear": 0.88,
+          "ci95": [
+            0.8383,
+            0.912
+          ]
+        },
+        "3": {
+          "k": 3,
+          "f_equivalent": 0.001302,
+          "p_clear": 0.9167,
+          "ci95": [
+            0.8799,
+            0.9429
+          ]
+        },
+        "5": {
+          "k": 5,
+          "f_equivalent": 0.00217,
+          "p_clear": 0.9,
+          "ci95": [
+            0.8608,
+            0.9291
+          ]
+        },
+        "8": {
+          "k": 8,
+          "f_equivalent": 0.003472,
+          "p_clear": 0.88,
+          "ci95": [
+            0.8383,
+            0.912
+          ]
+        },
+        "12": {
+          "k": 12,
+          "f_equivalent": 0.005208,
+          "p_clear": 0.9,
+          "ci95": [
+            0.8608,
+            0.9291
+          ]
+        },
+        "20": {
+          "k": 20,
+          "f_equivalent": 0.008681,
+          "p_clear": 0.87,
+          "ci95": [
+            0.8272,
+            0.9034
+          ]
+        },
+        "35": {
+          "k": 35,
+          "f_equivalent": 0.015191,
+          "p_clear": 0.8833,
+          "ci95": [
+            0.8421,
+            0.9149
+          ]
+        },
+        "60": {
+          "k": 60,
+          "f_equivalent": 0.026042,
+          "p_clear": 0.8933,
+          "ci95": [
+            0.8533,
+            0.9234
+          ]
+        },
+        "100": {
+          "k": 100,
+          "f_equivalent": 0.043403,
+          "p_clear": 0.8967,
+          "ci95": [
+            0.8571,
+            0.9262
+          ]
+        },
+        "180": {
+          "k": 180,
+          "f_equivalent": 0.078125,
+          "p_clear": 0.8867,
+          "ci95": [
+            0.8458,
+            0.9178
+          ]
+        },
+        "320": {
+          "k": 320,
+          "f_equivalent": 0.138889,
+          "p_clear": 0.9067,
+          "ci95": [
+            0.8684,
+            0.9346
+          ]
+        }
+      },
+      "0.98": {
+        "1": {
+          "k": 1,
+          "f_equivalent": 0.000434,
+          "p_clear": 0.8867,
+          "ci95": [
+            0.8458,
+            0.9178
+          ]
+        },
+        "2": {
+          "k": 2,
+          "f_equivalent": 0.000868,
+          "p_clear": 0.8867,
+          "ci95": [
+            0.8458,
+            0.9178
+          ]
+        },
+        "3": {
+          "k": 3,
+          "f_equivalent": 0.001302,
+          "p_clear": 0.8733,
+          "ci95": [
+            0.8309,
+            0.9063
+          ]
+        },
+        "5": {
+          "k": 5,
+          "f_equivalent": 0.00217,
+          "p_clear": 0.9,
+          "ci95": [
+            0.8608,
+            0.9291
+          ]
+        },
+        "8": {
+          "k": 8,
+          "f_equivalent": 0.003472,
+          "p_clear": 0.9133,
+          "ci95": [
+            0.876,
+            0.9402
+          ]
+        },
+        "12": {
+          "k": 12,
+          "f_equivalent": 0.005208,
+          "p_clear": 0.8833,
+          "ci95": [
+            0.8421,
+            0.9149
+          ]
+        },
+        "20": {
+          "k": 20,
+          "f_equivalent": 0.008681,
+          "p_clear": 0.8933,
+          "ci95": [
+            0.8533,
+            0.9234
+          ]
+        },
+        "35": {
+          "k": 35,
+          "f_equivalent": 0.015191,
+          "p_clear": 0.9133,
+          "ci95": [
+            0.876,
+            0.9402
+          ]
+        },
+        "60": {
+          "k": 60,
+          "f_equivalent": 0.026042,
+          "p_clear": 0.8867,
+          "ci95": [
+            0.8458,
+            0.9178
+          ]
+        },
+        "100": {
+          "k": 100,
+          "f_equivalent": 0.043403,
+          "p_clear": 0.89,
+          "ci95": [
+            0.8495,
+            0.9206
+          ]
+        },
+        "180": {
+          "k": 180,
+          "f_equivalent": 0.078125,
+          "p_clear": 0.91,
+          "ci95": [
+            0.8722,
+            0.9374
+          ]
+        },
+        "320": {
+          "k": 320,
+          "f_equivalent": 0.138889,
+          "p_clear": 0.8667,
+          "ci95": [
+            0.8235,
+            0.9005
+          ]
+        }
+      }
+    },
+    "f_star_interval": {
+      "0.85": {
+        "k_lower_bound": null,
+        "k_upper_bound": 1,
+        "f_interval": [
+          null,
+          0.000434
+        ],
+        "note": "f* lies between these; k_lower_bound None means even the smallest k tested already clears >=50%, so f* is at or below 1 seed and the sweep cannot resolve it further on this lattice"
+      },
+      "0.92": {
+        "k_lower_bound": null,
+        "k_upper_bound": 1,
+        "f_interval": [
+          null,
+          0.000434
+        ],
+        "note": "f* lies between these; k_lower_bound None means even the smallest k tested already clears >=50%, so f* is at or below 1 seed and the sweep cannot resolve it further on this lattice"
+      },
+      "0.98": {
+        "k_lower_bound": null,
+        "k_upper_bound": 1,
+        "f_interval": [
+          null,
+          0.000434
+        ],
+        "note": "f* lies between these; k_lower_bound None means even the smallest k tested already clears >=50%, so f* is at or below 1 seed and the sweep cannot resolve it further on this lattice"
+      }
+    }
+  },
+  "dual_aav_requirement": {
+    "basis": "p^2 co-transduction vs the f* interval from S3",
+    "per_p_wave": {
+      "0.85": {
+        "f_star_upper": 0.000434,
+        "p_required_single_vector": 0.0208,
+        "meaning": "dual-AAV needs p^2 >= 0.000434, i.e. each vector must independently reach >= 2.08% of tumour cells"
+      },
+      "0.92": {
+        "f_star_upper": 0.000434,
+        "p_required_single_vector": 0.0208,
+        "meaning": "dual-AAV needs p^2 >= 0.000434, i.e. each vector must independently reach >= 2.08% of tumour cells"
+      },
+      "0.98": {
+        "f_star_upper": 0.000434,
+        "p_required_single_vector": 0.0208,
+        "meaning": "dual-AAV needs p^2 >= 0.000434, i.e. each vector must independently reach >= 2.08% of tumour cells"
+      }
+    },
+    "N0": 2304
+  }
+}
