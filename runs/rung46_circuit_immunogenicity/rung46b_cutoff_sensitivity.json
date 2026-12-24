@@ -1,0 +1,81 @@
+{
+  "tag": "rung46b_47b_cutoff_sensitivity",
+  "utc": "20261224T230741Z",
+  "repo_sha": "67d56f8",
+  "cutoffs": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "rows": {
+    "0.5": {
+      "A_epitopes": 1,
+      "B_epitopes": 282,
+      "breadth_ratio": 282.0,
+      "A_pop": 0.43,
+      "B_pop": 0.975,
+      "incumbent_junction_pop": 0.0,
+      "best_junction_pop": 0.0,
+      "F36V_alleles_GAINED": 1,
+      "F36V_alleles_LOST": 1
+    },
+    "1.0": {
+      "A_epitopes": 3,
+      "B_epitopes": 435,
+      "breadth_ratio": 145.0,
+      "A_pop": 0.5752,
+      "B_pop": 0.975,
+      "incumbent_junction_pop": 0.1,
+      "best_junction_pop": 0.0,
+      "F36V_alleles_GAINED": 1,
+      "F36V_alleles_LOST": 1
+    },
+    "1.5": {
+      "A_epitopes": 3,
+      "B_epitopes": 547,
+      "breadth_ratio": 182.3,
+      "A_pop": 0.6486,
+      "B_pop": 0.975,
+      "incumbent_junction_pop": 0.154,
+      "best_junction_pop": 0.1,
+      "F36V_alleles_GAINED": 2,
+      "F36V_alleles_LOST": 2
+    },
+    "2.0": {
+      "A_epitopes": 4,
+      "B_epitopes": 629,
+      "breadth_ratio": 157.2,
+      "A_pop": 0.761,
+      "B_pop": 0.975,
+      "incumbent_junction_pop": 0.4937,
+      "best_junction_pop": 0.1,
+      "F36V_alleles_GAINED": 2,
+      "F36V_alleles_LOST": 2
+    },
+    "3.0": {
+      "A_epitopes": 4,
+      "B_epitopes": 762,
+      "breadth_ratio": 190.5,
+      "A_pop": 0.9008,
+      "B_pop": 0.975,
+      "incumbent_junction_pop": 0.8067,
+      "best_junction_pop": 0.3836,
+      "F36V_alleles_GAINED": 1,
+      "F36V_alleles_LOST": 5
+    }
+  },
+  "claims": {
+    "C1_routeB_breadth_much_larger": true,
+    "C2_routeA_not_epitope_free": true,
+    "C3_F36V_gains_at_least_one_allele_WT_lacks": true,
+    "C4_best_linker_beats_incumbent": true
+  },
+  "HEADLINE": "Across MHCflurry %rank cutoffs 0.5-3.0, the RUNG-46/47 conclusions behave as follows: Route B's epitope breadth stays an order of magnitude or more above Route A's at every cutoff (ROBUST); Route A is never epitope-free, so 'all human therefore invisible' is false at every cutoff (ROBUST); F36V gains at least one allele its wild type does not reach, at every cutoff (ROBUST); and RUNG-47's best linker never loses to the incumbent (ROBUST). The absolute POPULATION percentages move a lot with the cutoff and should always be quoted as a range, not a point -- Route A 43-90% and Route B 98-98% -- which is exactly why the COMPARISON (breadth), not the population figure, carries the finding.",
+  "CEILING": [
+    "Sensitivity to the PRESENTATION cutoff only. The self-filter (exact 9-mer vs SwissProt canonical) and the allele panel are unchanged, and their ceilings from RUNG-46 still apply.",
+    "Presentation is still not immunogenicity at any cutoff.",
+    "The band stops at 0.5 because below it almost nothing survives for any construct, which says nothing about the comparison being tested."
+  ]
+}

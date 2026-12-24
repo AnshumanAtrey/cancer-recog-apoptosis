@@ -110,3 +110,36 @@ binding — which is why it had to be measured per allele rather than asserted.
   Route B's real risk **higher** than this presentation-only analysis shows.
 - HLA carrier frequencies are European-weighted; population percentages shift with ancestry.
 - **MHC class II is not modelled at all** (CD4 help, antibody responses).
+
+---
+
+## Cutoff sensitivity (RUNG-46b/47b — project rule 3)
+
+The numbers above use one MHCflurry %rank cutoff. Rule 3 requires threshold-sensitive numbers as
+ranges, so `scripts/85_immunogenicity_sensitivity.py` sweeps 0.5–3.0
+(`rung46b_cutoff_sensitivity.json`, log `runs/logs/rung46b_cutoff_sensitivity_20261224T230619Z_67d56f8.log`).
+
+| cutoff | Route A ep. | Route B ep. | breadth | A pop. | B pop. | incumbent linker | best linker |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.5 | 1 | 282 | 282× | 43.0% | 97.5% | 0.0% | 0.0% |
+| 1.0 | 3 | 435 | 145× | 57.5% | 97.5% | 10.0% | 0.0% |
+| 1.5 | 3 | 547 | 182× | 64.9% | 97.5% | 15.4% | 10.0% |
+| 2.0 | 4 | 629 | 157× | 76.1% | 97.5% | 49.4% | 10.0% |
+| 3.0 | 4 | 762 | 190× | 90.1% | 97.5% | 80.7% | 38.4% |
+
+**All four load-bearing claims are ROBUST across the whole band:**
+
+1. Route B's epitope breadth stays **145–282×** Route A's — never close.
+2. Route A is **never epitope-free** — "all human, therefore invisible" is false at every cutoff.
+3. F36V **gains ≥1 allele its wild type does not reach** at every cutoff.
+4. RUNG-47's best linker **never loses** to the incumbent.
+
+**What is NOT robust is the population percentage.** Route A moves 43% → 90% across the band while
+the breadth ratio barely moves. So the population figure must be quoted as a **range, not a point**,
+and the **comparison (breadth) is what carries the finding** — which is what this rung said from
+the start about the metric saturating.
+
+One honest nuance the sweep exposes: F36V's gain/lose pattern runs 1/1, 1/1, 2/2, 2/2, **1/5**. At
+loose cutoffs it *removes* more alleles than it adds. F36V does not uniformly raise immunogenicity —
+it **shifts which alleles present the region**, always creating at least one the wild type lacks.
+That matches this rung's own "2 created, 2 destroyed" finding rather than contradicting it.
