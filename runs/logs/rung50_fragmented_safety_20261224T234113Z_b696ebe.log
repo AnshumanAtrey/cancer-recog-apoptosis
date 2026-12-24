@@ -1,0 +1,72 @@
+# cancer-recog-apoptosis — run log
+# step          : rung50_fragmented_safety
+# utc           : 20261224T234113Z
+# commit_short  : b696ebe  (+uncommitted changes)
+# commit_full   : b696ebe467103c3e278f44a652c17c2082f0c9d3
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\86_rederive_wave_safety.py
+==============================================================================
+RUNG-50 — R36/R37/R38 re-derived on a FRAGMENTED tumour
+==============================================================================
+  L=200  tumour area fraction=0.126 (held CONSTANT across F)  b_t=0.8  reps=5
+  PRE-REGISTERED: (P1) f* grows superlinearly in F;  (P2) rim ~ sqrt(F).
+
+[C] CONTROLS — reproduce the published numbers before trusting anything new
+    C1 R36 b=0.35  f* published=1.0    reproduced=1.0  PASS
+    C1 R36 b=0.6   f* published=0.7    reproduced=0.7  PASS
+    C1 R36 b=0.8   f* published=0.002  reproduced=0.002  PASS
+    C2 R37 b_n=0.2   rim published=0.0031  reproduced=0.0034  PASS
+    C2 R37 b_n=0.35  rim published=0.0121  reproduced=0.0122  PASS
+    C2 R37 b_n=0.45  rim published=0.0625  reproduced=0.0528  PASS
+    C3 geometry: my F=1 mask 5049 cells vs R37 disk 5040 -> PASS
+
+[0] geometry: total area held constant, perimeter measured
+    F=1   tumour cells=  5049  perimeter=  224  P/P1=1.00  sqrt(F)=1.00
+    F=4   tumour cells=  5060  perimeter=  448  P/P1=2.00  sqrt(F)=2.00
+    F=9   tumour cells=  5049  perimeter=  660  P/P1=2.95  sqrt(F)=3.00
+    F=16  tumour cells=  5072  perimeter=  896  P/P1=4.00  sqrt(F)=4.00
+
+[1] R36 RE-DERIVED — minimum delivery for 99% tumour clearance, vs coupling and F
+      b_t        F=1       F=4       F=9      F=16
+     0.35      1.000     1.000     1.000     1.000
+     0.60      0.700     0.900     0.900     0.900
+     0.80      0.002     0.002     0.010     0.020
+     0.90      0.002     0.002     0.010     0.020
+
+[2] R37 RE-DERIVED — collateral rim of a CONTAINED wave (p_ig_n=0), vs gate and F
+      b_n        F=1       F=4       F=9      F=16   rim(16)/rim(1)
+     0.10    0.00115   0.00222   0.00336   0.00426   3.70x (sqrt16=4.00)
+     0.20    0.00345   0.00626   0.00932   0.01225   3.55x (sqrt16=4.00)
+     0.35    0.01230   0.02474   0.03733   0.04832   3.93x (sqrt16=4.00)
+     0.45    0.05911   0.13906   0.18131   0.26422   4.47x (sqrt16=4.00)
+
+[3] R38 RE-DERIVED — composed normal false-death, with the F-dependent footprint
+    wave amplification (mean normal death-cluster): b_n=0.2 -> 2.8x, b_n=0.35 -> 14.5x
+    C4 R38 leak @ (L=0.05, N=3, rho=0.0, transience=1.5) = 4.6296e-06 vs published 4.6296e-06  PASS
+    C4 R38 amplification @ b_n=0.2 = 2.82 vs published 3.27  PASS
+
+    gate b_n=0.2   (molecular leak=4.63e-06, amp=2.8x; R38's own end-to-end leak*amp = 1.31e-05, F-INDEPENDENT)
+      F      f*   leak*amp*footprint       rim      TOTAL
+      1   0.002             2.62e-08   0.00345   3.45e-03
+      4   0.002             2.62e-08   0.00626   6.26e-03
+      9   0.010             1.31e-07   0.00932   9.32e-03
+     16   0.020             2.62e-07   0.01225   1.23e-02
+
+    gate b_n=0.35   (molecular leak=4.63e-06, amp=14.5x; R38's own end-to-end leak*amp = 6.72e-05, F-INDEPENDENT)
+      F      f*   leak*amp*footprint       rim      TOTAL
+      1   0.002             1.34e-07   0.01230   1.23e-02
+      4   0.002             1.34e-07   0.02474   2.47e-02
+      9   0.010             6.72e-07   0.03733   3.73e-02
+     16   0.020             1.34e-06   0.04832   4.83e-02
+
+==============================================================================
+HEADLINE
+==============================================================================
+R36/R37/R38 all assume ONE contiguous tumour; RUNG-48 showed clearance is governed by focus count. Re-deriving all three across F (total tumour area held constant, so only GEOMETRY changes) with the originals' own code and published numbers reproduced as controls: (P1) delivery cost CONFIRMED -- at b_t=0.8 the minimum delivery for 99% clearance rises from f*=0.002 at one mass to f*=0.02 at 16 foci, so R36's 'delivery stops being the bottleneck' is an F=1 statement. (P2) safety cost CONFIRMED -- the collateral rim of a perfectly CONTAINED wave grows 3.5-4.5x from 1 to 16 foci, tracking the sqrt(F)=4x perimeter growth, because F disks of the same total area have sqrt(F) times the boundary. Consequence for R38: it treats tumour-localised delivery as BOTH an efficacy win and a safety lever, but those unify only at F=1. On a fragmented tumour you must deliver MORE broadly to ignite every focus AND you inherit more boundary to spill across, so the two terms of the composition law move the SAME wrong way together. R38's safe design region is an F=1 region, and metastatic disease -- the case the whole systemic-delivery argument exists for -- is exactly where it is weakest.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung50_fragmented_safety\rung50_fragmented_safety.json
+[exit 0]

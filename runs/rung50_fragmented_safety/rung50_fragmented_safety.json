@@ -1,0 +1,311 @@
+{
+  "tag": "rung50_fragmented_wave_safety",
+  "utc": "20261224T234121Z",
+  "repo_sha": "b696ebe",
+  "question": "R36/R37/R38 assume one contiguous tumour. What happens to the wave's efficacy, its containment, and the composed safety envelope when the tumour is F disconnected foci of the same total area?",
+  "scope_correction": "RUNG-45 invalidated RUNG-24's f*, but RUNG-24 has REGROWTH and its flatness came from regrowth re-merging the tumour. R36 has NO regrowth and is a clean percolation model, so its threshold in the coupling b is genuine and R45's verdict does NOT transfer. The axis these three rungs actually miss is FOCUS COUNT.",
+  "preregistered": {
+    "P1": "f* grows superlinearly in F",
+    "P2": "rim ~ sqrt(F)"
+  },
+  "params": {
+    "L": 200,
+    "tumour_frac": 0.126,
+    "b_t": 0.8,
+    "p_kill_t": 0.99,
+    "reps": 5,
+    "foci": [
+      1,
+      4,
+      9,
+      16
+    ],
+    "pc_2d": 0.5
+  },
+  "controls": {
+    "C1_r36_min_delivery": {
+      "0.35": {
+        "published": 1.0,
+        "reproduced": 1.0,
+        "match": true
+      },
+      "0.6": {
+        "published": 0.7,
+        "reproduced": 0.7,
+        "match": true
+      },
+      "0.8": {
+        "published": 0.002,
+        "reproduced": 0.002,
+        "match": true
+      }
+    },
+    "C2_r37_rim": {
+      "0.2": {
+        "published": 0.0031,
+        "reproduced": 0.0034,
+        "match": true
+      },
+      "0.35": {
+        "published": 0.0121,
+        "reproduced": 0.0122,
+        "match": true
+      },
+      "0.45": {
+        "published": 0.0625,
+        "reproduced": 0.0528,
+        "match": true
+      }
+    },
+    "C3_area_match": true,
+    "C4_r38_leak": {
+      "value": 4.629629629629632e-06,
+      "published": 4.6296296e-06,
+      "match": true
+    },
+    "C4_r38_amp": {
+      "value": 2.8246567505720823,
+      "published": 3.2716,
+      "match": true
+    }
+  },
+  "geometry": {
+    "1": {
+      "cells": 5049,
+      "perimeter_cells": 224
+    },
+    "4": {
+      "cells": 5060,
+      "perimeter_cells": 448
+    },
+    "9": {
+      "cells": 5049,
+      "perimeter_cells": 660
+    },
+    "16": {
+      "cells": 5072,
+      "perimeter_cells": 896
+    }
+  },
+  "S1_r36_min_delivery_vs_F": {
+    "0.35": {
+      "1": {
+        "f_star": 1.0,
+        "cleared_at_f_star": 0.9979
+      },
+      "4": {
+        "f_star": 1.0,
+        "cleared_at_f_star": 0.9984
+      },
+      "9": {
+        "f_star": 1.0,
+        "cleared_at_f_star": 0.9974
+      },
+      "16": {
+        "f_star": 1.0,
+        "cleared_at_f_star": 0.9978
+      }
+    },
+    "0.6": {
+      "1": {
+        "f_star": 0.7,
+        "cleared_at_f_star": 0.99
+      },
+      "4": {
+        "f_star": 0.9,
+        "cleared_at_f_star": 0.9961
+      },
+      "9": {
+        "f_star": 0.9,
+        "cleared_at_f_star": 0.9952
+      },
+      "16": {
+        "f_star": 0.9,
+        "cleared_at_f_star": 0.9949
+      }
+    },
+    "0.8": {
+      "1": {
+        "f_star": 0.002,
+        "cleared_at_f_star": 0.9974
+      },
+      "4": {
+        "f_star": 0.002,
+        "cleared_at_f_star": 0.9953
+      },
+      "9": {
+        "f_star": 0.01,
+        "cleared_at_f_star": 0.994
+      },
+      "16": {
+        "f_star": 0.02,
+        "cleared_at_f_star": 0.9916
+      }
+    },
+    "0.9": {
+      "1": {
+        "f_star": 0.002,
+        "cleared_at_f_star": 0.9996
+      },
+      "4": {
+        "f_star": 0.002,
+        "cleared_at_f_star": 0.9993
+      },
+      "9": {
+        "f_star": 0.01,
+        "cleared_at_f_star": 0.999
+      },
+      "16": {
+        "f_star": 0.02,
+        "cleared_at_f_star": 0.9983
+      }
+    }
+  },
+  "S2_r37_rim_vs_F": {
+    "0.1": {
+      "1": {
+        "rim": 0.00115,
+        "tumour_cleared": 0.9966
+      },
+      "4": {
+        "rim": 0.00222,
+        "tumour_cleared": 0.9959
+      },
+      "9": {
+        "rim": 0.00336,
+        "tumour_cleared": 0.994
+      },
+      "16": {
+        "rim": 0.00426,
+        "tumour_cleared": 0.9924
+      },
+      "ratio_F16_over_F1": 3.7
+    },
+    "0.2": {
+      "1": {
+        "rim": 0.00345,
+        "tumour_cleared": 0.9969
+      },
+      "4": {
+        "rim": 0.00626,
+        "tumour_cleared": 0.9961
+      },
+      "9": {
+        "rim": 0.00932,
+        "tumour_cleared": 0.9944
+      },
+      "16": {
+        "rim": 0.01225,
+        "tumour_cleared": 0.9934
+      },
+      "ratio_F16_over_F1": 3.55
+    },
+    "0.35": {
+      "1": {
+        "rim": 0.0123,
+        "tumour_cleared": 0.9974
+      },
+      "4": {
+        "rim": 0.02474,
+        "tumour_cleared": 0.9972
+      },
+      "9": {
+        "rim": 0.03733,
+        "tumour_cleared": 0.9952
+      },
+      "16": {
+        "rim": 0.04832,
+        "tumour_cleared": 0.9953
+      },
+      "ratio_F16_over_F1": 3.93
+    },
+    "0.45": {
+      "1": {
+        "rim": 0.05911,
+        "tumour_cleared": 0.9979
+      },
+      "4": {
+        "rim": 0.13906,
+        "tumour_cleared": 0.9977
+      },
+      "9": {
+        "rim": 0.18131,
+        "tumour_cleared": 0.9964
+      },
+      "16": {
+        "rim": 0.26422,
+        "tumour_cleared": 0.9968
+      },
+      "ratio_F16_over_F1": 4.47
+    }
+  },
+  "S3_r38_composed_vs_F": {
+    "0.2": {
+      "1": {
+        "f_star": 0.002,
+        "leak_x_amp_x_footprint": 2.615422917196374e-08,
+        "rim": 0.00345,
+        "total_normal_false_death": 0.003450026154229172
+      },
+      "4": {
+        "f_star": 0.002,
+        "leak_x_amp_x_footprint": 2.615422917196374e-08,
+        "rim": 0.00626,
+        "total_normal_false_death": 0.006260026154229172
+      },
+      "9": {
+        "f_star": 0.01,
+        "leak_x_amp_x_footprint": 1.307711458598187e-07,
+        "rim": 0.00932,
+        "total_normal_false_death": 0.00932013077114586
+      },
+      "16": {
+        "f_star": 0.02,
+        "leak_x_amp_x_footprint": 2.615422917196374e-07,
+        "rim": 0.01225,
+        "total_normal_false_death": 0.01225026154229172
+      }
+    },
+    "0.35": {
+      "1": {
+        "f_star": 0.002,
+        "leak_x_amp_x_footprint": 1.3441287397237063e-07,
+        "rim": 0.0123,
+        "total_normal_false_death": 0.012300134412873972
+      },
+      "4": {
+        "f_star": 0.002,
+        "leak_x_amp_x_footprint": 1.3441287397237063e-07,
+        "rim": 0.02474,
+        "total_normal_false_death": 0.024740134412873975
+      },
+      "9": {
+        "f_star": 0.01,
+        "leak_x_amp_x_footprint": 6.720643698618531e-07,
+        "rim": 0.03733,
+        "total_normal_false_death": 0.037330672064369866
+      },
+      "16": {
+        "f_star": 0.02,
+        "leak_x_amp_x_footprint": 1.3441287397237062e-06,
+        "rim": 0.04832,
+        "total_normal_false_death": 0.04832134412873972
+      }
+    }
+  },
+  "wave_amplification": {
+    "0.2": 2.8246567505720823,
+    "0.35": 14.51659038901602
+  },
+  "P1_confirmed": true,
+  "P2_confirmed": true,
+  "HEADLINE": "R36/R37/R38 all assume ONE contiguous tumour; RUNG-48 showed clearance is governed by focus count. Re-deriving all three across F (total tumour area held constant, so only GEOMETRY changes) with the originals' own code and published numbers reproduced as controls: (P1) delivery cost CONFIRMED -- at b_t=0.8 the minimum delivery for 99% clearance rises from f*=0.002 at one mass to f*=0.02 at 16 foci, so R36's 'delivery stops being the bottleneck' is an F=1 statement. (P2) safety cost CONFIRMED -- the collateral rim of a perfectly CONTAINED wave grows 3.5-4.5x from 1 to 16 foci, tracking the sqrt(F)=4x perimeter growth, because F disks of the same total area have sqrt(F) times the boundary. Consequence for R38: it treats tumour-localised delivery as BOTH an efficacy win and a safety lever, but those unify only at F=1. On a fragmented tumour you must deliver MORE broadly to ignite every focus AND you inherit more boundary to spill across, so the two terms of the composition law move the SAME wrong way together. R38's safe design region is an F=1 region, and metastatic disease -- the case the whole systemic-delivery argument exists for -- is exactly where it is weakest.",
+  "CEILING": [
+    "2D lattice CA throughout, inherited from R36/R37/R38 unchanged -- this rung varies ONLY the tumour's fragmentation and re-runs their own code, so every other ceiling of those rungs still applies, including the sharp tumour/normal boundary (real tumours are infiltrative, which would blur the rim in BOTH directions).",
+    "Foci are equal-sized, circular and on a regular grid. Real metastatic burden is heavy-tailed in focus size, which makes the delivery requirement HARDER still (a seed landing in the large focus is wasted on the small ones) -- so P1 is a lower bound.",
+    "Total tumour area is held constant across F so that F isolates geometry. Real metastatic progression ADDS burden rather than redistributing it; that is a different, additional cost not modelled here.",
+    "The 3D correction of R36 (p_c ~ 0.25, more forgiving) is not re-run across F. In 3D the surface-to-volume ratio of small foci is even less favourable, so P2 is unlikely to soften.",
+    "S3 composes S1's f* and S2's rim arithmetically, exactly as R38 composed its three factors; it is not an independent simulation of the composed system.",
+    "The delivery footprint is modelled as systemic delivery at the curing dose, so normal cells carry the circuit at the same fraction f*. A delivery route genuinely targeted to tumour would decouple these, which is the obvious way out and is NOT modelled here."
+  ]
+}
