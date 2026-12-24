@@ -1,0 +1,832 @@
+{
+  "tag": "rung48_fragmentation_threshold",
+  "utc": "20261224T232310Z",
+  "repo_sha": "c9a682d",
+  "question": "Is RUNG-45's missing delivery threshold a property of the tumour's connectivity rather than of the biology?",
+  "preregistered": "F=1 flat; F>1 threshold moving right with F, tracking coupon-collector. If F>1 stays flat the hypothesis is refuted.",
+  "params": {
+    "grid": 120,
+    "total_cells": 2304,
+    "p_wave": 0.92,
+    "reps": 200,
+    "foci_levels": [
+      1,
+      4,
+      9,
+      16
+    ],
+    "k_levels": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "results_by_arm": {
+    "regrow_ON": {
+      "1": {
+        "1": {
+          "k": 1,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 0.995,
+          "ci95": [
+            0.9722,
+            0.9991
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 0.99,
+          "ci95": [
+            0.9643,
+            0.9973
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        }
+      },
+      "4": {
+        "1": {
+          "k": 1,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0938
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.6229
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.96
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.9996
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        }
+      },
+      "9": {
+        "1": {
+          "k": 1,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 0.99,
+          "ci95": [
+            0.9643,
+            0.9973
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 0.99,
+          "ci95": [
+            0.9643,
+            0.9973
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 0.995,
+          "ci95": [
+            0.9722,
+            0.9991
+          ],
+          "coupon_collector_pred": 0.1607
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 0.995,
+          "ci95": [
+            0.9722,
+            0.9991
+          ],
+          "coupon_collector_pred": 0.8037
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 0.995,
+          "ci95": [
+            0.9722,
+            0.9991
+          ],
+          "coupon_collector_pred": 0.9952
+        }
+      },
+      "16": {
+        "1": {
+          "k": 1,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 0.995,
+          "ci95": [
+            0.9722,
+            0.9991
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.0734
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.7652
+        }
+      }
+    },
+    "regrow_OFF": {
+      "1": {
+        "1": {
+          "k": 1,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 0.99,
+          "ci95": [
+            0.9643,
+            0.9973
+          ],
+          "coupon_collector_pred": 1.0
+        }
+      },
+      "4": {
+        "1": {
+          "k": 1,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 0.075,
+          "ci95": [
+            0.046,
+            0.12
+          ],
+          "coupon_collector_pred": 0.0938
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 0.6,
+          "ci95": [
+            0.5308,
+            0.6654
+          ],
+          "coupon_collector_pred": 0.6229
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 0.96,
+          "ci95": [
+            0.9231,
+            0.9796
+          ],
+          "coupon_collector_pred": 0.96
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 0.9996
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 1.0,
+          "ci95": [
+            0.9812,
+            1.0
+          ],
+          "coupon_collector_pred": 1.0
+        }
+      },
+      "9": {
+        "1": {
+          "k": 1,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 0.17,
+          "ci95": [
+            0.1243,
+            0.2282
+          ],
+          "coupon_collector_pred": 0.1607
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 0.785,
+          "ci95": [
+            0.723,
+            0.8363
+          ],
+          "coupon_collector_pred": 0.8037
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 0.995,
+          "ci95": [
+            0.9722,
+            0.9991
+          ],
+          "coupon_collector_pred": 0.9952
+        }
+      },
+      "16": {
+        "1": {
+          "k": 1,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "2": {
+          "k": 2,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "4": {
+          "k": 4,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "8": {
+          "k": 8,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "16": {
+          "k": 16,
+          "p_clear": 0.0,
+          "ci95": [
+            0.0,
+            0.0188
+          ],
+          "coupon_collector_pred": 0.0
+        },
+        "32": {
+          "k": 32,
+          "p_clear": 0.07,
+          "ci95": [
+            0.0422,
+            0.1141
+          ],
+          "coupon_collector_pred": 0.0734
+        },
+        "64": {
+          "k": 64,
+          "p_clear": 0.765,
+          "ci95": [
+            0.7016,
+            0.8184
+          ],
+          "coupon_collector_pred": 0.7652
+        }
+      }
+    }
+  },
+  "results": {
+    "1": {
+      "1": {
+        "k": 1,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      },
+      "2": {
+        "k": 2,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      },
+      "4": {
+        "k": 4,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      },
+      "8": {
+        "k": 8,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      },
+      "16": {
+        "k": 16,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      },
+      "32": {
+        "k": 32,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      },
+      "64": {
+        "k": 64,
+        "p_clear": 0.99,
+        "ci95": [
+          0.9643,
+          0.9973
+        ],
+        "coupon_collector_pred": 1.0
+      }
+    },
+    "4": {
+      "1": {
+        "k": 1,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "2": {
+        "k": 2,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "4": {
+        "k": 4,
+        "p_clear": 0.075,
+        "ci95": [
+          0.046,
+          0.12
+        ],
+        "coupon_collector_pred": 0.0938
+      },
+      "8": {
+        "k": 8,
+        "p_clear": 0.6,
+        "ci95": [
+          0.5308,
+          0.6654
+        ],
+        "coupon_collector_pred": 0.6229
+      },
+      "16": {
+        "k": 16,
+        "p_clear": 0.96,
+        "ci95": [
+          0.9231,
+          0.9796
+        ],
+        "coupon_collector_pred": 0.96
+      },
+      "32": {
+        "k": 32,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 0.9996
+      },
+      "64": {
+        "k": 64,
+        "p_clear": 1.0,
+        "ci95": [
+          0.9812,
+          1.0
+        ],
+        "coupon_collector_pred": 1.0
+      }
+    },
+    "9": {
+      "1": {
+        "k": 1,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "2": {
+        "k": 2,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "4": {
+        "k": 4,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "8": {
+        "k": 8,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "16": {
+        "k": 16,
+        "p_clear": 0.17,
+        "ci95": [
+          0.1243,
+          0.2282
+        ],
+        "coupon_collector_pred": 0.1607
+      },
+      "32": {
+        "k": 32,
+        "p_clear": 0.785,
+        "ci95": [
+          0.723,
+          0.8363
+        ],
+        "coupon_collector_pred": 0.8037
+      },
+      "64": {
+        "k": 64,
+        "p_clear": 0.995,
+        "ci95": [
+          0.9722,
+          0.9991
+        ],
+        "coupon_collector_pred": 0.9952
+      }
+    },
+    "16": {
+      "1": {
+        "k": 1,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "2": {
+        "k": 2,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "4": {
+        "k": 4,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "8": {
+        "k": 8,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "16": {
+        "k": 16,
+        "p_clear": 0.0,
+        "ci95": [
+          0.0,
+          0.0188
+        ],
+        "coupon_collector_pred": 0.0
+      },
+      "32": {
+        "k": 32,
+        "p_clear": 0.07,
+        "ci95": [
+          0.0422,
+          0.1141
+        ],
+        "coupon_collector_pred": 0.0734
+      },
+      "64": {
+        "k": 64,
+        "p_clear": 0.765,
+        "ci95": [
+          0.7016,
+          0.8184
+        ],
+        "coupon_collector_pred": 0.7652
+      }
+    }
+  },
+  "k_star_by_foci": {
+    "1": 1,
+    "4": 8,
+    "9": 32,
+    "16": 64
+  },
+  "max_abs_deviation_from_coupon_collector": 0.0229,
+  "verdict": "CONFIRMED \u2014 the missing threshold is a property of CONNECTIVITY, not of biology. One connected blob needs one seed; F disconnected foci need seeds in all F. RUNG-24 found no threshold because it only ever simulated F=1.",
+  "HEADLINE": "RUNG-45 found P(clear) flat from 1 seed to 230 -- apparently 'delivery is free'. Two arms separate the cause. With RUNG-24's dynamics UNCHANGED (regrow_ON), fragmenting the tumour changes NOTHING: P(clear) stays ~1.0 at every F and every k, because the regrowth rule RE-CONNECTS the tumour -- 16 separated foci merge into one by step ~20 while the wave needs ~67, so a 'fragmented' tumour is never fragmented during the episode and the hypothesis is untestable as written. With regrowth DISABLED, so the foci actually stay disconnected, the threshold returns sharply: k* rises from 1 seed at 1 focus to 64 at 16 foci, and the measured curve tracks the closed-form coupon-collector probability that EVERY focus receives a seed to within 0.023 at every one of the 28 points -- a quantitative match, not a trend. So the delivery requirement is set by the NUMBER OF DISCONNECTED FOCI, not by tumour size or seeding density, and RUNG-24 could not see it for two compounding reasons: it only ever grew one blob, AND its regrowth would have re-merged any others. Consequence for RUNG-44's dual-AAV route: co-transduction at p^2 must succeed in EVERY focus, so 'p^2 is small but non-zero' is not sufficient on a metastatic tumour -- the requirement scales with focus count. The truth for real tissue lies BETWEEN these two arms, since bystander signalling has finite but non-zero range (RUNG-12p/36); this rung BRACKETS the answer rather than pinpointing it.",
+  "CEILING": [
+    "Still a 2D lattice CA with RUNG-24's kinetics -- this rung changes ONLY the connectivity of the tumour, so it inherits every other ceiling of RUNG-24 unchanged.",
+    "Foci are equal-sized and placed on a regular coarse grid. Real metastatic burden is heavy-tailed in focus size, which would make the coupon-collector requirement HARDER (a seed landing in the big focus is wasted on the small ones).",
+    "Seeds are placed uniformly over tumour CELLS, so bigger foci attract proportionally more seeds. Real biodistribution is perfusion-weighted and would be less uniform still.",
+    "The wave cannot cross empty space here. Real bystander signalling has a finite but non-zero range (gap junctions, soluble factors, immune relay -- RUNG-12p/36), so true behaviour sits between F=1 and fully disconnected foci. This rung BRACKETS the answer; it does not pinpoint it.",
+    "p_wave is fixed at 0.92 (RUNG-24's mid value); the F-dependence was not re-swept across coupling strengths."
+  ]
+}

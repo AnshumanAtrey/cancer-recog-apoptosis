@@ -1,0 +1,75 @@
+# cancer-recog-apoptosis — run log
+# step          : rung48_fragmentation
+# utc           : 20261224T225734Z
+# commit_short  : 6d993b8  (+uncommitted changes)
+# commit_full   : 6d993b8799bd3cc4d665b54fca47b25114289d9d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\83_fragmentation_threshold.py
+==============================================================================
+RUNG-48 — is the missing threshold a property of the tumour's CONNECTIVITY?
+==============================================================================
+  grid=120 total_cells~2304 p_wave=0.92 reps=200
+  PRE-REGISTERED: F=1 flat (reproducing RUNG-45); F>1 shows a threshold that moves
+  right as F grows, tracking the coupon-collector curve. If F>1 stays flat, the
+  connectivity hypothesis is WRONG.
+
+
+  ===== ARM regrow_ON: RUNG-24's dynamics unchanged: tumour regrows into empty space during the episode =====
+  --- 1 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=4    p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=1.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=16   p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=1.000
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+  --- 4 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.094
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.623
+     k=16   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.960
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+  --- 9 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=0.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=16   p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.161
+     k=32   p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.804
+     k=64   p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.995
+  --- 16 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=16   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.073
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.765
+
+  ===== ARM regrow_OFF: regrowth disabled during the episode, so the foci STAY disconnected -- this is the arm in which the pre-registered hypothesis can actually be tested =====
+  --- 1 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=4    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=16   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=64   p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=1.000
+  --- 4 focus/foci ---
+     k=1    p_clear=0.000 [0.000,0.019]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=0.000 [0.000,0.019]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=0.075 [0.046,0.120]   coupon-collector P(all foci seeded)=0.094
+     k=8    p_clear=0.600 [0.531,0.665]   coupon-collector P(all foci seeded)=0.623
+     k=16   p_clear=0.960 [0.923,0.980]   coupon-collector P(all foci seeded)=0.960
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+  --- 9 focus/foci ---
+     k=1    p_clear=0.000 [0.000,0.019]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=0.000 [0.000,0.019]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=0.000 [0.000,0.019]   coupon-collector P(all foci seeded)=0.000

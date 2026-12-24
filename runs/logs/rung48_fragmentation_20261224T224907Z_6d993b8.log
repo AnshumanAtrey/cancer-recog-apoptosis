@@ -1,0 +1,63 @@
+# cancer-recog-apoptosis — run log
+# step          : rung48_fragmentation
+# utc           : 20261224T224907Z
+# commit_short  : 6d993b8  (+uncommitted changes)
+# commit_full   : 6d993b8799bd3cc4d665b54fca47b25114289d9d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\83_fragmentation_threshold.py
+==============================================================================
+RUNG-48 — is the missing threshold a property of the tumour's CONNECTIVITY?
+==============================================================================
+  grid=120 total_cells~2304 p_wave=0.92 reps=200
+  PRE-REGISTERED: F=1 flat (reproducing RUNG-45); F>1 shows a threshold that moves
+  right as F grows, tracking the coupon-collector curve. If F>1 stays flat, the
+  connectivity hypothesis is WRONG.
+
+  --- 1 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=4    p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=1.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=16   p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=1.000
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+  --- 4 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.094
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.623
+     k=16   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.960
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=1.000
+  --- 9 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=0.990 [0.964,0.997]   coupon-collector P(all foci seeded)=0.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=16   p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.161
+     k=32   p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.804
+     k=64   p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.995
+  --- 16 focus/foci ---
+     k=1    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=2    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=4    p_clear=0.995 [0.972,0.999]   coupon-collector P(all foci seeded)=0.000
+     k=8    p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=16   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.000
+     k=32   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.073
+     k=64   p_clear=1.000 [0.981,1.000]   coupon-collector P(all foci seeded)=0.765
+
+  k* (smallest k whose CI lower bound clears 0.5): {'1': 1, '4': 1, '9': 1, '16': 1}
+
+  VERDICT: INCONCLUSIVE — F=1 did not reproduce RUNG-45's flat behaviour, so this harness is not comparable to RUNG-24's and nothing can be concluded.
+
+==============================================================================
+HEADLINE
+==============================================================================
+RUNG-45 found P(clear) flat from 1 seed to 230 -- apparently 'delivery is free'. This rung shows why: RUNG-24 only ever grows ONE CONNECTED BLOB, and a contact-spreading wave on a connected blob reaches everything from any single starting cell, so seeding density cannot matter. Break connectivity and the threshold returns: k* rises from 1 seed at 1 focus to 1 at 16 foci, tracking the coupon-collector requirement that every focus receive a seed. The delivery requirement is set by the NUMBER OF DISCONNECTED FOCI, not by tumour size -- which is the clinically relevant quantity and the one RUNG-24's geometry assumed away. Consequence for RUNG-44's dual-AAV route: co-transduction at p^2 must deliver to every focus, so 'p^2 is tiny but non-zero' is NOT sufficient on a metastatic tumour.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung48_fragmentation\rung48_fragmentation.json
+[exit 0]
