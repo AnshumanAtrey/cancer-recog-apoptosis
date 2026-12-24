@@ -3,6 +3,15 @@
 **Script:** `scripts/79_aav_cargo_fit.py` · **Result:** `rung44_aav_cargo.json` · **Figure:** `rung44_aav_cargo.png`
 **Log:** `runs/logs/rung44_aav_cargo_20261224T221134Z_7904438.log`
 
+> **AUDITED BY [RUNG-49](../rung49_pam_requirement/README.md) — conclusion CONFIRMED and strengthened.**
+> This rung's "the nuclease that fits addresses 0/7 drivers" rested on **one enzyme** (Cas12f1).
+> RUNG-49 re-asked it enzyme-agnostically — what PAM does the *sequence* require — and found the
+> whole T-rich 5′ family fails (TTTR/TTTV/TTYN = 0/7, TTN = 1/7), while **NGN covers 7/7**. The
+> joint size × PAM test over six real nuclease sizes gives **0/6 clearing both bars**: size and PAM
+> permissiveness are **anti-correlated**, so this is a structural trade-off, not an unlucky pick.
+> RUNG-49 also converts it into a spec — an enabling nuclease needs an **NGN-class PAM in ≤556 aa**.
+> Read this rung's Cas12f result as *one instance* of that trade-off, not as the reason.
+
 ---
 
 ## The question
