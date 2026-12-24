@@ -1,0 +1,41 @@
+# cancer-recog-apoptosis — run log
+# step          : rung46b_cutoff_sensitivity
+# utc           : 20261224T230714Z
+# commit_short  : 67d56f8  (+uncommitted changes)
+# commit_full   : 67d56f8104e907e1a5a95a3607f7e164e859aa33
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\85_immunogenicity_sensitivity.py
+==============================================================================
+RUNG-46b/47b — do the immunogenicity headlines survive the cutoff? (rule 3)
+==============================================================================
+  [proteome] 20414 human proteins loaded
+
+[1] non-self 9-mers (cutoff-independent): Route A 24, Route B 1383
+[2] scoring 1432 peptides x 20 alleles (once; cutoff applied afterwards)
+    28,640 pairs over 20/20 alleles
+
+[3] sweep
+      cut   A_ep   B_ep   ratio   A_pop   B_pop  inc_pop  best_pop  F36V gain/lose
+      0.5      1    282    282x   43.0%   97.5%     0.0%      0.0%   1/1
+      1.0      3    435    145x   57.5%   97.5%    10.0%      0.0%   1/1
+      1.5      3    547    182x   64.9%   97.5%    15.4%     10.0%   2/2
+      2.0      4    629    157x   76.1%   97.5%    49.4%     10.0%   2/2
+      3.0      4    762    190x   90.1%   97.5%    80.7%     38.4%   1/5
+
+[4] claim robustness across the whole band
+    ROBUST   C1_routeB_breadth_much_larger
+    ROBUST   C2_routeA_not_epitope_free
+    ROBUST   C3_F36V_gains_at_least_one_allele_WT_lacks
+    ROBUST   C4_best_linker_beats_incumbent
+
+==============================================================================
+HEADLINE
+==============================================================================
+Across MHCflurry %rank cutoffs 0.5-3.0, the RUNG-46/47 conclusions behave as follows: Route B's epitope breadth stays an order of magnitude or more above Route A's at every cutoff (ROBUST); Route A is never epitope-free, so 'all human therefore invisible' is false at every cutoff (ROBUST); F36V gains at least one allele its wild type does not reach, at every cutoff (ROBUST); and RUNG-47's best linker never loses to the incumbent (ROBUST). The absolute POPULATION percentages move a lot with the cutoff and should always be quoted as a range, not a point -- Route A 43-90% and Route B 98-98% -- which is exactly why the COMPARISON (breadth), not the population figure, carries the finding.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung46_circuit_immunogenicity\rung46b_cutoff_sensitivity.json
+[exit 0]

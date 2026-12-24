@@ -1,0 +1,27 @@
+# cancer-recog-apoptosis — run log
+# step          : rung46b_cutoff_sensitivity
+# utc           : 20261224T230606Z
+# commit_short  : 67d56f8  (+uncommitted changes)
+# commit_full   : 67d56f8104e907e1a5a95a3607f7e164e859aa33
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\85_immunogenicity_sensitivity.py
+==============================================================================
+RUNG-46b/47b — do the immunogenicity headlines survive the cutoff? (rule 3)
+==============================================================================
+  [proteome] 20414 human proteins loaded
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\85_immunogenicity_sensitivity.py", line 188, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\85_immunogenicity_sensitivity.py", line 87, in main
+    fa, fb = foreign_of(route_a), foreign_of(route_b)
+             ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\85_immunogenicity_sensitivity.py", line 85, in foreign_of
+    return sorted({seq[i:i + n] for i in range(len(seq) - n + 1)} - human)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+TypeError: unsupported operand type(s) for -: 'set' and 'str'
+[exit 1]
