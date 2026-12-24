@@ -1,0 +1,59 @@
+# cancer-recog-apoptosis — run log
+# step          : rung47_linker_silencing
+# utc           : 20261224T224415Z
+# commit_short  : 4d4f2f9  (+uncommitted changes)
+# commit_full   : 4d4f2f93ee62ebec45d345d667b2ca45e55319f0
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\82_linker_immunosilencing.py
+==============================================================================
+RUNG-47 — can Route A's junction epitopes be engineered away?
+==============================================================================
+
+[1] parts (same sources as RUNG-46)
+  [proteome] 20414 human proteins loaded
+
+[2] enumerate + self-filter + score each candidate linker
+    scoring 155 junction peptides x 20 alleles ...
+    scored 3,100 pairs over 20/20 alleles
+
+[3] CONTROL: incumbent (G4S)x3 junction foreign peptides = 15; RUNG-46 attributed 15 to junctions -> consistent
+
+[4] results, best first
+    linker                    len  foreign  presented  %people
+    poly_G_S_alt               12       13          1    30.5%
+    G4S_x3_INCUMBENT           15       15          2    49.4%  <-- incumbent
+    G4S_x2                     10       15          2    49.4%
+    G4S_x4                     20       15          2    49.4%
+    SEG_linker                 13       15          2    52.5%
+    ETC_linker                 15       15          2    52.5%
+    GS_T_rich                  14       21          3    53.5%
+    GS_rich_GSAGSAAGSGEF       12       20          5    79.7%
+    XTEN_like_short            16       24          7    62.6%
+    rigid_A_EAAAK_A            12       20          7    75.3%
+    rigid_EAAAK_x3             15       21          8    83.0%
+    PT_linker                  12       16         10    91.2%
+
+[5] exhaustive scan of the two junction-adjacent residues (20x20 = 400 linkers, core GSGSGSGSGS)
+    345 unique junction peptides, 330 not yet scored
+    first  last  foreign  presented  %people
+        A     G       12          1    10.0%
+        C     G       12          1    10.0%
+        S     G       12          1    10.0%
+        D     G       13          1    10.0%
+        E     G       13          1    10.0%
+        G     G       13          1    10.0%
+        H     G       13          1    10.0%
+        N     G       13          1    10.0%
+    -> 0/400 residue pairs give ZERO presented junction epitopes
+
+==============================================================================
+HEADLINE
+==============================================================================
+Route A's junction epitopes are a DESIGN choice, not a fixed cost. The incumbent (G4S)x3 linker contributes 15 non-self junction 9-mers of which 2 are predicted presented, reaching 49% of people. NO candidate linker reaches zero presented junction epitopes; the best is poly_G_S_alt at 1. The junction contribution is reducible but not removable by linker choice alone. An EXHAUSTIVE scan of the two junction-adjacent residues (20x20) finds 0/400 choices that give ZERO presented junction epitopes. What CANNOT be engineered away this way is F36V: it is what makes iCasp9 respond to its dimeriser, so its 2 genuine neo-epitopes (RUNG-46) are a cost of the mechanism, not of our assembly.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung47_linker_silencing\rung47_linker_silencing.json
+[exit 0]

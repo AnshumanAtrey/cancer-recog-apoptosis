@@ -1,0 +1,745 @@
+{
+  "tag": "rung47_linker_immunosilencing",
+  "utc": "20261224T224510Z",
+  "repo_sha": "4d4f2f9",
+  "question": "Route A's foreign surface splits into a functional part (F36V) and a structural part (the linker). Can the structural part be designed away?",
+  "method": {
+    "peptide_length": 9,
+    "present_rank_cutoff": 2.0,
+    "scored": "junction-spanning 9-mers only",
+    "n_alleles": 20
+  },
+  "control": {
+    "incumbent_junction_foreign": 15,
+    "rung46_junction_attribution": 15,
+    "consistent": true
+  },
+  "linkers": {
+    "G4S_x3_INCUMBENT": {
+      "linker": "GGGGSGGGGSGGGGS",
+      "length_aa": 15,
+      "source": "(G4S)x3 -- the standard flexible linker, used in the published iCasp9",
+      "n_junction_9mers": 20,
+      "n_foreign": 15,
+      "n_presented": 2,
+      "presented": [
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*15:01",
+          "rank": 0.7906
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*08:02",
+          "rank": 1.4229
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.5438
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6188
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-A*26:01",
+          "rank": 1.6583
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*05:01",
+          "rank": 1.722
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9529
+        }
+      ],
+      "n_alleles": 6,
+      "population_fraction": 0.4937
+    },
+    "G4S_x2": {
+      "linker": "GGGGSGGGGS",
+      "length_aa": 10,
+      "source": "(G4S)x2 -- same family, shorter",
+      "n_junction_9mers": 18,
+      "n_foreign": 15,
+      "n_presented": 2,
+      "presented": [
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*15:01",
+          "rank": 0.7906
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*08:02",
+          "rank": 1.4229
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.5438
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6188
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-A*26:01",
+          "rank": 1.6583
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*05:01",
+          "rank": 1.722
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9529
+        }
+      ],
+      "n_alleles": 6,
+      "population_fraction": 0.4937
+    },
+    "G4S_x4": {
+      "linker": "GGGGSGGGGSGGGGSGGGGS",
+      "length_aa": 20,
+      "source": "(G4S)x4 -- same family, longer",
+      "n_junction_9mers": 20,
+      "n_foreign": 15,
+      "n_presented": 2,
+      "presented": [
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*15:01",
+          "rank": 0.7906
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*08:02",
+          "rank": 1.4229
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.5438
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6188
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-A*26:01",
+          "rank": 1.6583
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*05:01",
+          "rank": 1.722
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9529
+        }
+      ],
+      "n_alleles": 6,
+      "population_fraction": 0.4937
+    },
+    "GS_rich_GSAGSAAGSGEF": {
+      "linker": "GSAGSAAGSGEF",
+      "length_aa": 12,
+      "source": "GSAGSAAGSGEF -- flexible linker from antibody-fragment engineering",
+      "n_junction_9mers": 20,
+      "n_foreign": 20,
+      "n_presented": 5,
+      "presented": [
+        {
+          "peptide": "GSAAGSGEF",
+          "allele": "HLA-B*15:01",
+          "rank": 0.2972
+        },
+        {
+          "peptide": "FGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 0.6193
+        },
+        {
+          "peptide": "GEFGFGDVG",
+          "allele": "HLA-B*40:01",
+          "rank": 0.9602
+        },
+        {
+          "peptide": "FGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.1656
+        },
+        {
+          "peptide": "FGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.1682
+        },
+        {
+          "peptide": "FGFGDVGAL",
+          "allele": "HLA-A*26:01",
+          "rank": 1.2237
+        },
+        {
+          "peptide": "LEGSAGSAA",
+          "allele": "HLA-B*40:01",
+          "rank": 1.2858
+        },
+        {
+          "peptide": "GEFGFGDVG",
+          "allele": "HLA-B*44:03",
+          "rank": 1.371
+        }
+      ],
+      "n_alleles": 11,
+      "population_fraction": 0.797
+    },
+    "XTEN_like_short": {
+      "linker": "SGSETPGTSESATPES",
+      "length_aa": 16,
+      "source": "XTEN-derived unstructured linker, high Ser/Thr/Pro/Glu content",
+      "n_junction_9mers": 24,
+      "n_foreign": 24,
+      "n_presented": 7,
+      "presented": [
+        {
+          "peptide": "ESATPESGF",
+          "allele": "HLA-A*26:01",
+          "rank": 0.1066
+        },
+        {
+          "peptide": "ETPGTSESA",
+          "allele": "HLA-A*26:01",
+          "rank": 1.1459
+        },
+        {
+          "peptide": "SETPGTSES",
+          "allele": "HLA-B*40:01",
+          "rank": 1.3089
+        },
+        {
+          "peptide": "SETPGTSES",
+          "allele": "HLA-B*44:02",
+          "rank": 1.3737
+        },
+        {
+          "peptide": "ESATPESGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.4402
+        },
+        {
+          "peptide": "SETPGTSES",
+          "allele": "HLA-B*44:03",
+          "rank": 1.4681
+        },
+        {
+          "peptide": "TPESGFGDV",
+          "allele": "HLA-B*07:02",
+          "rank": 1.4692
+        },
+        {
+          "peptide": "TPGTSESAT",
+          "allele": "HLA-B*07:02",
+          "rank": 1.537
+        }
+      ],
+      "n_alleles": 8,
+      "population_fraction": 0.6264
+    },
+    "rigid_EAAAK_x3": {
+      "linker": "EAAAKEAAAKEAAAK",
+      "length_aa": 15,
+      "source": "(EAAAK)x3 -- rigid alpha-helical linker, keeps domains apart",
+      "n_junction_9mers": 21,
+      "n_foreign": 21,
+      "n_presented": 8,
+      "presented": [
+        {
+          "peptide": "AAAKEAAAK",
+          "allele": "HLA-A*11:01",
+          "rank": 0.1816
+        },
+        {
+          "peptide": "AAAKEAAAK",
+          "allele": "HLA-A*03:01",
+          "rank": 0.3191
+        },
+        {
+          "peptide": "KEAAAKEAA",
+          "allele": "HLA-B*40:01",
+          "rank": 0.5684
+        },
+        {
+          "peptide": "EEAAAKEAA",
+          "allele": "HLA-B*44:02",
+          "rank": 0.6478
+        },
+        {
+          "peptide": "VELLKLEEA",
+          "allele": "HLA-B*40:01",
+          "rank": 0.7426
+        },
+        {
+          "peptide": "EEAAAKEAA",
+          "allele": "HLA-B*44:03",
+          "rank": 0.7621
+        },
+        {
+          "peptide": "KEAAAKEAA",
+          "allele": "HLA-B*44:02",
+          "rank": 0.7949
+        },
+        {
+          "peptide": "AAAKEAAAK",
+          "allele": "HLA-A*68:01",
+          "rank": 0.8731
+        }
+      ],
+      "n_alleles": 12,
+      "population_fraction": 0.8297
+    },
+    "rigid_A_EAAAK_A": {
+      "linker": "AEAAAKEAAAKA",
+      "length_aa": 12,
+      "source": "A(EAAAK)2A -- shorter rigid helical linker",
+      "n_junction_9mers": 20,
+      "n_foreign": 20,
+      "n_presented": 7,
+      "presented": [
+        {
+          "peptide": "KEAAAKAGF",
+          "allele": "HLA-B*44:02",
+          "rank": 0.0367
+        },
+        {
+          "peptide": "KEAAAKAGF",
+          "allele": "HLA-B*44:03",
+          "rank": 0.0617
+        },
+        {
+          "peptide": "AAAKEAAAK",
+          "allele": "HLA-A*11:01",
+          "rank": 0.1816
+        },
+        {
+          "peptide": "AAAKEAAAK",
+          "allele": "HLA-A*03:01",
+          "rank": 0.3191
+        },
+        {
+          "peptide": "KLEAEAAAK",
+          "allele": "HLA-A*03:01",
+          "rank": 0.3318
+        },
+        {
+          "peptide": "KEAAAKAGF",
+          "allele": "HLA-B*40:01",
+          "rank": 0.3393
+        },
+        {
+          "peptide": "AEAAAKEAA",
+          "allele": "HLA-B*44:02",
+          "rank": 0.4028
+        },
+        {
+          "peptide": "AEAAAKEAA",
+          "allele": "HLA-B*40:01",
+          "rank": 0.4312
+        }
+      ],
+      "n_alleles": 11,
+      "population_fraction": 0.7535
+    },
+    "PT_linker": {
+      "linker": "PAPAPAPAPAPA",
+      "length_aa": 12,
+      "source": "proline-alanine (PA)x6 -- rigid, protease-resistant, low immunogenicity",
+      "n_junction_9mers": 18,
+      "n_foreign": 16,
+      "n_presented": 10,
+      "presented": [
+        {
+          "peptide": "APAPAPAGF",
+          "allele": "HLA-B*07:02",
+          "rank": 0.0476
+        },
+        {
+          "peptide": "APAPAPAGF",
+          "allele": "HLA-B*35:01",
+          "rank": 0.0646
+        },
+        {
+          "peptide": "EPAPAPAPA",
+          "allele": "HLA-B*07:02",
+          "rank": 0.2105
+        },
+        {
+          "peptide": "EPAPAPAPA",
+          "allele": "HLA-B*35:01",
+          "rank": 0.3678
+        },
+        {
+          "peptide": "KLEPAPAPA",
+          "allele": "HLA-A*02:01",
+          "rank": 0.5105
+        },
+        {
+          "peptide": "APAPAPAGF",
+          "allele": "HLA-A*02:01",
+          "rank": 0.6778
+        },
+        {
+          "peptide": "EPAPAPAPA",
+          "allele": "HLA-A*02:01",
+          "rank": 0.8418
+        },
+        {
+          "peptide": "PAPAPAPAG",
+          "allele": "HLA-A*02:01",
+          "rank": 0.8437
+        }
+      ],
+      "n_alleles": 13,
+      "population_fraction": 0.9116
+    },
+    "GS_T_rich": {
+      "linker": "GSTSGSGKSSEGKG",
+      "length_aa": 14,
+      "source": "Gly/Ser/Thr/Lys flexible linker used in multi-domain fusions",
+      "n_junction_9mers": 22,
+      "n_foreign": 21,
+      "n_presented": 3,
+      "presented": [
+        {
+          "peptide": "GSGKSSEGK",
+          "allele": "HLA-A*11:01",
+          "rank": 0.5613
+        },
+        {
+          "peptide": "EGSTSGSGK",
+          "allele": "HLA-A*68:01",
+          "rank": 0.9218
+        },
+        {
+          "peptide": "KSSEGKGGF",
+          "allele": "HLA-A*32:01",
+          "rank": 1.0201
+        },
+        {
+          "peptide": "GSGKSSEGK",
+          "allele": "HLA-A*03:01",
+          "rank": 1.1153
+        },
+        {
+          "peptide": "KSSEGKGGF",
+          "allele": "HLA-B*15:01",
+          "rank": 1.1272
+        },
+        {
+          "peptide": "EGSTSGSGK",
+          "allele": "HLA-A*11:01",
+          "rank": 1.8475
+        }
+      ],
+      "n_alleles": 5,
+      "population_fraction": 0.535
+    },
+    "poly_G_S_alt": {
+      "linker": "GSGSGSGSGSGS",
+      "length_aa": 12,
+      "source": "(GS)x6 -- minimal flexible repeat",
+      "n_junction_9mers": 17,
+      "n_foreign": 13,
+      "n_presented": 1,
+      "presented": [
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.5438
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6188
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365
+        }
+      ],
+      "n_alleles": 3,
+      "population_fraction": 0.3052
+    },
+    "SEG_linker": {
+      "linker": "SGGSGGSGGSGGS",
+      "length_aa": 13,
+      "source": "(SGG)x4S -- flexible, Gly-rich without the G4S motif",
+      "n_junction_9mers": 18,
+      "n_foreign": 15,
+      "n_presented": 2,
+      "presented": [
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-B*15:01",
+          "rank": 1.294
+        },
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.4292
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.5438
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6188
+        },
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-C*07:02",
+          "rank": 1.7325
+        },
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-C*08:02",
+          "rank": 1.8258
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365
+        }
+      ],
+      "n_alleles": 5,
+      "population_fraction": 0.5247
+    },
+    "ETC_linker": {
+      "linker": "GGSGGSGGSGGSGGS",
+      "length_aa": 15,
+      "source": "(GGS)x5 -- flexible, shorter repeat unit than G4S",
+      "n_junction_9mers": 18,
+      "n_foreign": 15,
+      "n_presented": 2,
+      "presented": [
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-B*15:01",
+          "rank": 1.294
+        },
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.4292
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.5438
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6188
+        },
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-C*07:02",
+          "rank": 1.7325
+        },
+        {
+          "peptide": "SGGSGGSGF",
+          "allele": "HLA-C*08:02",
+          "rank": 1.8258
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365
+        }
+      ],
+      "n_alleles": 5,
+      "population_fraction": 0.5247
+    }
+  },
+  "ranked": [
+    "poly_G_S_alt",
+    "G4S_x3_INCUMBENT",
+    "G4S_x2",
+    "G4S_x4",
+    "SEG_linker",
+    "ETC_linker",
+    "GS_T_rich",
+    "GS_rich_GSAGSAAGSGEF",
+    "XTEN_like_short",
+    "rigid_A_EAAAK_A",
+    "rigid_EAAAK_x3",
+    "PT_linker"
+  ],
+  "exhaustive_terminal_residue_scan": {
+    "core": "GSGSGSGSGS",
+    "n_combinations": 400,
+    "n_zero_presented": 0,
+    "best": [
+      {
+        "first": "A",
+        "last": "G",
+        "linker": "AGSGSGSGSGSG",
+        "n_foreign": 12,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "C",
+        "last": "G",
+        "linker": "CGSGSGSGSGSG",
+        "n_foreign": 12,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "S",
+        "last": "G",
+        "linker": "SGSGSGSGSGSG",
+        "n_foreign": 12,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "D",
+        "last": "G",
+        "linker": "DGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "E",
+        "last": "G",
+        "linker": "EGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "G",
+        "last": "G",
+        "linker": "GGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "H",
+        "last": "G",
+        "linker": "HGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "N",
+        "last": "G",
+        "linker": "NGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "P",
+        "last": "G",
+        "linker": "PGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      },
+      {
+        "first": "Q",
+        "last": "G",
+        "linker": "QGSGSGSGSGSG",
+        "n_foreign": 13,
+        "n_presented": 1,
+        "population_fraction": 0.1,
+        "presented": [
+          "GSGSGSGGF"
+        ]
+      }
+    ],
+    "zero_presented_pairs": [],
+    "incumbent_for_reference": {
+      "linker": "GGGGSGGGGSGGGGS",
+      "n_presented": 2,
+      "population_fraction": 0.4937
+    },
+    "why_this_search": "Stage 4 showed SGFGDVGAL presented for every G/S-family linker and absent from the rigid EAAAK linker. That peptide is the linker's terminal residue + caspase-9's own GFGDVGAL, so the junction epitope is controlled by the terminal residue rather than by linker family. The two junction-adjacent residues are therefore the real design variable, and 20x20 is small enough to search exhaustively rather than sample."
+  },
+  "immuno_silent_linkers": [],
+  "HEADLINE": "Route A's junction epitopes are a DESIGN choice, not a fixed cost. The incumbent (G4S)x3 linker contributes 15 non-self junction 9-mers of which 2 are predicted presented, reaching 49% of people. NO candidate linker reaches zero presented junction epitopes; the best is poly_G_S_alt at 1. The junction contribution is reducible but not removable by linker choice alone. An EXHAUSTIVE scan of the two junction-adjacent residues (20x20) finds 0/400 choices that give ZERO presented junction epitopes. What CANNOT be engineered away this way is F36V: it is what makes iCasp9 respond to its dimeriser, so its 2 genuine neo-epitopes (RUNG-46) are a cost of the mechanism, not of our assembly.",
+  "CEILING": [
+    "Only JUNCTION-spanning 9-mers are scored here -- the peptides a linker is responsible for. F36V's epitopes and the rest of the construct are unchanged and are NOT counted.",
+    "A linker is scored for epitopes only. Flexibility, length, protease sensitivity and effect on caspase-9 dimerisation are NOT modelled -- a linker that is immuno-silent but rigid could impair the effector. Rigid candidates (EAAAK, PA) are included precisely so that trade-off is visible, and any pick needs a folding/function check before use.",
+    "Same presentation-not-immunogenicity ceiling as RUNG-46: predicted presentation bounds the risk, it does not measure a T-cell response.",
+    "MHC class II is not modelled; linkers can carry CD4 epitopes too.",
+    "Exact 9-mer self-matching against SwissProt canonical sequences only, so foreign counts are an upper bound (isoforms and near-self peptides are not credited as self)."
+  ]
+}
