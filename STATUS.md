@@ -34,9 +34,34 @@ the drivers that matter.
 | **CIRCUIT IMMUNOGENICITY** (does the circuit's own protein betray it?) | exact 9-mer self-filter vs human proteome + MHCflurry, 20 alleles | ⚠️ **ROUTE-SPLITTING (R46)** — the stake is **selectivity, not efficacy**: a CTL response kills every transduced cell *regardless of the gate*, deleting the one property the design exists to provide. Route B (dual-AAV SpCas9): **1,407 non-self 9-mers, 633 presented, all 20 alleles, 98% of people** — every one of SpCas9's 1,383 unique 9-mers is non-self. Route A (toehold): 24 non-self, 4 presented, 76%. The population metric **saturates** — epitope *breadth* is what scales a response, and there it is **4 vs 633 (158×)**. Controls anchored both ends (albumin 0/601 foreign PASS; GFP 230/230 PASS). **"Route A is all human" is FALSE**: 9 epitopes from F36V, 15 from fusion junctions; agretopicity testing finds **2 genuine neo-epitopes** — `GMLEDGKKV` binds A\*02:01 at rank 0.392 vs wild-type 2.457, because F36V swaps in valine, a canonical A\*02:01 anchor, on the most common allele (43%) |
 | **IMMUNO-SILENCING** (can the foreign surface be designed away?) | exhaustive scan of junction-adjacent residues | ⚠️ **5× REDUCIBLE, NOT REMOVABLE (R47)** — incumbent (G4S)×3 gives 2 presented junction epitopes at 49.4% of people; best of an **exhaustive 20×20 terminal-residue scan** gives **1 at 10.0%** — free, same length and flexibility. **0/400 reach zero**, and the floor is *explained*: the survivor `GSGSGSGGF` is anchored on **caspase-9's own Phe136**, which B\*15:01 prefers and whose carrier frequency is exactly 0.10. No linker can remove it without changing the effector. **Rigid linkers are an immunological mistake** — (PA)×6 exposes 91% of people |
 
+| **PAM REQUIREMENT** (is the nuclease verdict an artifact of one enzyme?) | enzyme-agnostic IUPAC PAM sweep + joint size×PAM | ✅ **RUNG-44 CONFIRMED, STRENGTHENED (R49)** — R44's "0/7" rested on **one** enzyme, so it was re-asked as *what PAM does the sequence require*. The whole **T-rich 5′ family fails** (TTTR/TTTV/TTYN **0/7**, TTN 1/7): these are G>A in GC-rich context, so TTT is simply absent. **NGN covers 7/7.** The deciding test is joint: **0/6 real nuclease sizes clear both bars** — permissive PAMs ride on ~1368-aa proteins (SpCas9-NG, 7/7, but 7,136 bp NO_FIT) while compact proteins carry restrictive PAMs (Cas12f1 422 aa FITS at 4,502 bp, 0/7). **Size and PAM permissiveness are ANTI-CORRELATED** — a structural trade-off, not an unlucky pick. Turns the dead end into a **spec: an NGN-class PAM in ≤556 aa** (≤656 aa at the packaging edge), ~2.5× smaller than SpCas9-NG. Control: generic scanner reproduces R27d 16/16 and 16/16 |
+
 **Net:** the internal key's *logic* is untouched. What changed is that the circuit as specified is
-**not a single-AAV product**, the obvious fix (a smaller nuclease) fails for a reason unrelated to
-size, and the dual-AAV route that restores coverage carries 633 presented epitopes in 98% of people.
+**not a single-AAV product**, the obvious fix (a smaller nuclease) fails for a *structural* reason
+(size ⊥ PAM, R49), and the dual-AAV route that restores coverage carries 633 presented epitopes in
+98% of people.
+
+## ⚠️ AND THE MODEL THAT WAS SUPPOSED TO RESCUE IT DOESN'T — delivery re-audit (R45/R48)
+
+RUNG-44's escape hatch was dual-AAV, justified by RUNG-24's delivery threshold f\*. Auditing f\*
+**removed the justification**:
+
+- **R45:** RUNG-24's non-monotonic sweep (P(clear) *falling* as delivery rose — flagged, not used)
+  is **NOISE** — reps=30 on arithmetically-derived, correlated seeds. S1 reproduced RUNG-24
+  bit-for-bit first, so the anomaly was real, not a misreading. **But the audit found worse:
+  P(clear) is FLAT across k=1…320** (three orders of magnitude) — ~0.70–0.77 at p_wave 0.85,
+  ~0.87–0.91 at 0.92/0.98. `f*` returns **[None, 0.000434]** everywhere: **one seeded cell in 2,304
+  already clears ≥50%.** So **f\* was never a meaningful quantity**, RUNG-24's "below f\* the wave
+  dies, above it percolates" describes behaviour the model never shows, and **R24 cannot validate
+  R44's dual-AAV route — that question is OPEN.** Also: the plateau is **~0.89, not 1.0** — ~11% of
+  tumours fail regardless of delivery, for reasons other than delivery.
+- **R48:** diagnosed *why*. Pre-registered hypothesis (fragmenting the tumour restores a threshold)
+  was **refuted as designed** — and the reason is itself the finding: **RUNG-24's regrowth rule
+  actively RESTORES connectivity**, merging 16 separated foci into 1 by step ~20 while the wave
+  needs ~67. A "fragmented" tumour is never fragmented during the episode, so the hypothesis was
+  untestable as written. Re-run with regrowth disabled to isolate the variable.
+- **Consequence:** any claim resting on f\* — including **R36's "delivery ⊥ kill above p_c"** —
+  needs re-deriving on a model that actually has a transition.
 
 ## External key — where we are RIGHT NOW
 - ❌ **IDH1-R132H** CLOSED — His↔Arg too subtle; binder binds but can't discriminate (NULL ×4 incl. negative design). R26c/d/f.
