@@ -1,0 +1,61 @@
+# cancer-recog-apoptosis — run log
+# step          : rung49_pam_requirement
+# utc           : 20261224T225549Z
+# commit_short  : 6d993b8  (+uncommitted changes)
+# commit_full   : 6d993b8799bd3cc4d665b54fca47b25114289d9d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\84_pam_requirement.py
+==============================================================================
+RUNG-49 — what PAM would a single-AAV nuclease NEED?
+==============================================================================
+
+[1] CONTROL — generic scanner must reproduce RUNG-27d's published results
+    SpCas9-NGG/NGN     generic vs published: 16/16 agree PASS
+    Cas12a TTTV        generic vs published: 16/16 agree PASS
+
+[2] sweep PAM motifs over the 7 nuclease-requiring drivers
+    motif    geom      density   covered   drivers missed
+    NGG      3prime      0.062      5/7   p53-R175H, p53-R273H
+    NGA      3prime      0.062      4/7   p53-R175H, p53-R248Q, p53-R273H
+    NGN      3prime      0.250      7/7   — none —
+    NAN      3prime      0.250      7/7   — none —
+    NRN      3prime      0.500      7/7   — none —
+    NYN      3prime      0.500      7/7   — none —
+    NNN      3prime      1.000      7/7   — none —
+    NNGRRT   3prime      0.016      1/7   KRAS-G12D, IDH1-R132H, PIK3CA-E545K, p53-R175H, p53-R248Q, p53-R273H
+    NNNRRT   3prime      0.062      4/7   KRAS-G12D, p53-R248Q, p53-R273H
+    NNNNCC   3prime      0.062      5/7   IDH1-R132H, PIK3CA-E545K
+    TTTV     5prime      0.012      0/7   KRAS-G12D, KRAS-G13D, IDH1-R132H, PIK3CA-E545K, p53-R175H, p53-R248Q, p53-R273H
+    TTTR     5prime      0.008      0/7   KRAS-G12D, KRAS-G13D, IDH1-R132H, PIK3CA-E545K, p53-R175H, p53-R248Q, p53-R273H
+    TTYN     5prime      0.031      0/7   KRAS-G12D, KRAS-G13D, IDH1-R132H, PIK3CA-E545K, p53-R175H, p53-R248Q, p53-R273H
+    TTN      5prime      0.062      1/7   KRAS-G12D, KRAS-G13D, IDH1-R132H, p53-R175H, p53-R248Q, p53-R273H
+    YYN      5prime      0.250      4/7   IDH1-R132H, p53-R175H, p53-R273H
+    NNN5     5prime      1.000      7/7   — none —
+
+[3] JOINT size x PAM feasibility (RUNG-44's size model, this rung's coverage)
+    nuclease        aa PAM          bp size                 cov  both?
+    SpCas9        1368 NGG        7136 NO_FIT               5/7  no
+    SpCas9-NG     1368 NGN        7136 NO_FIT               7/7  no
+    SaCas9        1053 NNGRRT     6191 NO_FIT               1/7  no
+    SaCas9-KKH    1053 NNNRRT     6191 NO_FIT               4/7  no
+    Nme2Cas9      1082 NNNNCC     6278 NO_FIT               5/7  no
+    Cas12f1        422 TTTR       4502 FITS                 0/7  no
+    -> 0/6 candidates clear BOTH bars
+    -> best that FITS: Cas12f1 at 0/7 coverage (FITS)
+
+[4] SPEC — solving the size model for the enabling enzyme
+    non-nuclease cargo = 3032 bp at 3.0 bp/aa
+    an NGN-class nuclease must be <= 556 aa to FIT (<=4700 bp), or <= 656 aa to sit AT_LIMIT (<=5000 bp)
+    for comparison: SpCas9-NG (NGN, 7/7 coverage) is 1368 aa — 2.5x too large; Cas12f1 is 422 aa but 0/7
+
+==============================================================================
+HEADLINE
+==============================================================================
+RUNG-44 closed the single-AAV route on ONE compact enzyme's PAM (Cas12f, TTTR, 0/7), which is a negative resting on n=1. Scanning PAM motifs enzyme-agnostically CONFIRMS and strengthens it, and explains the mechanism: size and PAM permissiveness are ANTI-CORRELATED across the real enzyme landscape. The motifs that cover all 7 drivers are NGN-class and looser (NGN = 7/7 at density 0.25), but those belong to ~1368-aa proteins that package at 7,136 bp = NO_FIT; the compact enzymes carry restrictive PAMs (Cas12f TTTR 0/7, SaCas9 NNGRRT 1/7, SaCas9-KKH NNNRRT 4/7, Nme2Cas9 NNNNCC 5/7 — and the best of those, Nme2Cas9, still packages at 6,278 bp = NO_FIT). JOINT test: 0/6 candidates clear both bars; the only one that FITS covers 0/7. So the single-AAV route is blocked not by one unlucky enzyme choice but by a real trade-off. That converts the dead end into a SPECIFICATION: an enabling enzyme needs an NGN-class PAM in at most ~556 aa (or ~656 aa at the packaging edge) — about 2.5x smaller than SpCas9-NG, in a size class where only T-rich-PAM enzymes are currently known. Dual-AAV (RUNG-44) remains the route that works today, at the immunogenicity cost RUNG-46 measured.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung49_pam_requirement\rung49_pam_requirement.json
+[exit 0]

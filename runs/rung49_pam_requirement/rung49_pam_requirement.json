@@ -1,0 +1,792 @@
+{
+  "tag": "rung49_pam_requirement",
+  "utc": "20261224T225550Z",
+  "repo_sha": "6d993b8",
+  "question": "What PAM permissiveness is REQUIRED to address all 7 nuclease-requiring drivers, and what does it cost in off-target liability?",
+  "joint_size_x_pam": [
+    {
+      "nuclease": "SpCas9",
+      "aa": 1368,
+      "pam": "NGG",
+      "geometry": "3prime",
+      "packaged_bp": 7136,
+      "size_verdict": "NO_FIT",
+      "fits": false,
+      "pam_coverage": 5,
+      "of": 7,
+      "clears_both": false
+    },
+    {
+      "nuclease": "SpCas9-NG",
+      "aa": 1368,
+      "pam": "NGN",
+      "geometry": "3prime",
+      "packaged_bp": 7136,
+      "size_verdict": "NO_FIT",
+      "fits": false,
+      "pam_coverage": 7,
+      "of": 7,
+      "clears_both": false
+    },
+    {
+      "nuclease": "SaCas9",
+      "aa": 1053,
+      "pam": "NNGRRT",
+      "geometry": "3prime",
+      "packaged_bp": 6191,
+      "size_verdict": "NO_FIT",
+      "fits": false,
+      "pam_coverage": 1,
+      "of": 7,
+      "clears_both": false
+    },
+    {
+      "nuclease": "SaCas9-KKH",
+      "aa": 1053,
+      "pam": "NNNRRT",
+      "geometry": "3prime",
+      "packaged_bp": 6191,
+      "size_verdict": "NO_FIT",
+      "fits": false,
+      "pam_coverage": 4,
+      "of": 7,
+      "clears_both": false
+    },
+    {
+      "nuclease": "Nme2Cas9",
+      "aa": 1082,
+      "pam": "NNNNCC",
+      "geometry": "3prime",
+      "packaged_bp": 6278,
+      "size_verdict": "NO_FIT",
+      "fits": false,
+      "pam_coverage": 5,
+      "of": 7,
+      "clears_both": false
+    },
+    {
+      "nuclease": "Cas12f1",
+      "aa": 422,
+      "pam": "TTTR",
+      "geometry": "5prime",
+      "packaged_bp": 4502,
+      "size_verdict": "FITS",
+      "fits": true,
+      "pam_coverage": 0,
+      "of": 7,
+      "clears_both": false
+    }
+  ],
+  "enabling_spec": {
+    "non_nuclease_cargo_bp": 3032,
+    "bp_per_aa": 3.0,
+    "max_aa_to_FIT_4700": 556,
+    "max_aa_AT_LIMIT_5000": 656,
+    "required_pam_class": "NGN",
+    "smallest_tested_aa": 422,
+    "smallest_tested_name": "Cas12f1"
+  },
+  "control": {
+    "SpCas9-NGG/NGN": {
+      "agree": 16,
+      "total": 16
+    },
+    "Cas12a TTTV": {
+      "agree": 16,
+      "total": 16
+    }
+  },
+  "drivers": [
+    "IDH1-R132H",
+    "KRAS-G12D",
+    "KRAS-G13D",
+    "PIK3CA-E545K",
+    "TP53-R175H",
+    "TP53-R248Q",
+    "TP53-R273H"
+  ],
+  "sweep": {
+    "NGG": {
+      "geometry": "3prime",
+      "note": "canonical SpCas9-class, strictest",
+      "density": 0.0625,
+      "covered": 5,
+      "of": 7,
+      "missed": [
+        "TP53-R175H",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "DISTAL"
+        }
+      }
+    },
+    "NGA": {
+      "geometry": "3prime",
+      "note": "a single-base relaxation of NGG",
+      "density": 0.0625,
+      "covered": 4,
+      "of": 7,
+      "missed": [
+        "TP53-R175H",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": "DISTAL"
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "DISTAL"
+        }
+      }
+    },
+    "NGN": {
+      "geometry": "3prime",
+      "note": "SpCas9-NG-class: only the middle G required",
+      "density": 0.25,
+      "covered": 7,
+      "of": 7,
+      "missed": [],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "SEED"
+        }
+      }
+    },
+    "NAN": {
+      "geometry": "3prime",
+      "note": "A at the middle position instead of G",
+      "density": 0.25,
+      "covered": 7,
+      "of": 7,
+      "missed": [],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        }
+      }
+    },
+    "NRN": {
+      "geometry": "3prime",
+      "note": "purine at the middle position (NGN + NAN)",
+      "density": 0.5,
+      "covered": 7,
+      "of": 7,
+      "missed": [],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "SEED"
+        }
+      }
+    },
+    "NYN": {
+      "geometry": "3prime",
+      "note": "pyrimidine at the middle position",
+      "density": 0.5,
+      "covered": 7,
+      "of": 7,
+      "missed": [],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "SEED"
+        }
+      }
+    },
+    "NNN": {
+      "geometry": "3prime",
+      "note": "fully PAM-less, 3' geometry -- the theoretical ceiling",
+      "density": 1.0,
+      "covered": 7,
+      "of": 7,
+      "missed": [],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "SEED"
+        }
+      }
+    },
+    "NNGRRT": {
+      "geometry": "3prime",
+      "note": "6-mer 3' motif, cited for SaCas9 (~1053 aa) -- enzyme spec NOT verified here",
+      "density": 0.0156,
+      "covered": 1,
+      "of": 7,
+      "missed": [
+        "KRAS-G12D",
+        "IDH1-R132H",
+        "PIK3CA-E545K",
+        "TP53-R175H",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "PIK3CA-E545K": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": null
+        }
+      }
+    },
+    "NNNRRT": {
+      "geometry": "3prime",
+      "note": "6-mer 3' motif, cited for SaCas9-KKH -- enzyme spec NOT verified here",
+      "density": 0.0625,
+      "covered": 4,
+      "of": 7,
+      "missed": [
+        "KRAS-G12D",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": null
+        }
+      }
+    },
+    "NNNNCC": {
+      "geometry": "3prime",
+      "note": "6-mer 3' motif, cited for Nme2Cas9 (~1082 aa) -- enzyme spec NOT verified here",
+      "density": 0.0625,
+      "covered": 5,
+      "of": 7,
+      "missed": [
+        "IDH1-R132H",
+        "PIK3CA-E545K"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": "DISTAL"
+        },
+        "PIK3CA-E545K": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "SEED"
+        }
+      }
+    },
+    "TTTV": {
+      "geometry": "5prime",
+      "note": "Cas12a-class, T-rich",
+      "density": 0.0117,
+      "covered": 0,
+      "of": 7,
+      "missed": [
+        "KRAS-G12D",
+        "KRAS-G13D",
+        "IDH1-R132H",
+        "PIK3CA-E545K",
+        "TP53-R175H",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": false,
+          "mech": null
+        },
+        "KRAS-G13D": {
+          "addressable": false,
+          "mech": null
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": null
+        },
+        "PIK3CA-E545K": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "MID"
+        }
+      }
+    },
+    "TTTR": {
+      "geometry": "5prime",
+      "note": "Cas12f-class, T-rich (the enzyme that FITS)",
+      "density": 0.0078,
+      "covered": 0,
+      "of": 7,
+      "missed": [
+        "KRAS-G12D",
+        "KRAS-G13D",
+        "IDH1-R132H",
+        "PIK3CA-E545K",
+        "TP53-R175H",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": false,
+          "mech": null
+        },
+        "KRAS-G13D": {
+          "addressable": false,
+          "mech": null
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": null
+        },
+        "PIK3CA-E545K": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "MID"
+        }
+      }
+    },
+    "TTYN": {
+      "geometry": "5prime",
+      "note": "enAsCas12a-class relaxation",
+      "density": 0.0312,
+      "covered": 0,
+      "of": 7,
+      "missed": [
+        "KRAS-G12D",
+        "KRAS-G13D",
+        "IDH1-R132H",
+        "PIK3CA-E545K",
+        "TP53-R175H",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": false,
+          "mech": null
+        },
+        "KRAS-G13D": {
+          "addressable": false,
+          "mech": null
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": null
+        },
+        "PIK3CA-E545K": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": "DISTAL"
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "MID"
+        }
+      }
+    },
+    "TTN": {
+      "geometry": "5prime",
+      "note": "further T-rich relaxation",
+      "density": 0.0625,
+      "covered": 1,
+      "of": 7,
+      "missed": [
+        "KRAS-G12D",
+        "KRAS-G13D",
+        "IDH1-R132H",
+        "TP53-R175H",
+        "TP53-R248Q",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "KRAS-G13D": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": "DISTAL"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "PAM_CREATED"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "TP53-R248Q": {
+          "addressable": false,
+          "mech": null
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "MID"
+        }
+      }
+    },
+    "YYN": {
+      "geometry": "5prime",
+      "note": "pyrimidine-rich, 5' geometry",
+      "density": 0.25,
+      "covered": 4,
+      "of": 7,
+      "missed": [
+        "IDH1-R132H",
+        "TP53-R175H",
+        "TP53-R273H"
+      ],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": false,
+          "mech": "MID"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": false,
+          "mech": "MID"
+        }
+      }
+    },
+    "NNN5": {
+      "geometry": "5prime",
+      "note": "fully PAM-less, 5' geometry -- the theoretical ceiling",
+      "density": 1.0,
+      "covered": 7,
+      "of": 7,
+      "missed": [],
+      "per_driver": {
+        "KRAS-G12D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "KRAS-G13D": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "IDH1-R132H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "PIK3CA-E545K": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R175H": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R248Q": {
+          "addressable": true,
+          "mech": "SEED"
+        },
+        "TP53-R273H": {
+          "addressable": true,
+          "mech": "SEED"
+        }
+      }
+    }
+  },
+  "motifs_reaching_full_coverage": [
+    "NGN",
+    "NAN",
+    "NRN",
+    "NYN",
+    "NNN",
+    "NNN5"
+  ],
+  "cheapest_full_coverage": "NGN",
+  "HEADLINE": "RUNG-44 closed the single-AAV route on ONE compact enzyme's PAM (Cas12f, TTTR, 0/7), which is a negative resting on n=1. Scanning PAM motifs enzyme-agnostically CONFIRMS and strengthens it, and explains the mechanism: size and PAM permissiveness are ANTI-CORRELATED across the real enzyme landscape. The motifs that cover all 7 drivers are NGN-class and looser (NGN = 7/7 at density 0.25), but those belong to ~1368-aa proteins that package at 7,136 bp = NO_FIT; the compact enzymes carry restrictive PAMs (Cas12f TTTR 0/7, SaCas9 NNGRRT 1/7, SaCas9-KKH NNNRRT 4/7, Nme2Cas9 NNNNCC 5/7 \u2014 and the best of those, Nme2Cas9, still packages at 6,278 bp = NO_FIT). JOINT test: 0/6 candidates clear both bars; the only one that FITS covers 0/7. So the single-AAV route is blocked not by one unlucky enzyme choice but by a real trade-off. That converts the dead end into a SPECIFICATION: an enabling enzyme needs an NGN-class PAM in at most ~556 aa (or ~656 aa at the packaging edge) \u2014 about 2.5x smaller than SpCas9-NG, in a size class where only T-rich-PAM enzymes are currently known. Dual-AAV (RUNG-44) remains the route that works today, at the immunogenicity cost RUNG-46 measured.",
+  "CEILING": [
+    "PAM presence is NECESSARY, not sufficient: a motif being present says nothing about that enzyme's cutting efficiency, its seed stringency, or whether a real enzyme with that motif and that size exists. This rung produces a SPECIFICATION to shop against, not an enzyme.",
+    "Density is a uniform-composition proxy for off-target load. Real off-target rates depend on genome composition and on mismatch tolerance -- RUNG-31/31b's scan would need re-running per candidate enzyme, and a looser PAM can only make that worse.",
+    "Seed lengths are taken from the Cas9 (10 nt) and Cas12a (6 nt) families. A novel compact enzyme may have a different seed, which shifts allele-specificity either way.",
+    "Only the reference CDS window around each hotspot is scanned, as in RUNG-27c/d -- the same window ceiling, so intronic/UTR-proximal PAMs are not considered.",
+    "The enzyme names attached to the 6-mer motifs (SaCas9, SaCas9-KKH, Nme2Cas9) are LABELS for commonly-cited PAMs and were NOT verified against primary literature in this run. The scan is a statement about the MOTIF; before acting on any enzyme pairing, check that enzyme's published PAM and length.",
+    "Verified against RUNG-27d's published scans as a control, so this inherits that rung's assumptions about geometry and mechanism rather than independently establishing them."
+  ]
+}
