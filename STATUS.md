@@ -55,11 +55,19 @@ RUNG-44's escape hatch was dual-AAV, justified by RUNG-24's delivery threshold f
   dies, above it percolates" describes behaviour the model never shows, and **R24 cannot validate
   R44's dual-AAV route — that question is OPEN.** Also: the plateau is **~0.89, not 1.0** — ~11% of
   tumours fail regardless of delivery, for reasons other than delivery.
-- **R48:** diagnosed *why*. Pre-registered hypothesis (fragmenting the tumour restores a threshold)
-  was **refuted as designed** — and the reason is itself the finding: **RUNG-24's regrowth rule
-  actively RESTORES connectivity**, merging 16 separated foci into 1 by step ~20 while the wave
-  needs ~67. A "fragmented" tumour is never fragmented during the episode, so the hypothesis was
-  untestable as written. Re-run with regrowth disabled to isolate the variable.
+- **R48: CONFIRMED — and clearance *is* coupon-collector.** The first attempt looked refuted
+  (p_clear ~1.000 even at 16 foci with ONE seed) but that is impossible for a contact wave, so by
+  rule 5's tripwire it was a bug: **RUNG-24's regrowth rule actively RESTORES connectivity**,
+  merging 16 foci into 1 by step ~20 while the wave needs ~67 — a "fragmented" tumour is never
+  fragmented during the episode, so the hypothesis was untestable as written. Re-run with two arms
+  isolating the variable: with regrowth **off**, the threshold returns sharply —
+  **k\* = 1, 8, 32, 64 seeds for 1, 4, 9, 16 foci** — and the measured curve matches the
+  **closed-form coupon-collector** probability that *every* focus receives a seed **to within 0.023
+  at all 28 points**. So **the delivery requirement is set by the NUMBER OF DISCONNECTED FOCI**, not
+  by tumour size or seeding density. **For R44's dual-AAV route this is a HARDER bar:** p²
+  co-transduction must succeed in *every* focus, so "p² is small but non-zero" does not carry a
+  metastatic tumour. Real tissue sits **between** the arms (bystander range is finite but non-zero,
+  R12p/36) — the rung **brackets**, it does not pinpoint.
 - **Consequence:** any claim resting on f\* — including **R36's "delivery ⊥ kill above p_c"** —
   needs re-deriving on a model that actually has a transition.
 
