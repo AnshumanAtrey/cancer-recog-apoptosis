@@ -1,0 +1,479 @@
+{
+  "tag": "rung46_circuit_immunogenicity",
+  "utc": "20261224T223954Z",
+  "repo_sha": "f5c30d7",
+  "question": "Does the circuit's own protein present foreign epitopes that would let CTLs kill transduced cells regardless of the AND-gate, destroying selectivity?",
+  "method": {
+    "peptide_length": 9,
+    "present_rank_cutoff": 2.0,
+    "self_filter": "exact 9-mer match vs reviewed human proteome",
+    "n_alleles": 20
+  },
+  "controls": {
+    "negative": {
+      "protein": "ALBUMIN_human_NEGctrl",
+      "length_aa": 609,
+      "n_9mers": 601,
+      "n_unique_9mers": 601,
+      "n_foreign_9mers": 0,
+      "frac_foreign": 0.0
+    },
+    "positive": {
+      "protein": "GFP_foreign_POSctrl",
+      "length_aa": 238,
+      "n_9mers": 230,
+      "n_unique_9mers": 230,
+      "n_foreign_9mers": 230,
+      "frac_foreign": 1.0
+    },
+    "negative_pass": true,
+    "positive_pass": true,
+    "passed": true
+  },
+  "census": {
+    "iCasp9": {
+      "protein": "iCasp9",
+      "length_aa": 405,
+      "n_9mers": 397,
+      "n_unique_9mers": 394,
+      "n_foreign_9mers": 24,
+      "frac_foreign": 0.0609
+    },
+    "SpCas9_cassette": {
+      "protein": "SpCas9_cassette",
+      "length_aa": 1391,
+      "n_9mers": 1383,
+      "n_unique_9mers": 1383,
+      "n_foreign_9mers": 1383,
+      "frac_foreign": 1.0
+    }
+  },
+  "route_A_neoepitope_origins": {
+    "n_foreign": 24,
+    "by_origin": {
+      "F36V point mutation": 9,
+      "fusion junction": 15
+    },
+    "peptides": [
+      {
+        "peptide": "DGKKVDSSR",
+        "start_0based": 32,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "DVELLKLEG",
+        "start_0based": 100,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "EDGKKVDSS",
+        "start_0based": 31,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "EGGGGSGGG",
+        "start_0based": 107,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "ELLKLEGGG",
+        "start_0based": 102,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "GGGGSGFGD",
+        "start_0based": 118,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "GGGSGFGDV",
+        "start_0based": 119,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "GGSGFGDVG",
+        "start_0based": 120,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "GKKVDSSRD",
+        "start_0based": 33,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "GMLEDGKKV",
+        "start_0based": 28,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "GSGFGDVGA",
+        "start_0based": 121,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "GSGGGGSGF",
+        "start_0based": 116,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "KKVDSSRDR",
+        "start_0based": 34,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "KLEGGGGSG",
+        "start_0based": 105,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "KVDSSRDRN",
+        "start_0based": 35,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "LEDGKKVDS",
+        "start_0based": 30,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "LEGGGGSGG",
+        "start_0based": 106,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "LKLEGGGGS",
+        "start_0based": 104,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "LLKLEGGGG",
+        "start_0based": 103,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "MLEDGKKVD",
+        "start_0based": 29,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "SGFGDVGAL",
+        "start_0based": 122,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "SGGGGSGFG",
+        "start_0based": 117,
+        "origin": "fusion junction"
+      },
+      {
+        "peptide": "VDSSRDRNK",
+        "start_0based": 36,
+        "origin": "F36V point mutation"
+      },
+      {
+        "peptide": "VELLKLEGG",
+        "start_0based": 101,
+        "origin": "fusion junction"
+      }
+    ]
+  },
+  "f36v_agretopicity": {
+    "n_pairs_tested": 9,
+    "rows": [
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-A*02:01",
+        "rank_mut": 0.3923,
+        "rank_wt": 2.4572,
+        "agretopicity_wt_over_mut": 6.26,
+        "created_by_mutation": true
+      },
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-A*32:01",
+        "rank_mut": 0.8691,
+        "rank_wt": 0.6728,
+        "agretopicity_wt_over_mut": 0.77,
+        "created_by_mutation": false
+      },
+      {
+        "mut": "DGKKVDSSR",
+        "wt": "DGKKFDSSR",
+        "allele": "HLA-A*68:01",
+        "rank_mut": 0.9679,
+        "rank_wt": 1.0491,
+        "agretopicity_wt_over_mut": 1.08,
+        "created_by_mutation": false
+      },
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-C*05:01",
+        "rank_mut": 1.0034,
+        "rank_wt": 2.3985,
+        "agretopicity_wt_over_mut": 2.39,
+        "created_by_mutation": true
+      },
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-B*15:01",
+        "rank_mut": 3.8305,
+        "rank_wt": 0.2756,
+        "agretopicity_wt_over_mut": 0.07,
+        "created_by_mutation": false
+      },
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-A*24:02",
+        "rank_mut": 12.1243,
+        "rank_wt": 1.0155,
+        "agretopicity_wt_over_mut": 0.08,
+        "created_by_mutation": false
+      }
+    ],
+    "n_true_neoepitopes_created": 2,
+    "true_neoepitopes": [
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-A*02:01",
+        "rank_mut": 0.3923,
+        "rank_wt": 2.4572,
+        "agretopicity_wt_over_mut": 6.26,
+        "created_by_mutation": true
+      },
+      {
+        "mut": "GMLEDGKKV",
+        "wt": "GMLEDGKKF",
+        "allele": "HLA-C*05:01",
+        "rank_mut": 1.0034,
+        "rank_wt": 2.3985,
+        "agretopicity_wt_over_mut": 2.39,
+        "created_by_mutation": true
+      }
+    ],
+    "note": "'created_by_mutation' = the mutant peptide is presented (rank <= 2%) while its wild-type counterpart is NOT. Those are genuine neo-epitopes, not tolerized self."
+  },
+  "routes": {
+    "A_single_AAV_toehold": {
+      "n_foreign_9mers": 24,
+      "n_presented_foreign": 4,
+      "n_alleles_presenting": 9,
+      "presented_per_allele": {
+        "HLA-A*02:01": 1,
+        "HLA-A*26:01": 1,
+        "HLA-A*32:01": 1,
+        "HLA-A*68:01": 1,
+        "HLA-B*15:01": 1,
+        "HLA-B*35:01": 2,
+        "HLA-C*05:01": 2,
+        "HLA-C*06:02": 1,
+        "HLA-C*08:02": 2
+      },
+      "population_fraction_with_presenting_allele": 0.761,
+      "top_epitopes": [
+        {
+          "peptide": "GMLEDGKKV",
+          "allele": "HLA-A*02:01",
+          "rank": 0.39228408920491914
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*15:01",
+          "rank": 0.7905807262706517
+        },
+        {
+          "peptide": "GMLEDGKKV",
+          "allele": "HLA-A*32:01",
+          "rank": 0.8690897678075389
+        },
+        {
+          "peptide": "DGKKVDSSR",
+          "allele": "HLA-A*68:01",
+          "rank": 0.9679186513370929
+        },
+        {
+          "peptide": "GMLEDGKKV",
+          "allele": "HLA-C*05:01",
+          "rank": 1.0034233293639168
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*08:02",
+          "rank": 1.4229402987525042
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*06:02",
+          "rank": 1.543797108763355
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-C*08:02",
+          "rank": 1.6187602718906033
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-A*26:01",
+          "rank": 1.6583254456005585
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-C*05:01",
+          "rank": 1.7219951785835415
+        },
+        {
+          "peptide": "SGFGDVGAL",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9365186737809883
+        },
+        {
+          "peptide": "GSGGGGSGF",
+          "allele": "HLA-B*35:01",
+          "rank": 1.9528753859616494
+        }
+      ]
+    },
+    "B_dual_AAV_SpCas9": {
+      "n_foreign_9mers": 1407,
+      "n_presented_foreign": 633,
+      "n_alleles_presenting": 20,
+      "presented_per_allele": {
+        "HLA-A*01:01": 85,
+        "HLA-A*02:01": 88,
+        "HLA-A*03:01": 111,
+        "HLA-A*11:01": 116,
+        "HLA-A*24:02": 94,
+        "HLA-A*26:01": 109,
+        "HLA-A*32:01": 112,
+        "HLA-A*68:01": 110,
+        "HLA-B*07:02": 61,
+        "HLA-B*08:01": 135,
+        "HLA-B*15:01": 95,
+        "HLA-B*35:01": 84,
+        "HLA-B*40:01": 105,
+        "HLA-B*44:02": 94,
+        "HLA-B*44:03": 89,
+        "HLA-C*05:01": 118,
+        "HLA-C*06:02": 114,
+        "HLA-C*07:01": 144,
+        "HLA-C*07:02": 116,
+        "HLA-C*08:02": 104
+      },
+      "population_fraction_with_presenting_allele": 0.975,
+      "top_epitopes": [
+        {
+          "peptide": "EIIEQISEF",
+          "allele": "HLA-A*26:01",
+          "rank": 0.0006164682140851507
+        },
+        {
+          "peptide": "EVVKKMKNY",
+          "allele": "HLA-A*26:01",
+          "rank": 0.0023390890835616324
+        },
+        {
+          "peptide": "YLDEIIEQI",
+          "allele": "HLA-C*05:01",
+          "rank": 0.0028087629588628574
+        },
+        {
+          "peptide": "KVMDKKYSI",
+          "allele": "HLA-A*32:01",
+          "rank": 0.0029242166500357486
+        },
+        {
+          "peptide": "YSNIMNFFK",
+          "allele": "HLA-A*11:01",
+          "rank": 0.0030465544271433553
+        },
+        {
+          "peptide": "HVAQILDSR",
+          "allele": "HLA-A*68:01",
+          "rank": 0.003967265258054035
+        },
+        {
+          "peptide": "MIKFRGHFL",
+          "allele": "HLA-B*08:01",
+          "rank": 0.004969712122642764
+        },
+        {
+          "peptide": "SLHEHIANL",
+          "allele": "HLA-C*07:01",
+          "rank": 0.007429958283630444
+        },
+        {
+          "peptide": "FYSNIMNFF",
+          "allele": "HLA-A*24:02",
+          "rank": 0.00833550388051638
+        },
+        {
+          "peptide": "VVDELVKVM",
+          "allele": "HLA-C*08:02",
+          "rank": 0.009092868689904252
+        },
+        {
+          "peptide": "VVDELVKVM",
+          "allele": "HLA-C*05:01",
+          "rank": 0.010236055417990875
+        },
+        {
+          "peptide": "IYLALAHMI",
+          "allele": "HLA-A*24:02",
+          "rank": 0.010245064942227383
+        },
+        {
+          "peptide": "KYPKLESEF",
+          "allele": "HLA-A*24:02",
+          "rank": 0.011583986067455136
+        },
+        {
+          "peptide": "FQFYKVREI",
+          "allele": "HLA-C*06:02",
+          "rank": 0.013194088215001443
+        },
+        {
+          "peptide": "LAEDAKLQL",
+          "allele": "HLA-C*08:02",
+          "rank": 0.01424064749813737
+        }
+      ]
+    }
+  },
+  "hla_panel": {
+    "HLA-A*02:01": 0.43,
+    "HLA-A*01:01": 0.24,
+    "HLA-A*03:01": 0.22,
+    "HLA-A*11:01": 0.2,
+    "HLA-A*24:02": 0.22,
+    "HLA-A*26:01": 0.08,
+    "HLA-A*32:01": 0.08,
+    "HLA-A*68:01": 0.1,
+    "HLA-B*07:02": 0.18,
+    "HLA-B*08:01": 0.14,
+    "HLA-B*35:01": 0.12,
+    "HLA-B*44:02": 0.12,
+    "HLA-B*44:03": 0.1,
+    "HLA-B*15:01": 0.1,
+    "HLA-B*40:01": 0.1,
+    "HLA-C*07:01": 0.26,
+    "HLA-C*07:02": 0.24,
+    "HLA-C*08:02": 0.06,
+    "HLA-C*06:02": 0.16,
+    "HLA-C*05:01": 0.12
+  },
+  "HEADLINE": "The two delivery routes RUNG-44 left standing are NOT immunologically equivalent. Route B (dual-AAV SpCas9) carries 1407 non-self 9-mers, of which 633 are predicted presented across 20 common HLA alleles -- so 98% of people carry at least one allele that can present the circuit's own protein. Route A (single-AAV toehold) carries 24 non-self 9-mers and 4 predicted presented, reaching 76% of people. This matters more than ordinary efficacy loss: a CTL response kills every transduced cell REGARDLESS of the gate, which destroys the selectivity the whole design exists to provide. Route A is NOT immunologically free either -- its 24 non-self peptides come from the F36V point mutation and the fusion junctions ({'F36V point mutation': 9, 'fusion junction': 15}), so 'all human parts' does not mean 'no epitopes'. Of those, 2 are GENUINE neo-epitopes -- presented as the mutant while the wild-type counterpart is not -- so they are not tolerized self.",
+  "CEILING": [
+    "MHCflurry predicts PRESENTATION, not immunogenicity. A presented foreign peptide is necessary but NOT sufficient for a T-cell response; precursor frequency, costimulation and tolerance all intervene. These counts bound the risk, they do not measure it.",
+    "The self-filter is EXACT 9-mer matching against the reviewed human proteome. It ignores near-self peptides (1-2 mismatches), which can be tolerized too -- so the foreign counts here are an UPPER bound on the truly non-self surface.",
+    "The reference is SwissProt-reviewed canonical sequences only (20,414 proteins): splice isoforms and unreviewed TrEMBL entries are NOT included. A peptide present only in a human isoform is therefore miscounted as foreign, which inflates the counts slightly -- in the same (conservative) direction as the point above.",
+    "Only 9-mers are scored. 8-, 10- and 11-mers are presented too, so the absolute epitope counts are underestimates; the ROUTE COMPARISON is the robust quantity, not the totals.",
+    "Pre-existing immunity is not modelled. Most adults have been exposed to S. pyogenes and S. aureus, so memory T cells against Cas9 epitopes plausibly already exist -- which would make Route B's real risk HIGHER than this presentation-only analysis shows.",
+    "HLA carrier frequencies are European-weighted (from RUNG-11/33's panel) and are population-dependent; the population percentages shift with ancestry.",
+    "MHC class II (CD4 help, antibody responses) is not modelled at all."
+  ]
+}

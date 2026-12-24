@@ -1,0 +1,64 @@
+# cancer-recog-apoptosis — run log
+# step          : rung45_delivery_audit
+# utc           : 20261224T221638Z
+# commit_short  : 5178775  (+uncommitted changes)
+# commit_full   : 517877546b305b432124d1280fd36113ed037ddb
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\80_delivery_threshold_audit.py run
+==============================================================================
+RUNG-45 — re-audit of RUNG-24's delivery threshold f*
+==============================================================================
+
+[S1] REPRODUCE RUNG-24 with its own seeds and reps
+  grid=120 N0=2304 reps=30  (RUNG-24's own parameters)
+    p_wave=0.85  f=0.0005  published=0.8667  rerun=0.8667
+    p_wave=0.85  f=0.001   published=0.7000  rerun=0.7000
+    p_wave=0.85  f=0.003   published=0.7000  rerun=0.7000
+    p_wave=0.85  f=0.01    published=0.7000  rerun=0.7000
+    p_wave=0.85  f=0.03    published=0.7667  rerun=0.7667
+    p_wave=0.85  f=0.1     published=0.7333  rerun=0.7333
+    p_wave=0.92  f=0.0005  published=0.8333  rerun=0.8333
+    p_wave=0.92  f=0.001   published=0.9333  rerun=0.9333
+    p_wave=0.92  f=0.003   published=0.8667  rerun=0.8667
+    p_wave=0.92  f=0.01    published=0.9667  rerun=0.9667
+    p_wave=0.92  f=0.03    published=0.9000  rerun=0.9000
+    p_wave=0.92  f=0.1     published=0.8667  rerun=0.8667
+    p_wave=0.98  f=0.0005  published=0.9000  rerun=0.9000
+    p_wave=0.98  f=0.001   published=0.9333  rerun=0.9333
+    p_wave=0.98  f=0.003   published=0.8333  rerun=0.8333
+    p_wave=0.98  f=0.01    published=0.9667  rerun=0.9667
+    p_wave=0.98  f=0.03    published=0.8000  rerun=0.8000
+    p_wave=0.98  f=0.1     published=0.8667  rerun=0.8667
+  reproduced exactly: True
+
+[S2] DIAGNOSE — same sweep, more reps, independent streams
+  re-running the same sweep at reps=400 with INDEPENDENT streams per point
+    p_wave=0.85  f=0.0005  k=1    p_clear=0.787 [0.745,0.825]  (104s)
+    p_wave=0.85  f=0.001   k=2    p_clear=0.782 [0.739,0.820]  (119s)
+    p_wave=0.85  f=0.003   k=7    p_clear=0.713 [0.666,0.755]  (146s)
+    p_wave=0.85  f=0.01    k=23   p_clear=0.718 [0.671,0.759]  (144s)
+    p_wave=0.85  f=0.03    k=69   p_clear=0.693 [0.646,0.736]  (145s)
+    p_wave=0.85  f=0.1     k=230  p_clear=0.743 [0.697,0.783]  (123s)
+    p_wave=0.92  f=0.0005  k=1    p_clear=0.890 [0.856,0.917]  (25s)
+    p_wave=0.92  f=0.001   k=2    p_clear=0.870 [0.833,0.899]  (29s)
+    p_wave=0.92  f=0.003   k=7    p_clear=0.882 [0.847,0.910]  (25s)
+    p_wave=0.92  f=0.01    k=23   p_clear=0.900 [0.867,0.926]  (20s)
+    p_wave=0.92  f=0.03    k=69   p_clear=0.917 [0.886,0.941]  (18s)
+    p_wave=0.92  f=0.1     k=230  p_clear=0.905 [0.872,0.930]  (15s)
+    p_wave=0.98  f=0.0005  k=1    p_clear=0.885 [0.850,0.913]  (21s)
+    p_wave=0.98  f=0.001   k=2    p_clear=0.873 [0.836,0.902]  (23s)
+    p_wave=0.98  f=0.003   k=7    p_clear=0.897 [0.864,0.924]  (20s)
+    p_wave=0.98  f=0.01    k=23   p_clear=0.897 [0.864,0.924]  (14s)
+    p_wave=0.98  f=0.03    k=69   p_clear=0.912 [0.881,0.936]  (12s)
+    p_wave=0.98  f=0.1     k=230  p_clear=0.902 [0.869,0.928]  (10s)
+  VERDICT: NOISE — no inversion survives a 95% CI at this rep count; RUNG-24's non-monotonicity was an artifact of reps=30 on arithmetically-derived, correlated seeds
+
+[S3] RESOLVE — sweep seed COUNT, report f* as an interval
+  sweeping SEED COUNT k directly (N0=2304), reps=300 per point
+    p_wave=0.85  k=1     f=0.00043  p_clear=0.773 [0.723,0.817]
+    p_wave=0.85  k=2     f=0.00087  p_clear=0.710 [0.656,0.758]
+    p_wave=0.85  k=3     f=0.00130  p_clear=0.707 [0.653,0.755]

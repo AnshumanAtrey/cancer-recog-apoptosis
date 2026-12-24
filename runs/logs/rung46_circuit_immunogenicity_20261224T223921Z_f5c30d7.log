@@ -1,0 +1,55 @@
+# cancer-recog-apoptosis — run log
+# step          : rung46_circuit_immunogenicity
+# utc           : 20261224T223921Z
+# commit_short  : f5c30d7  (+uncommitted changes)
+# commit_full   : f5c30d700844cc353931c6c5899df236eac30c32
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\81_circuit_immunogenicity.py
+==============================================================================
+RUNG-46 — immunogenicity of the circuit's own protein
+==============================================================================
+
+[1] sequences
+  [proteome] 20414 human proteins loaded
+
+[2] CONTROLS on the self-filter
+  [ctrl NEG] human albumin : 0/601 foreign  -> PASS (expect 0)
+  [ctrl POS] GFP           : 230/230 foreign (100.0%) -> PASS (expect >90%)
+  controls PASSED
+
+[3] construct protein content
+    iCasp9               405 aa  foreign 9-mers    24/  394 (  6.1%)
+    SpCas9_cassette     1391 aa  foreign 9-mers  1383/ 1383 (100.0%)
+
+[4] Route A's 'all human' claim, tested
+    iCasp9 carries 24 non-self 9-mers: {'F36V point mutation': 9, 'fusion junction': 15}
+    route A_single_AAV_toehold     total foreign 9-mers = 24
+    route B_dual_AAV_SpCas9        total foreign 9-mers = 1407
+
+[5] MHCflurry presentation over the project's 20-allele panel
+    scoring 1407 foreign peptides x 20 alleles ...
+    scored 28,140 (peptide,allele) pairs over 20/20 alleles
+    route A_single_AAV_toehold     presented foreign epitopes =    4  across  9 alleles  -> 76.1% of people have a presenting allele
+    route B_dual_AAV_SpCas9        presented foreign epitopes =  633  across 20 alleles  -> 97.5% of people have a presenting allele
+
+[6] is F36V's epitope real, or already present in wild-type FKBP12?
+    GMLEDGKKV  vs WT GMLEDGKKF  HLA-A*02:01  rank  0.392 vs  2.457 (6.26x)  <-- CREATED by the mutation
+    GMLEDGKKV  vs WT GMLEDGKKF  HLA-A*32:01  rank  0.869 vs  0.673 (0.77x)
+    DGKKVDSSR  vs WT DGKKFDSSR  HLA-A*68:01  rank  0.968 vs  1.049 (1.08x)
+    GMLEDGKKV  vs WT GMLEDGKKF  HLA-C*05:01  rank  1.003 vs  2.398 (2.39x)  <-- CREATED by the mutation
+    GMLEDGKKV  vs WT GMLEDGKKF  HLA-B*15:01  rank  3.830 vs  0.276 (0.07x)
+    GMLEDGKKV  vs WT GMLEDGKKF  HLA-A*24:02  rank 12.124 vs  1.016 (0.08x)
+    genuine neo-epitopes created by F36V: 2
+
+==============================================================================
+HEADLINE
+==============================================================================
+The two delivery routes RUNG-44 left standing are NOT immunologically equivalent. Route B (dual-AAV SpCas9) carries 1407 non-self 9-mers, of which 633 are predicted presented across 20 common HLA alleles -- so 98% of people carry at least one allele that can present the circuit's own protein. Route A (single-AAV toehold) carries 24 non-self 9-mers and 4 predicted presented, reaching 76% of people. This matters more than ordinary efficacy loss: a CTL response kills every transduced cell REGARDLESS of the gate, which destroys the selectivity the whole design exists to provide. Route A is NOT immunologically free either -- its 24 non-self peptides come from the F36V point mutation and the fusion junctions ({'F36V point mutation': 9, 'fusion junction': 15}), so 'all human parts' does not mean 'no epitopes'. Of those, 2 are GENUINE neo-epitopes -- presented as the mutant while the wild-type counterpart is not -- so they are not tolerized self.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung46_circuit_immunogenicity\rung46_circuit_immunogenicity.json
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung46_circuit_immunogenicity\rung46_circuit_immunogenicity.png
+[exit 0]
