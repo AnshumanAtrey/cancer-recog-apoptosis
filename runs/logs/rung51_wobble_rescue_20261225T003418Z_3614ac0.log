@@ -1,0 +1,70 @@
+# cancer-recog-apoptosis — run log
+# step          : rung51_wobble_rescue
+# utc           : 20261225T003418Z
+# commit_short  : 3614ac0  (+uncommitted changes)
+# commit_full   : 3614ac0f558c65e3061b3d13f271ef04a7b84779
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\87_wobble_rescue.py
+================================================================================
+RUNG-51 — deliberate-mismatch rescue of the RNA-unsensable wobble drivers
+================================================================================
+
+[C] CONTROL — reproduce every RUNG-27b ddG with this ViennaRNA build
+    reproduced 16/16 published ddG values  PASS
+
+[1] SCAN — single + double substitutions per driver (bar: ddG >= 2.0; only A/C/G/U, genetically encodable)
+    KRAS_G12D       WOBBLE  baseline ddG= 0.60  ->  best@6kcal ddG= 3.60 (2 sub, penalty  0.6)  RESCUED
+    KRAS_G12V       ok      baseline ddG= 4.30  ->  best@6kcal ddG= 4.70 (2 sub, penalty  3.6)  
+    KRAS_G12C       ok      baseline ddG= 4.20  ->  best@6kcal ddG= 4.20 (2 sub, penalty  1.5)  
+    KRAS_G13D       WOBBLE  baseline ddG= 0.60  ->  best@6kcal ddG= 1.60 (2 sub, penalty  5.8)  
+    NRAS_Q61R       ok      baseline ddG= 6.00  ->  best@6kcal ddG= 6.00 (2 sub, penalty  5.0)  
+    NRAS_Q61K       ok      baseline ddG= 3.70  ->  best@6kcal ddG= 3.70 (2 sub, penalty  1.9)  
+    BRAF_V600E      ok      baseline ddG= 4.40  ->  best@6kcal ddG= 4.50 (2 sub, penalty  2.9)  
+    IDH1_R132H      WOBBLE  baseline ddG= 0.40  ->  best@6kcal ddG= 3.40 (2 sub, penalty  2.6)  RESCUED
+    IDH1_R132C      ok      baseline ddG= 4.20  ->  best@6kcal ddG= 4.20 (2 sub, penalty  4.1)  
+    PIK3CA_E545K    WOBBLE  baseline ddG=-0.10  ->  best@6kcal ddG= 1.30 (2 sub, penalty  4.5)  
+    PIK3CA_H1047R   ok      baseline ddG= 5.80  ->  best@6kcal ddG= 5.80 (2 sub, penalty  2.7)  
+    EGFR_L858R      ok      baseline ddG= 6.20  ->  best@6kcal ddG= 6.20 (2 sub, penalty  2.7)  
+    TP53_R175H      WOBBLE  baseline ddG= 0.40  ->  best@6kcal ddG= 0.40 (2 sub, penalty  3.9)  
+    TP53_R248Q      WOBBLE  baseline ddG= 0.70  ->  best@6kcal ddG= 0.80 (2 sub, penalty  3.9)  
+    TP53_R273H      WOBBLE  baseline ddG= 0.40  ->  best@6kcal ddG= 3.40 (2 sub, penalty  2.2)  RESCUED
+    TP53_R248W      ok      baseline ddG= 4.70  ->  best@6kcal ddG= 4.70 (2 sub, penalty  4.4)  
+
+[2] INTERNAL CONTROL — at the interrogated position, is U rediscovered as the only base?
+    sensor[11]=A:  ddG=  0.00  dG_mut= -42.00
+    sensor[11]=C:  ddG= -6.70  dG_mut= -42.00
+    sensor[11]=G:  ddG= -2.60  dG_mut= -42.00
+    sensor[11]=U:  ddG=  0.60  dG_mut= -46.70  <- R27b's choice (complement of mutant A)
+
+[3] RESCUE vs TRIGGERING BUDGET (rule 3: reported as a range, not one threshold)
+      budget   wobble rescued   non-wobble kept   median ddG(wob)
+         2.0          3/7               9/9                  0.90
+         4.0          3/7               9/9                  0.90
+         6.0          3/7               9/9                  1.60
+         8.0          3/7               9/9                  1.60
+        10.0          3/7               9/9                  1.60
+
+[4] WHAT IT MEANS PER DRIVER — false-fire rate in a NORMAL cell (budget 6 kcal/mol)
+    driver             before     after     fold
+    KRAS_G12D          0.3776    0.0029     130x
+    KRAS_G13D          0.3776    0.0745       5x
+    IDH1_R132H         0.5224    0.0040     130x
+    PIK3CA_E545K       1.0000    0.1212       8x
+    TP53_R175H         0.5224    0.5224       1x
+    TP53_R248Q         0.3210    0.2729       1x
+    TP53_R273H         0.5224    0.0040     130x
+
+[5] CONSEQUENCE FOR THE VECTOR — if RNA reads all 16, is the nuclease still needed?
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\87_wobble_rescue.py", line 315, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\87_wobble_rescue.py", line 244, in main
+    cargo[c["label"]] = {"bp": c["total_bp"], "verdict": c["verdict"]}
+                               ~^^^^^^^^^^^^
+KeyError: 'total_bp'
+[exit 1]

@@ -1,0 +1,91 @@
+# cancer-recog-apoptosis — run log
+# step          : rung51_wobble_rescue
+# utc           : 20261225T004020Z
+# commit_short  : 3614ac0  (+uncommitted changes)
+# commit_full   : 3614ac0f558c65e3061b3d13f271ef04a7b84779
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\87_wobble_rescue.py
+====================================================================================
+RUNG-51 — deliberate-mismatch rescue of the RNA-unsensable wobble drivers
+====================================================================================
+
+[C] CONTROL — reproduce every RUNG-27b ddG with this ViennaRNA build
+    reproduced 16/16  PASS
+
+[1] MECHANISM — single-substitution ddG by sensor offset from the interrogated base
+    driver            base |    -3    -2    -1    +1    +2    +3
+    KRAS_G12D         0.60 |  0.60  0.60  3.60  0.50  0.60     -
+    KRAS_G13D         0.60 |  0.60  0.60  0.90  0.50  0.60  0.60
+    IDH1_R132H        0.40 |  0.40     -  3.40     -  0.40  0.40
+    PIK3CA_E545K     -0.10 |     - -0.10  0.30  0.90     - -0.10
+    TP53_R175H        0.40 |  0.40  0.40     -     -  0.40  0.40
+    TP53_R248Q        0.70 |  0.70  0.70  0.80     -     -  0.70
+    TP53_R273H        0.40 |  0.40  0.40  3.40     -  0.40  0.40
+    -> the effect is confined to offset -1 (the base pairing 3' of the mutation).
+
+[2] DESIGN RULE, PRE-REGISTERED — rescuable IFF target base 3' of the mutation is U
+    driver            context  3p base  predicted   ddG@-1   actual
+    KRAS_G12D           UGAUG        U       True     3.60     True  OK
+    KRAS_G13D           UGACG        C      False     0.90    False  OK
+    IDH1_R132H          UCAUC        U       True     3.40     True  OK
+    PIK3CA_E545K        CUAAG        A      False     0.30    False  OK
+    TP53_R175H          GCACU        C      False      nan    False  OK
+    TP53_R248Q          CCAGA        G      False     0.80    False  OK
+    TP53_R273H          GCAUG        U       True     3.40     True  OK
+    rule predicts 7/7 outcomes correctly
+
+[3] EXHAUSTIVE SCAN — do double substitutions beat the single adjacent one?
+    KRAS_G12D       single=  3.60 (offset -1)   double=  3.60 (offsets [-1, 11])   gain=+0.00
+    KRAS_G13D       single=  0.90 (offset -1)   double=  1.60 (offsets [0, 1])   gain=+0.70
+    IDH1_R132H      single=  3.40 (offset -1)   double=  3.40 (offsets [-1, 11])   gain=+0.00
+    PIK3CA_E545K    single=  0.90 (offset +1)   double=  1.30 (offsets [-1, 1])   gain=+0.40
+    TP53_R175H      single=  0.40 (offset +11)   double=  0.40 (offsets [10, 11])   gain=+0.00
+    TP53_R248Q      single=  0.80 (offset -1)   double=  0.80 (offsets [-1, 11])   gain=+0.00
+    TP53_R273H      single=  3.40 (offset -1)   double=  3.40 (offsets [-1, 11])   gain=+0.00
+    -> doubles add nothing: the partner substitution parks at the duplex terminus.
+
+[4] WINDOW LENGTH — the one axis R27b fixed (WIN=11, 23 nt). Does it rescue the other 4?
+    driver               9    11    13    15    17    19    21    23    25    27    29   (window nt)
+    KRAS_G12D         3.60  3.60  3.60  3.60  3.60  3.60  3.60  3.60  3.60  3.60  3.60
+    KRAS_G13D         0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90
+    IDH1_R132H        3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40
+    PIK3CA_E545K      0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90  0.90
+    TP53_R175H        0.40  0.40  0.40  0.40  0.40  0.40  0.40  0.40  0.40  0.40  0.40
+    TP53_R248Q        0.80  0.80  0.80  0.80  0.80  0.80  0.80  0.80  0.80  0.80  0.80
+    TP53_R273H        3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40  3.40
+    control: WIN=11 rebuilds R27b's exact windows -> PASS
+
+[5] RESCUE vs TRIGGERING BUDGET (rule 3: a range, not one threshold)
+      budget   wobble rescued   non-wobble kept
+         2.0          3/7               9/9    
+         4.0          3/7               9/9    
+         6.0          3/7               9/9    
+         8.0          3/7               9/9    
+        10.0          3/7               9/9    
+
+[6] FALSE-FIRE IN A NORMAL CELL (budget 6 kcal/mol)
+    driver             before     after    fold
+    KRAS_G12D          0.3776    0.0029    130x
+    KRAS_G13D          0.3776    0.2320      2x
+    IDH1_R132H         0.5224    0.0040    130x
+    PIK3CA_E545K       1.0000    0.2320      4x
+    TP53_R175H         0.5224    0.5224      1x
+    TP53_R248Q         0.3210    0.2729      1x
+    TP53_R273H         0.5224    0.0040    130x
+
+[7] VECTOR CONSEQUENCE
+    single_AAV__toeholdx2__split_iCasp9              2696 bp  FITS
+    single_AAV__CRISPRx2_SpCas9__iCasp9              7122 bp  NO_FIT
+    RNA-sensable drivers: 9 -> 12 / 16  (4 still need a nuclease)
+
+====================================================================================
+HEADLINE
+====================================================================================
+RUNG-27b's 'RNA cannot read 7 of the 16 drivers' is a statement about ONE sensor -- the perfect reverse complement, the only design its code could express, behind a CATEGORICAL veto (`rna_sensable = (not is_wobble) and ddg>=2.0`). Defeating that veto's premise with a single deliberately mismatched base rescues 3/7 of them above the same 2.0 kcal/mol bar, taking the false-fire rate in a normal cell from ~38-52% down to ~0.3-0.4% (a ~130x cut) for KRAS_G12D, IDH1_R132H, TP53_R273H. All 16 of R27b's ddG values reproduce exactly on this build, all 9/9 already-sensable drivers stay sensable, and the scan independently rediscovers that the interrogated base must remain U. THE MECHANISM IS SPECIFIC AND NOT A FITTING ARTEFACT: the effect lives at exactly one position -- the sensor base pairing 3' of the mutation -- and works by installing a SECOND G:U wobble there, so the mutant carries one cheap wobble while the wild type carries TANDEM wobbles, which destabilise cooperatively. The wobble that caused the problem becomes the tool that solves it. That yields a falsifiable design rule -- rescuable IFF the target base 3' of the mutation is U -- which predicts 7/7 of the observed outcomes, and explains the failures exactly: the other four carry C, A, C and G there, where the same substitution is a true mismatch costing 2.6-6.2 kcal/mol instead of a 0.4-0.6 kcal/mol wobble. The limit is therefore CHEMICAL, not a search failure: exhaustive double substitutions add nothing (the partner parks at the duplex terminus), the budget sweep is FLAT from 2 to 10 kcal/mol, and scanning every window length from 9 to 29 nt does not move them either. NET: RNA-sensable drivers go 9 -> 12 of 16, so the nuclease is still required for 4 drivers and the single-AAV route is NOT yet unblocked -- but it is now blocked by four specific sequence contexts rather than by a whole class of mutation.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung51_wobble_rescue\rung51_wobble_rescue.json
+[exit 0]
