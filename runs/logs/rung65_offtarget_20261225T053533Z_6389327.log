@@ -1,0 +1,25 @@
+# cancer-recog-apoptosis — run log
+# step          : rung65_offtarget
+# utc           : 20261225T053533Z
+# commit_short  : 6389327  (+uncommitted changes)
+# commit_full   : 63893275f1849b5b35268e9ae426779a4da8ed96
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\101_transcriptome_offtarget.py
+====================================================================================================
+RUNG-65 — does any sensor open on a transcript that is not its own target?
+====================================================================================================
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\101_transcriptome_offtarget.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\101_transcriptome_offtarget.py", line 121, in main
+    sensors = load_sensors()
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\101_transcriptome_offtarget.py", line 109, in load_sensors
+    "on_target_dG": round(RNA.duplexfold(d["sensor"], d["mut_window"]).energy, 2),
+                                                      ~^^^^^^^^^^^^^^
+KeyError: 'mut_window'
+[exit 1]
