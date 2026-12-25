@@ -1,0 +1,102 @@
+# cancer-recog-apoptosis — run log
+# step          : rung65_offtarget
+# utc           : 20261225T053951Z
+# commit_short  : 6389327  (+uncommitted changes)
+# commit_full   : 63893275f1849b5b35268e9ae426779a4da8ed96
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\101_transcriptome_offtarget.py
+====================================================================================================
+RUNG-65 — does any sensor open on a transcript that is not its own target?
+====================================================================================================
+  sensors under test : 15 (the R64 unified set)
+  substrate          : Homo_sapiens.GRCh38.cds.all.fa.gz
+  seed               : 12 nt exact complementary run
+  threshold          : the sensor's OWN hairpin — an off-target must beat the stem
+  seeds              : 301 distinct 12-mers from 15 sensors
+
+----------------------------------------------------------------------------------------------------
+[1] SEED SEARCH — one streaming pass
+----------------------------------------------------------------------------------------------------
+     loaded 123845 transcripts, 148.8 Mnt into one buffer
+       100/301 seeds scanned,   1476 hits
+       200/301 seeds scanned,   3824 hits
+       300/301 seeds scanned,   8197 hits
+     DONE: 8199 seed hits across 123845 transcripts
+
+----------------------------------------------------------------------------------------------------
+[C1] POSITIVE CONTROL — every sensor must find its OWN gene
+----------------------------------------------------------------------------------------------------
+     BRAF_V600E       gene BRAF    seed hits   330   own gene found: YES
+     EGFR_L858R       gene EGFR    seed hits   545   own gene found: YES
+     IDH1_R132C       gene IDH1    seed hits   159   own gene found: YES
+     IDH1_R132H       gene IDH1    seed hits   307   own gene found: YES
+     KRAS_G12C        gene KRAS    seed hits   524   own gene found: YES
+     KRAS_G12D        gene KRAS    seed hits   210   own gene found: YES
+     KRAS_G12V        gene KRAS    seed hits    79   own gene found: YES
+     KRAS_G13D        gene KRAS    seed hits   200   own gene found: YES
+     NRAS_Q61K        gene NRAS    seed hits   829   own gene found: YES
+     NRAS_Q61R        gene NRAS    seed hits   201   own gene found: YES
+     PIK3CA_E545K     gene PIK3CA  seed hits   285   own gene found: YES
+     PIK3CA_H1047R    gene PIK3CA  seed hits   790   own gene found: YES
+     TP53_R248Q       gene TP53    seed hits   550   own gene found: YES
+     TP53_R248W       gene TP53    seed hits  1562   own gene found: YES
+     TP53_R273H       gene TP53    seed hits  1628   own gene found: YES
+     C1 PASS — the screen can see what it is supposed to see
+
+     driver            hairpin  on-target  (the off-target must beat the hairpin)
+     BRAF_V600E         -61.90     -73.60
+     EGFR_L858R         -62.10     -90.30
+     IDH1_R132C         -38.20     -45.20
+     IDH1_R132H         -47.30     -52.90
+     KRAS_G12C          -75.50     -89.10
+     KRAS_G12D          -42.10     -50.80
+     KRAS_G12V          -38.20     -48.10
+     KRAS_G13D          -38.60     -48.50
+     NRAS_Q61K          -16.70     -38.40
+     NRAS_Q61R          -22.20     -44.60
+     PIK3CA_E545K       -36.30     -43.00
+     PIK3CA_H1047R      -53.80     -72.00
+     TP53_R248Q         -54.30     -64.50
+     TP53_R248W         -63.20     -83.20
+     TP53_R273H         -92.60     -99.50
+
+----------------------------------------------------------------------------------------------------
+[2/3] DUPLEX FILTER, THEN THE REAL SWITCH ON WHAT SURVIVES
+----------------------------------------------------------------------------------------------------
+     4038 distinct transcripts carry at least one seed hit
+     driver            sites  kept  tested  OPENS  worst off-target
+     BRAF_V600E          330   126      40      0            -43.00
+     EGFR_L858R          543    92      40      0            -45.30
+     IDH1_R132C          159   130      40      0            -29.50
+     IDH1_R132H          307   138      40      0            -34.20
+     KRAS_G12C           518   294      40      0            -50.40
+     KRAS_G12D           206   194      40      0            -38.30
+     KRAS_G12V            79    77      40      0            -33.10
+     KRAS_G13D           200   159      40      0            -33.10
+     NRAS_Q61K           829   829      40     32            -31.90
+     NRAS_Q61R           201   201      40      2            -33.60
+     PIK3CA_E545K        285   204      40      0            -29.90
+     PIK3CA_H1047R       790   294      40      0            -43.40
+     TP53_R248Q          547   268      40      0            -45.20
+     TP53_R248W         1560   635      40      0            -67.10
+     TP53_R273H         1623   728      40      0            -55.00
+
+====================================================================================================
+  sensors screened                       : 15
+  distinct candidate sites examined      : 8177
+  sites passing the energetic filter     : 4369
+  OFF-TARGET TRANSCRIPTS THAT OPEN A GATE: 34
+  sensors affected: NRAS_Q61K, NRAS_Q61R
+     NRAS_Q61K        -> ENST00000367025.8|TRAF3IP3         dG  -31.90 invasion 0.634
+     NRAS_Q61K        -> ENST00000367026.7|TRAF3IP3         dG  -31.90 invasion 0.634
+     NRAS_Q61K        -> ENST00000367024.5|TRAF3IP3         dG  -31.90 invasion 0.634
+     NRAS_Q61R        -> ENST00000335385.4|TBX10            dG  -33.60 invasion 0.999
+     NRAS_Q61R        -> ENST00000335385.4|TBX10            dG  -32.90 invasion 0.998
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung65_offtarget\rung65_offtarget.json
+====================================================================================================
+[exit 0]
