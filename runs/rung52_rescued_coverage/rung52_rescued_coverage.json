@@ -1,0 +1,235 @@
+{
+  "tag": "rung52_rescued_coverage",
+  "utc": "20261225T004416Z",
+  "repo_sha": "f0c6bfb",
+  "question": "Does RUNG-51's 9->12 RNA-sensable rescue change real per-patient coverage, and how much of the RNA-vs-nuclease gap does it close?",
+  "source": "cBioPortal public REST API (same 10 studies as RUNG-43)",
+  "gate_rule": ">=2 hotspots from DIFFERENT mutual-exclusivity groups, each sensable in the given modality; measured PER PATIENT, not from frequency bands",
+  "sensor_sets": {
+    "RNA9": [
+      "KRAS_G12V",
+      "KRAS_G12C",
+      "NRAS_Q61R",
+      "NRAS_Q61K",
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "PIK3CA_H1047R",
+      "TP53_R248W"
+    ],
+    "RNA12": [
+      "KRAS_G12V",
+      "KRAS_G12C",
+      "NRAS_Q61R",
+      "NRAS_Q61K",
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "PIK3CA_H1047R",
+      "TP53_R248W",
+      "KRAS_G12D",
+      "IDH1_R132H",
+      "TP53_R273H"
+    ],
+    "ALL16": [
+      "KRAS_G12D",
+      "KRAS_G12V",
+      "KRAS_G12C",
+      "KRAS_G13D",
+      "NRAS_Q61R",
+      "NRAS_Q61K",
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132H",
+      "IDH1_R132C",
+      "PIK3CA_E545K",
+      "PIK3CA_H1047R",
+      "TP53_R175H",
+      "TP53_R248Q",
+      "TP53_R273H",
+      "TP53_R248W"
+    ],
+    "rescued": [
+      "KRAS_G12D",
+      "IDH1_R132H",
+      "TP53_R273H"
+    ]
+  },
+  "n_patients_total": 14712,
+  "pooled_coverage": {
+    "RNA9": 0.0046,
+    "RNA12": 0.011,
+    "ALL16": 0.0279
+  },
+  "controls": {
+    "n_patients": true,
+    "rna_only": true,
+    "all16": true,
+    "published_rna_only": 0.0046,
+    "published_all16": 0.0278,
+    "per_study_all16_matches": "10/10"
+  },
+  "fold_gain_rna12_over_rna9": 2.391,
+  "fraction_of_gap_closed": 0.2747,
+  "per_study": {
+    "brca_tcga_pan_can_atlas_2018": {
+      "cancer_label": "BREAST",
+      "n_patients_sequenced": 1066,
+      "n_with_any_hotspot": 232,
+      "covered": {
+        "RNA9": 1,
+        "RNA12": 4,
+        "ALL16": 11
+      },
+      "coverage": {
+        "RNA9": 0.0009,
+        "RNA12": 0.0038,
+        "ALL16": 0.0103
+      }
+    },
+    "coadread_tcga_pan_can_atlas_2018": {
+      "cancer_label": "CRC",
+      "n_patients_sequenced": 534,
+      "n_with_any_hotspot": 282,
+      "covered": {
+        "RNA9": 16,
+        "RNA12": 27,
+        "ALL16": 69
+      },
+      "coverage": {
+        "RNA9": 0.03,
+        "RNA12": 0.0506,
+        "ALL16": 0.1292
+      }
+    },
+    "gbm_tcga_pan_can_atlas_2018": {
+      "cancer_label": "GLIOMA",
+      "n_patients_sequenced": 390,
+      "n_with_any_hotspot": 53,
+      "covered": {
+        "RNA9": 0,
+        "RNA12": 1,
+        "ALL16": 7
+      },
+      "coverage": {
+        "RNA9": 0.0,
+        "RNA12": 0.0026,
+        "ALL16": 0.0179
+      }
+    },
+    "laml_tcga_pan_can_atlas_2018": {
+      "cancer_label": "AML",
+      "n_patients_sequenced": 200,
+      "n_with_any_hotspot": 27,
+      "covered": {
+        "RNA9": 0,
+        "RNA12": 0,
+        "ALL16": 0
+      },
+      "coverage": {
+        "RNA9": 0.0,
+        "RNA12": 0.0,
+        "ALL16": 0.0
+      }
+    },
+    "lgg_tcga_pan_can_atlas_2018": {
+      "cancer_label": "GLIOMA",
+      "n_patients_sequenced": 514,
+      "n_with_any_hotspot": 383,
+      "covered": {
+        "RNA9": 0,
+        "RNA12": 20,
+        "ALL16": 33
+      },
+      "coverage": {
+        "RNA9": 0.0,
+        "RNA12": 0.0389,
+        "ALL16": 0.0642
+      }
+    },
+    "luad_tcga_pan_can_atlas_2018": {
+      "cancer_label": "LUAD",
+      "n_patients_sequenced": 566,
+      "n_with_any_hotspot": 172,
+      "covered": {
+        "RNA9": 0,
+        "RNA12": 1,
+        "ALL16": 5
+      },
+      "coverage": {
+        "RNA9": 0.0,
+        "RNA12": 0.0018,
+        "ALL16": 0.0088
+      }
+    },
+    "msk_impact_2017": {
+      "cancer_label": "PANCANCER_MSK",
+      "n_patients_sequenced": 10336,
+      "n_with_any_hotspot": 2798,
+      "covered": {
+        "RNA9": 39,
+        "RNA12": 94,
+        "ALL16": 262
+      },
+      "coverage": {
+        "RNA9": 0.0038,
+        "RNA12": 0.0091,
+        "ALL16": 0.0253
+      }
+    },
+    "paad_tcga_pan_can_atlas_2018": {
+      "cancer_label": "PDAC",
+      "n_patients_sequenced": 179,
+      "n_with_any_hotspot": 88,
+      "covered": {
+        "RNA9": 1,
+        "RNA12": 5,
+        "ALL16": 10
+      },
+      "coverage": {
+        "RNA9": 0.0056,
+        "RNA12": 0.0279,
+        "ALL16": 0.0559
+      }
+    },
+    "skcm_tcga_pan_can_atlas_2018": {
+      "cancer_label": "MELANOMA",
+      "n_patients_sequenced": 438,
+      "n_with_any_hotspot": 257,
+      "covered": {
+        "RNA9": 10,
+        "RNA12": 10,
+        "ALL16": 13
+      },
+      "coverage": {
+        "RNA9": 0.0228,
+        "RNA12": 0.0228,
+        "ALL16": 0.0297
+      }
+    },
+    "thca_tcga_pan_can_atlas_2018": {
+      "cancer_label": "THYROID",
+      "n_patients_sequenced": 489,
+      "n_with_any_hotspot": 323,
+      "covered": {
+        "RNA9": 0,
+        "RNA12": 0,
+        "ALL16": 0
+      },
+      "coverage": {
+        "RNA9": 0.0,
+        "RNA12": 0.0,
+        "ALL16": 0.0
+      }
+    }
+  },
+  "HEADLINE": "RUNG-51's chemistry reaches real patients. Re-measuring RUNG-43's per-patient AND-gate over the same 14,712 people in 10 cBioPortal studies -- and reproducing BOTH of its published pooled numbers from scratch first (0.0046 RNA-only and 0.0279 RNA+DNA, against a published 0.0046 and 0.0278) -- the 12-sensor set that RUNG-51's deliberately mismatched sensors make readable covers 0.0110 of patients, up from 0.0046: a 2.4x gain that closes 27% of the entire gap between RNA-only and the nuclease-requiring full set. That gain is bought WITHOUT a CRISPR nuclease, so it is carried by the 2,696 bp toehold-only circuit that FITS a single AAV (R44) and carries none of SpCas9's 633 epitopes (R46). The headline consequence: the AND-gate's addressable population is no longer limited mainly by RNA chemistry -- it is limited by how few patients carry two hotspots in different mutual-exclusivity groups at all, which is a tumour-biology limit (R43's own finding) and not something sensor design can fix.",
+  "CEILING": [
+    "Every ceiling of RUNG-43 carries over unchanged, because this is the same measurement on the same source: cBioPortal calls are NOT clonality-filtered, so a subclonal hotspot counts the same as a clonal one and measured coverage is biased UPWARD relative to what a real gate could use.",
+    "Coverage here inherits RUNG-51's ddG>=2.0 rescue, which is a DUPLEX-level hypothesis, not a validated toehold switch. If NUPACK-level design of the full switch (hairpin included) fails for any of the three rescued drivers, that driver drops back out and this number falls toward the 9-sensor value.",
+    "The gate rule (>=2 hotspots from DIFFERENT mutual-exclusivity groups) is R43's, kept unchanged so the comparison is like-for-like. It is a modelling choice about what makes a safe AND-gate, not a measured requirement.",
+    "The 10 studies are not a random sample of cancer: MSK-IMPACT is 10,336 of the 14,712 patients and is a targeted panel of advanced disease, so the pooled figure is weighted toward that population.",
+    "Only the 16 R27b hotspots are counted. Other recurrent drivers exist and would raise coverage for ALL sensor sets; this measures the rescue's effect, not the ceiling of the approach.",
+    "Patient-level, not sample-level: a patient with several sequenced samples counts once, and hotspots are pooled across their samples, which can overstate what is present in any single biopsy."
+  ]
+}

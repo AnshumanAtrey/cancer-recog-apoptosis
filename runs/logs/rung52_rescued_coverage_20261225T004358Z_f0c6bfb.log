@@ -1,0 +1,59 @@
+# cancer-recog-apoptosis — run log
+# step          : rung52_rescued_coverage
+# utc           : 20261225T004358Z
+# commit_short  : f0c6bfb  (+uncommitted changes)
+# commit_full   : f0c6bfb777e454b6c0233d0b39fb2e4eea05b1ec
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\88_rescued_patient_coverage.py
+====================================================================================
+RUNG-52 — does the RUNG-51 wobble rescue reach real patients?
+====================================================================================
+  sensor sets:  RNA9=9  RNA12=12 (+KRAS_G12D, IDH1_R132H, TP53_R273H)  ALL16=16
+
+[1] FETCH + MEASURE (cBioPortal public API; cached under data/cbioportal_cache/)
+    study                              label               n     RNA9    RNA12    ALL16
+    brca_tcga_pan_can_atlas_2018       BREAST           1066   0.0009   0.0038   0.0103
+    coadread_tcga_pan_can_atlas_2018   CRC               534   0.0300   0.0506   0.1292
+    gbm_tcga_pan_can_atlas_2018        GLIOMA            390   0.0000   0.0026   0.0179
+    laml_tcga_pan_can_atlas_2018       AML               200   0.0000   0.0000   0.0000
+    lgg_tcga_pan_can_atlas_2018        GLIOMA            514   0.0000   0.0389   0.0642
+    luad_tcga_pan_can_atlas_2018       LUAD              566   0.0000   0.0018   0.0088
+    msk_impact_2017                    PANCANCER_MSK   10336   0.0038   0.0091   0.0253
+    paad_tcga_pan_can_atlas_2018       PDAC              179   0.0056   0.0279   0.0559
+    skcm_tcga_pan_can_atlas_2018       MELANOMA          438   0.0228   0.0228   0.0297
+    thca_tcga_pan_can_atlas_2018       THYROID           489   0.0000   0.0000   0.0000
+
+[2] CONTROL — reproduce RUNG-43's published numbers from scratch
+    n_patients       published  14712   reproduced  14712   PASS
+    RNA-only (9)     published 0.0046   reproduced 0.0046   PASS
+    RNA+DNA (16)     published 0.0278   reproduced 0.0279   PASS
+    per-study ALL16  10/10 match within 0.0015
+
+[3] RESULT — pooled over all 10 studies
+    RNA-only,  9 sensors (R27b)        0.0046  (  67 / 14712 patients)
+    RNA-only, 12 sensors (after R51)   0.0110  ( 162 / 14712 patients)   <- 2.4x
+    RNA+DNA,  16 sensors (needs Cas9)  0.0279  ( 410 / 14712 patients)
+    -> the rescue closes 27% of the gap between RNA-only and RNA+DNA,
+       WITHOUT a nuclease, so on a 2696 bp circuit that fits a single AAV.
+
+[4] WHERE THE GAIN LANDS
+    study                                  RNA9    RNA12  delta pts
+    msk_impact_2017                      0.0038   0.0091         55
+    lgg_tcga_pan_can_atlas_2018          0.0000   0.0389         20
+    coadread_tcga_pan_can_atlas_2018     0.0300   0.0506         11
+    paad_tcga_pan_can_atlas_2018         0.0056   0.0279          4
+    brca_tcga_pan_can_atlas_2018         0.0009   0.0038          3
+    gbm_tcga_pan_can_atlas_2018          0.0000   0.0026          1
+    luad_tcga_pan_can_atlas_2018         0.0000   0.0018          1
+
+====================================================================================
+HEADLINE
+====================================================================================
+RUNG-51's chemistry reaches real patients. Re-measuring RUNG-43's per-patient AND-gate over the same 14,712 people in 10 cBioPortal studies -- and reproducing BOTH of its published pooled numbers from scratch first (0.0046 RNA-only and 0.0279 RNA+DNA, against a published 0.0046 and 0.0278) -- the 12-sensor set that RUNG-51's deliberately mismatched sensors make readable covers 0.0110 of patients, up from 0.0046: a 2.4x gain that closes 27% of the entire gap between RNA-only and the nuclease-requiring full set. That gain is bought WITHOUT a CRISPR nuclease, so it is carried by the 2,696 bp toehold-only circuit that FITS a single AAV (R44) and carries none of SpCas9's 633 epitopes (R46). The headline consequence: the AND-gate's addressable population is no longer limited mainly by RNA chemistry -- it is limited by how few patients carry two hotspots in different mutual-exclusivity groups at all, which is a tumour-biology limit (R43's own finding) and not something sensor design can fix.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung52_rescued_coverage\rung52_rescued_coverage.json
+[exit 0]
