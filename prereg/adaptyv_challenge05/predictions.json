@@ -1,0 +1,116 @@
+{
+  "prereg_id": "adaptyv_challenge05_kras_g12d_a1101",
+  "written_utc": "2026-12-25",
+  "status": "FROZEN",
+  "edit_policy": "No field below may be changed after the Adaptyv data is released. Corrections go in README.md Appendix or in RESULT.md.",
+  "predicts_dataset": {
+    "source": "Anthropic x Adaptyv Protein Design Competition, Challenge 05 (pMHC)",
+    "release_stated": "first week of January 2027 (terms page); challenge page says December 2026; main page says EARLY JAN - pages disagree",
+    "licence": "ODC-BY",
+    "download": [
+      "https://storage.proteinbase.com/proteinbase_latest.csv",
+      "https://huggingface.co/datasets/adaptyvbio/proteinbase"
+    ],
+    "verified_not_yet_released_on": "2026-12-25"
+  },
+  "target": {
+    "gene": "KRAS",
+    "mutation": "G12D",
+    "peptide_mut": "VVVGADGVGK",
+    "peptide_wt": "VVVGAGGVGK",
+    "position_in_peptide": 6,
+    "allele": "HLA-A*11:01",
+    "allele_full": "A*11:01:01:01",
+    "structure_reference": "PDB 7OW6 chains A-C, TCR removed",
+    "counter_screens": ["WT peptide VVVGAGGVGK on HLA-A*11:01", "peptide-free (empty) HLA-A*11:01 + b2m"],
+    "binding_call": "fittable curve with K_D, OR association shift >300% over negative control",
+    "designs_screened_estimate": 1500,
+    "submissions_closed": "2026-11-08 or 2026-11-09 (terms vs challenge page disagree)"
+  },
+  "our_entry": {
+    "entered_competition": false,
+    "reason": "submissions closed 2026-11-08/09; competition found 2026-12-24",
+    "consequence": "our 50 binders are NOT in the dataset and will never be measured; this is a calibration test of our oracle stack, not a scoring of our designs"
+  },
+  "frozen_assets": {
+    "runs/rung30_kras_g12d/odesign/odesign_binders.fasta": "411307152c7dffafcdc2a583e26f600814019c2be313442a80be59309862196c",
+    "runs/rung30_kras_g12d/odesign/odesign_design_metrics.csv": "f3f21144d4d1106df3d19c1c0624c210362acec5f53e9d2585d409eeb38b4d1e"
+  },
+  "our_oracle_state_at_freeze": {
+    "n_binders": 50,
+    "binder_length_aa": 80,
+    "odesign_min_dist_to_G12D_Asp_angstrom": {"min": 1.80, "median": 3.94, "max": 5.83, "within_5A": "44/50"},
+    "af2_ig": {"config": "ColabDesign, use_multimer=False, num_recycles=3, hotspot B6", "n_pairs": 8, "pae_interaction_range": [26.41, 29.18], "pae_bar": 10, "iptm_range": [0.111, 0.196], "iptm_bar": 0.5, "pass": "0/8"},
+    "anewfold_v1": {"config": "MSA on, templates on, 10 recycles, 5 samples, seed 42", "n_pairs": 5, "chainpair_binder_peptide_CB": {"min": 0.0403, "max": 0.0914, "mean": 0.0616}, "chainpair_binder_mhc_CA": {"min": 0.0831, "max": 0.1575}, "positive_control_native_pMHC_AB": {"min": 0.9099, "max": 0.9491, "mean": 0.9297}, "bar": 0.80, "pass": "0/5", "mut_minus_wt_CB": {"mean": -0.0029, "sd": 0.0046, "positive_in": "2/5"}},
+    "protenix": {"status": "PENDING", "n_jobs_staged": 16, "model": "protenix_base_default_v1.0.0"}
+  },
+  "stated_belief_going_in": "Two independent oracles, one carrying its own in-run positive control, say these 50 binders form no interface in either state. We predict all 50 would have failed Adaptyv's assay.",
+  "predictions": [
+    {
+      "id": "A1", "tier": "A", "needs_our_compute": false,
+      "claim": "Fraction of tested designs with ANY detectable binding to the G12D pMHC complex",
+      "point": 0.08, "interval_80": [0.02, 0.20],
+      "falsified_if": "value > 0.25 (high) or < 0.005 (low)"
+    },
+    {
+      "id": "A2", "tier": "A", "needs_our_compute": false, "load_bearing": true,
+      "claim": "Fraction of tested designs that bind G12D AND show no detectable binding to WT peptide AND none to empty MHC",
+      "point": 0.003, "point_count_of_1500": 4, "interval_80": [0.0, 0.015],
+      "falsified_if": "value > 0.03 (more than ~45 of 1500)"
+    },
+    {
+      "id": "A3", "tier": "A", "needs_our_compute": false,
+      "claim": "Among designs that bind G12D, the fraction that ALSO bind WT (i.e. selectivity is the hard part, not binding)",
+      "point": 0.80, "interval_80": [0.55, 0.95],
+      "falsified_if": "value < 0.40",
+      "mechanistic_basis": "p6 Asp is ~5% solvent-exposed in 7OW6 (sasa 8.8 A^2); Gly->Asp is a small perturbation of a large conserved surface"
+    },
+    {
+      "id": "A4", "tier": "A", "needs_our_compute": false,
+      "claim": "Lowest G12D K_D achieved by any design with clean counter-screens",
+      "point_molar": 1e-6, "interval_80_molar": [5e-8, 5e-5],
+      "falsified_if": "any design achieves K_D < 1e-8 M with clean counter-screens"
+    },
+    {
+      "id": "A5", "tier": "A", "needs_our_compute": false,
+      "claim": "No sequence in their tested set aligns to any of our 50 binders at >=70% identity over >=60 aa",
+      "falsified_if": "any such hit exists",
+      "note": "a hit would give a near-direct read on one of our own designs"
+    },
+    {
+      "id": "B1", "tier": "B", "needs_our_compute": true, "kill_rule": true,
+      "claim": "Spearman rho between our binder<->peptide chain-pair i_ptm and their measured outcome, over >=100 of their designs spanning binders and non-binders",
+      "point": 0.30, "interval_80": [0.15, 0.45],
+      "kill_threshold": "rho <= 0.10",
+      "consequence_if_killed": "our in-silico external-key screening is uninformative on this target; R26/R30b/R30c negatives downgrade from 'does not bind' to 'cannot tell'; Protenix cannot close R30c either"
+    },
+    {
+      "id": "B2", "tier": "B", "needs_our_compute": true,
+      "claim": "Chain-pair binder<->peptide i_ptm achieves a HIGHER AUROC than whole-complex i_ptm at separating their binders from non-binders",
+      "falsified_if": "AUROC(whole-complex) >= AUROC(chain-pair)",
+      "consequence_if_falsified": "the retraction in rung30c_anewfold/RESULTS.md (superseding commit 318958d) was itself wrong; the 'never compare whole-complex against binder-interface i_ptm' rule is unfounded"
+    },
+    {
+      "id": "B3", "tier": "B", "needs_our_compute": true,
+      "claim": "Among THEIR designs that our pipeline scores into chain-pair C<->B band [0.04, 0.10] (the band our own 50 occupy), the measured binding rate is <= the overall base rate A1",
+      "falsified_if": "that band binds at >= 2x the base rate",
+      "consequence_if_falsified": "our oracles' dead zone contains real binders; we wrongly discarded 50 designs that deserved an assay and R30c's 0/8 means nothing"
+    }
+  ],
+  "decision_rules": [
+    {"if": "A2 >= 0.01 (>=15 selective designs)", "then": "External key is achievable and cheaper to take than to build. Stop designing binders. Adopt their best ODC-BY sequences with attribution; move all design effort to the internal key and kill-coupling."},
+    {"if": "A2 == 0 AND A1 < 0.02", "then": "External key is a confirmed dead end for this target. Formally retire it, write it up as a well-powered negative (1500 attempts vs our 50), internal key becomes the whole thesis."},
+    {"if": "A3 < 0.40", "then": "Our core mechanistic claim is wrong: a buried p6 Asp IS readable de novo. Reopen the external key and re-read why our staging failed."},
+    {"if": "B1 rho <= 0.10", "then": "Oracle stack is blind here. Downgrade every external-key negative to 'untested'. Spend no further Colab time on Protenix for R30c until a predictor is validated on this dataset."},
+    {"if": "B2 falsified", "then": "Reopen the retraction; the methodology rule is unfounded and R30c's negative needs re-reading."},
+    {"if": "B3 falsified", "then": "The AF2/AnewFold screen is not a valid filter; R30c's 0/8 means nothing."}
+  ],
+  "void_condition": "If the Challenge 05 data is found to have been publicly released BEFORE 2026-12-25, this pre-registration is void and must be reported as void.",
+  "verification_procedure": [
+    "Download proteinbase_latest.csv into a fresh empty directory; record sha256 and download date before reading.",
+    "Filter to Challenge 05 / pMHC problem; record n tested.",
+    "Score Tier A first, from their columns only.",
+    "Only then run Tier B, with the pipeline/bars/metric exactly as frozen above.",
+    "Write to prereg/adaptyv_challenge05/RESULT.md as a NEW file; never edit this one."
+  ]
+}
