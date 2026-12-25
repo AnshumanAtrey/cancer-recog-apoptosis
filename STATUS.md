@@ -22,6 +22,35 @@ own driver *mutation*. Two "keys" that recognize the mutation, then trigger deat
 | **SYSTEMIC REACH / METASTASES** (local cure or whole-body cure?) | immunogenic cell death → abscopal immunity | ✅ TESTED (R39, Shriya's H7) — the bystander wave is LOCAL; reaching untreated metastases needs **immunogenic** death (ICD), not clean apoptosis. Tolerogenic→local-only (metastases regrow); immunogenic-above-threshold→**abscopal cure**; heavy immunosuppression→needs R21 NK/checkpoint. **DESIGN REQ: engineer the kill for ICD.** 3rd clearance layer (wave R36 + ICD-immunity R39 + NK R21) |
 | **RESISTANCE / EVOLUTIONARY ESCAPE** (does the tumour evolve around the kill?) | escape race + agnostic cross-kill + collateral trap (H10) | ⚠️→✅ ANSWERED (R19/R21/R42) — the bare kill escapes at clinical size (R19, L=μ·N0); the **resistance-AGNOSTIC 2nd killer (R21 NK/wave) is the robust closer** (T+NK+wave 100%). The H10 **collateral-sensitivity trap (R42)** closes the *coupled* escape (curable-ceiling ×1/p_decouple, analytic-validated) but is **blind to the DECOUPLING escape** (new residual **p_decouple**) and **efficacy-dominated by the agnostic killer** at equal budget → a toxicity-sparing COMPLEMENT, not the answer. Robust resistance = R21 + R22 multi-target essential drivers; sharpen by recognising the **driver mutation itself** (min p_decouple) |
 
+## 🧬 GROUP DIVERSITY RECOVERED (R63/R64) — 1.10% → 2.19%, on ONE criterion
+
+R58 left the arc with the occupancy constraint costing more coverage than the wobble rescue gained,
+for a **structural** reason: R62's survivors sat in three lopsided groups (RTK_RAS_RAF 6, PI3K 1,
+TP53 1, **IDH 0**) and an AND-gate needs two hotspots from **different** mutual-exclusivity groups.
+So the target was never "more sensors" — it was the six group-diverse drivers R62 could not load.
+
+| | finding |
+|---|---|
+| **R63 — the stem lever** | ✅ **5/6 recovered, including both IDH drivers.** Occupancy is `duplex gain − hairpin opening cost`; every rung since R53 attacked only the first term, by changing the **sensor**, which is also what carries specificity. The second term had an untouched knob: the stem strand has been the exact reverse complement of the sensor's stem region since R53. **The prediction that these are independent levers is REFUTED** — one stem mismatch takes discrimination 0.888 → **0.000**, because the stem *is* the discrimination threshold (R55's saturation result from the other side). ⚠️ **But the discrimination did not vanish, it RELOCATED:** occupancy × invasion is conserved to four significant figures (205.1 at every mismatch count) while absolute affinity improves **17.8 kcal/mol**. The stem trades invasion discrimination for occupancy discrimination at 1:1 and the affinity is free |
+| **R63 — the null** | ⚠️ **the raw numbers were inflated and the control caught it.** The occupancy term compares binding to two *different* sequences, so part of it belongs to the windows, not the design: eight **scrambled** sensors scored 29–483× (median **68×**) where a sound metric must give ~1. Cause is specific — R273H is G>A, so the *wild-type* window carries an extra G, folds on itself more, and pays a larger opening penalty against **any** sensor; that is an artifact of an **excised** window, and R56/R61 already measure real-transcript accessibility, so counting it twice. Sign-flip control passes, so real signal sits underneath. Every ratio divided by its own measured null, floored at 1.0 (without the floor KRAS G12V read **71,041:1** on a raw 5.8). **6/6 raw → 5/6 corrected**; nulls span 1.6–28.9, so a global constant would have been wrong |
+| **R64 — one criterion** | ✅ **15/16, four groups, 0.0110 → 0.0219 = 64.5% of the RNA-vs-nuclease gap.** R63 and R62 passed *different* bars, so every candidate from R61/R62/R63 was re-scored on one: closedness ≥ 0.70, invade_mut ≥ 0.50, null-corrected ON/LEAK ≥ 5.0. All R52 controls reproduce exactly (14,712 / 0.0046 / 0.0110 / 0.0279). Colorectal **0.0506 → 0.1049**; low-grade glioma 0.0389 → 0.0525; MSK-IMPACT 0.0091 → 0.0199. Only TP53 R175H fails (3.9 vs 5.0) |
+| **R64 — C4** | ✅ **direct proof of the structural claim:** all **8** RTK_RAS_RAF sensors *alone* cover **0.0000**. Coverage is bought with group diversity, never with sensor count |
+
+### The caveat that must travel with the 2.19%
+
+**The group diversity that rescues the number comes entirely from the weaker mechanism.** The three
+highest scorers — IDH1 R132C (706), TP53 R273H (516), IDH1 R132H (251) — are R63 designs with
+**invasion ratio ≈ 1.0**: the switch opens on wild-type mRNA too and is protected only by binding
+the mutant far more often. R61/R62 designs (invasion ratio 5–28) keep the switch **shut** on the
+wild type, a strictly safer posture. So 0.0219 is ten invasion-discriminating sensors plus five
+loading-discriminating ones, and the loading ones carry IDH and TP53. Five invasion designs
+(BRAF 7.9, KRAS G12C 7.0 / G12D 6.1 / G13D 5.9 / G12V 5.8) sit **just above** the 5.0 bar.
+
+**Still open:** TP53 R175H (the one unrecovered group-diverse driver); R57's kinetics never re-run
+on the R63 designs; transcriptome-wide off-target screen and sequence-liability screen never done.
+
+---
+
 ## 🔬 THE DEVICE LAYER (R55–R62) — duplex ΔΔG is not the predictor, and three new constraints
 
 R51/R52 below are **duplex-level**. R53 showed that layer does not predict the device in **either**

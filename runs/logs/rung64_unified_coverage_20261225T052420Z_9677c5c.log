@@ -1,0 +1,93 @@
+# cancer-recog-apoptosis — run log
+# step          : rung64_unified_coverage
+# utc           : 20261225T052420Z
+# commit_short  : 9677c5c  (+uncommitted changes)
+# commit_full   : 9677c5c33807736391938c250ee6dc9927a30840
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\100_unified_set_coverage.py
+====================================================================================================
+RUNG-64 — re-score every driver on ONE criterion, then take the coverage
+====================================================================================================
+  criterion: closed >= 0.7, invade_mut >= 0.50, NULL-CORRECTED ON/LEAK >= 5.0 under heterozygous competition
+
+----------------------------------------------------------------------------------------------------
+[1] RE-SCORING EVERY CANDIDATE ON THE SINGLE CRITERION
+----------------------------------------------------------------------------------------------------
+     driver            src  closed   invR    null        raw  CORRECTED         Kd
+     BRAF_V600E        R62   0.999   5.71    0.31        7.9        7.9   9.49e-12
+     BRAF_V600E        R61  rejected (closedness or invade_mut)
+     EGFR_L858R        R62   0.997   5.11    1.68       53.7       32.0   3.66e-21
+     EGFR_L858R        R61  rejected (closedness or invade_mut)
+     IDH1_R132C        R63   0.997   1.06   18.70    13211.7      706.5   2.50e-09
+     IDH1_R132C        R61  rejected (closedness or invade_mut)
+     IDH1_R132H        R63   0.927   1.06   28.88     7253.2      251.1   4.58e-09
+     IDH1_R132H        R61  rejected (closedness or invade_mut)
+     KRAS_G12C         R62   1.000   5.03    0.11        7.0        7.0   1.47e-10
+     KRAS_G12C         R61   0.992   6.05    0.00        6.0        6.0   1.93e-11
+     KRAS_G12D         R61   0.992   6.08    0.00        6.1        6.1   2.39e-11
+     KRAS_G12V         R61   0.992   6.09    0.00        5.8        5.8   3.95e-10
+     KRAS_G13D         R62   0.996   4.48    0.02        4.5        4.5   1.15e-18
+     KRAS_G13D         R61   0.992   5.93    0.00        5.9        5.9   1.79e-11
+     NRAS_Q61K         R62   0.984   6.29    1.04      115.3      110.5   1.65e-15
+     NRAS_Q61K         R61  rejected (closedness or invade_mut)
+     NRAS_Q61R         R62   0.996   7.81    1.10      169.6      154.7   3.33e-18
+     NRAS_Q61R         R61  rejected (closedness or invade_mut)
+     PIK3CA_E545K      R63   0.943   1.00    1.80       94.4       52.3   5.88e-10
+     PIK3CA_E545K      R61  rejected (closedness or invade_mut)
+     PIK3CA_H1047R     R62   0.999  28.30    0.31      249.5      249.5   4.27e-20
+     PIK3CA_H1047R     R61  rejected (closedness or invade_mut)
+     TP53_R175H        R63   0.955   1.01    3.59       14.0        3.9   3.76e-08
+     TP53_R175H        R61  rejected (closedness or invade_mut)
+     TP53_R248Q        R63   0.866   1.00    1.57       56.3       35.9   4.27e-10
+     TP53_R248Q        R61  rejected (closedness or invade_mut)
+     TP53_R248W        R62   0.999   5.53    0.12       55.3       55.3   2.29e-14
+     TP53_R248W        R61  rejected (closedness or invade_mut)
+     TP53_R273H        R63   1.000   1.36   16.44     8487.1      516.1   3.94e-09
+
+     usable on the single criterion: 15/16
+     BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, KRAS_G13D, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R248Q, TP53_R248W, TP53_R273H
+     groups: {'RTK_RAS_RAF': 8, 'IDH': 2, 'PI3K': 2, 'TP53': 3}
+
+----------------------------------------------------------------------------------------------------
+[C] CONTROLS
+----------------------------------------------------------------------------------------------------
+     C1 patient count reproduces R43/R52/R58 (14712)  PASS
+     C2 RNA9 0.0046 / RNA12 0.0110 / ALL16 0.0279 vs published 0.0046 / 0.0110 / 0.0279  PASS
+     C3 unified set does not exceed the 16-sensor ceiling  PASS
+     C4 all 8 RTK_RAS_RAF sensors alone cover 0.0000 — one group
+        can never satisfy an across-group AND gate, whatever its sensor count
+
+----------------------------------------------------------------------------------------------------
+[2] COVERAGE ON THE SAME 14,712 PATIENTS
+----------------------------------------------------------------------------------------------------
+     set                                n  covered  fraction  vs RNA12
+     RNA9 (R27b duplex)                 9       67    0.0046     0.41x
+     RNA12 (R51/R52)                   12      162    0.0110     1.00x
+     LOADABLE (R62 only)                8       40    0.0027     0.25x
+     UNIFIED (R64, one criterion)      15      322    0.0219     1.99x
+     ALL16 (nuclease ceiling)          16      410    0.0279     2.53x
+
+     per study (RNA12 -> UNIFIED):
+       brca_tcga_pan_can_atlas_2018   n= 1066  0.0038 -> 0.0056   +0.19 pts
+       coadread_tcga_pan_can_atlas_2018 n=  534  0.0506 -> 0.1049   +5.43 pts
+       gbm_tcga_pan_can_atlas_2018    n=  390  0.0026 -> 0.0103   +0.77 pts
+       lgg_tcga_pan_can_atlas_2018    n=  514  0.0389 -> 0.0525   +1.36 pts
+       luad_tcga_pan_can_atlas_2018   n=  566  0.0018 -> 0.0071   +0.53 pts
+       msk_impact_2017                n=10336  0.0091 -> 0.0199   +1.08 pts
+       paad_tcga_pan_can_atlas_2018   n=  179  0.0279 -> 0.0391   +1.12 pts
+       skcm_tcga_pan_can_atlas_2018   n=  438  0.0228 -> 0.0274   +0.46 pts
+
+====================================================================================================
+  UNIFIED SET: 15 sensors across 4 groups -> coverage 0.0219
+  vs R52's published 0.0110; 16-sensor ceiling 0.0279
+  fraction of the RNA-vs-nuclease gap closed: 64.5%
+  (R58: the R61 set reached 0.0241; the R62 set fell to 0.0027 for lack of
+   group diversity — this set is scored on ONE criterion throughout)
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung64_unified_coverage\rung64_unified_coverage.json
+====================================================================================================
+[exit 0]
