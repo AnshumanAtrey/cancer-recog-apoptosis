@@ -1,0 +1,427 @@
+{
+  "generated_utc": "20261225T064021Z",
+  "git_sha": "80be416",
+  "bars": {
+    "hairpin_floor": -35.0,
+    "inv_ratio": 3.0,
+    "corrected_ratio": 5.0,
+    "offtarget_openers": 0
+  },
+  "loaders_examined": [
+    "IDH1_R132C",
+    "IDH1_R132H",
+    "NRAS_Q61K",
+    "NRAS_Q61R",
+    "PIK3CA_E545K",
+    "TP53_R248Q",
+    "TP53_R273H"
+  ],
+  "search_diagnostics": {
+    "IDH1_R132C": {
+      "n_accessible": 430,
+      "n_pass_floor": 4123,
+      "n_pass_inv": 371
+    },
+    "IDH1_R132H": {
+      "n_accessible": 882,
+      "n_pass_floor": 5335,
+      "n_pass_inv": 45
+    },
+    "NRAS_Q61K": {
+      "n_accessible": 1415,
+      "n_pass_floor": 14078,
+      "n_pass_inv": 1594
+    },
+    "NRAS_Q61R": {
+      "n_accessible": 1181,
+      "n_pass_floor": 13157,
+      "n_pass_inv": 3362
+    },
+    "PIK3CA_E545K": {
+      "n_accessible": 421,
+      "n_pass_floor": 3174,
+      "n_pass_inv": 11
+    },
+    "TP53_R248Q": {
+      "n_accessible": 672,
+      "n_pass_floor": 5888,
+      "n_pass_inv": 39
+    },
+    "TP53_R273H": {
+      "n_accessible": 86,
+      "n_pass_floor": 992,
+      "n_pass_inv": 0
+    }
+  },
+  "gold_candidates": {
+    "IDH1_R132C": {
+      "sensor": "AGCAUGACAAGCUAUGAUGAUAGGUUUUACCCAUCCACUC",
+      "toehold": 8,
+      "win_nt": 40,
+      "hairpin_dG": -61.7,
+      "closed": 0.9888,
+      "invade_mut": 0.6697,
+      "invade_wt": 0.0196,
+      "inv_ratio": 34.213,
+      "wt_window": "GAGUGGAUGGGUAAAACCUAUCAUCAUAGGUCGUCAUGCU",
+      "mut_window": "GAGUGGAUGGGUAAAACCUAUCAUCAUAGGUUGUCAUGCU",
+      "gene": "IDH1",
+      "null_occ": 1.22,
+      "raw_ratio": 537.1,
+      "corrected_ratio": 441.7,
+      "Kd_mut": 4.56319470982254e-09,
+      "stem_mm": []
+    },
+    "IDH1_R132H": null,
+    "NRAS_Q61K": {
+      "sensor": "UACUCUUCUUUUGCAGCUGUAUCCAGUAUGUCCAA",
+      "toehold": 9,
+      "win_nt": 35,
+      "hairpin_dG": -46.6,
+      "closed": 0.9816,
+      "invade_mut": 0.9237,
+      "invade_wt": 0.0099,
+      "inv_ratio": 93.359,
+      "wt_window": "UUGGACAUACUGGAUACAGCUGGACAAGAAGAGUA",
+      "mut_window": "UUGGACAUACUGGAUACAGCUGGAAAAGAAGAGUA",
+      "gene": "NRAS",
+      "null_occ": 19.2,
+      "raw_ratio": 38359.6,
+      "corrected_ratio": 1997.5,
+      "Kd_mut": 1.0824509822745921e-10,
+      "stem_mm": []
+    },
+    "NRAS_Q61R": {
+      "sensor": "UGUACUCUUCUCGCCCAGCUGUAUCCAGUAUGUCCAACAA",
+      "toehold": 11,
+      "win_nt": 40,
+      "hairpin_dG": -59.6,
+      "closed": 0.9904,
+      "invade_mut": 0.7964,
+      "invade_wt": 0.0005,
+      "inv_ratio": 1523.786,
+      "wt_window": "UUGUUGGACAUACUGGAUACAGCUGGACAAGAAGAGUACA",
+      "mut_window": "UUGUUGGACAUACUGGAUACAGCUGGACGAGAAGAGUACA",
+      "gene": "NRAS",
+      "null_occ": 1.07,
+      "raw_ratio": 19918.3,
+      "corrected_ratio": 18677.3,
+      "Kd_mut": 2.3865221448540157e-10,
+      "stem_mm": []
+    },
+    "PIK3CA_E545K": null,
+    "TP53_R248Q": null,
+    "TP53_R273H": null
+  },
+  "offtarget": {
+    "IDH1_R132C": {
+      "n_sites": 245,
+      "n_kept": 68,
+      "n_tested": 40,
+      "n_opens_offtarget": 0,
+      "hairpin_dG": -61.7,
+      "on_target_dG": -70.3,
+      "own_gene_found": true,
+      "worst_offtarget_dG": -34.5,
+      "offtarget_openers": [],
+      "top_offtargets": []
+    },
+    "NRAS_Q61K": {
+      "n_sites": 958,
+      "n_kept": 184,
+      "n_tested": 40,
+      "n_opens_offtarget": 0,
+      "hairpin_dG": -46.6,
+      "on_target_dG": -58.5,
+      "own_gene_found": true,
+      "worst_offtarget_dG": -42.6,
+      "offtarget_openers": [],
+      "top_offtargets": [
+        {
+          "tx": "ENST00000368323.8|RIT1",
+          "start": 199,
+          "window": "AGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAG",
+          "duplex_dG": -42.6,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000539040.6|RIT1",
+          "start": 91,
+          "window": "AGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAG",
+          "duplex_dG": -42.6,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000368322.7|RIT1",
+          "start": 250,
+          "window": "AGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAG",
+          "duplex_dG": -42.6,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000609492.1|RIT1",
+          "start": 199,
+          "window": "AGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAG",
+          "duplex_dG": -42.6,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000651833.1|RIT1",
+          "start": 199,
+          "window": "AGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAG",
+          "duplex_dG": -42.6,
+          "is_own_gene": false,
+          "invasion": 0.0
+        }
+      ]
+    },
+    "NRAS_Q61R": {
+      "n_sites": 585,
+      "n_kept": 132,
+      "n_tested": 40,
+      "n_opens_offtarget": 0,
+      "hairpin_dG": -59.6,
+      "on_target_dG": -71.5,
+      "own_gene_found": true,
+      "worst_offtarget_dG": -45.5,
+      "offtarget_openers": [],
+      "top_offtargets": [
+        {
+          "tx": "ENST00000651853.1|RIT1",
+          "start": 197,
+          "window": "UGAGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGCAGGCAGAGUUUACAG",
+          "duplex_dG": -45.5,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000651853.1|RIT1",
+          "start": 199,
+          "window": "AGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGCAGGCAGAGUUUACAGCC",
+          "duplex_dG": -45.5,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000368323.8|RIT1",
+          "start": 197,
+          "window": "UGAGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCA",
+          "duplex_dG": -44.8,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000539040.6|RIT1",
+          "start": 89,
+          "window": "UGAGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCA",
+          "duplex_dG": -44.8,
+          "is_own_gene": false,
+          "invasion": 0.0
+        },
+        {
+          "tx": "ENST00000368322.7|RIT1",
+          "start": 248,
+          "window": "UGAGCCUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCA",
+          "duplex_dG": -44.8,
+          "is_own_gene": false,
+          "invasion": 0.0
+        }
+      ]
+    }
+  },
+  "gold_confirmed": {
+    "IDH1_R132C": {
+      "sensor": "AGCAUGACAAGCUAUGAUGAUAGGUUUUACCCAUCCACUC",
+      "toehold": 8,
+      "win_nt": 40,
+      "hairpin_dG": -61.7,
+      "closed": 0.9888,
+      "invade_mut": 0.6697,
+      "invade_wt": 0.0196,
+      "inv_ratio": 34.213,
+      "wt_window": "GAGUGGAUGGGUAAAACCUAUCAUCAUAGGUCGUCAUGCU",
+      "mut_window": "GAGUGGAUGGGUAAAACCUAUCAUCAUAGGUUGUCAUGCU",
+      "gene": "IDH1",
+      "null_occ": 1.22,
+      "raw_ratio": 537.1,
+      "corrected_ratio": 441.7,
+      "Kd_mut": 4.56319470982254e-09,
+      "stem_mm": []
+    },
+    "NRAS_Q61K": {
+      "sensor": "UACUCUUCUUUUGCAGCUGUAUCCAGUAUGUCCAA",
+      "toehold": 9,
+      "win_nt": 35,
+      "hairpin_dG": -46.6,
+      "closed": 0.9816,
+      "invade_mut": 0.9237,
+      "invade_wt": 0.0099,
+      "inv_ratio": 93.359,
+      "wt_window": "UUGGACAUACUGGAUACAGCUGGACAAGAAGAGUA",
+      "mut_window": "UUGGACAUACUGGAUACAGCUGGAAAAGAAGAGUA",
+      "gene": "NRAS",
+      "null_occ": 19.2,
+      "raw_ratio": 38359.6,
+      "corrected_ratio": 1997.5,
+      "Kd_mut": 1.0824509822745921e-10,
+      "stem_mm": []
+    },
+    "NRAS_Q61R": {
+      "sensor": "UGUACUCUUCUCGCCCAGCUGUAUCCAGUAUGUCCAACAA",
+      "toehold": 11,
+      "win_nt": 40,
+      "hairpin_dG": -59.6,
+      "closed": 0.9904,
+      "invade_mut": 0.7964,
+      "invade_wt": 0.0005,
+      "inv_ratio": 1523.786,
+      "wt_window": "UUGUUGGACAUACUGGAUACAGCUGGACAAGAAGAGUACA",
+      "mut_window": "UUGUUGGACAUACUGGAUACAGCUGGACGAGAAGAGUACA",
+      "gene": "NRAS",
+      "null_occ": 1.07,
+      "raw_ratio": 19918.3,
+      "corrected_ratio": 18677.3,
+      "Kd_mut": 2.3865221448540157e-10,
+      "stem_mm": []
+    }
+  },
+  "P2_cost": {
+    "IDH1_R132C": {
+      "loading": 706.5,
+      "gold": 441.7,
+      "factor": 0.6251946213729653
+    },
+    "NRAS_Q61K": {
+      "loading": 45882.5,
+      "gold": 1997.5,
+      "factor": 0.0435351168746254
+    },
+    "NRAS_Q61R": {
+      "loading": 14946.1,
+      "gold": 18677.3,
+      "factor": 1.2496437197663604
+    }
+  },
+  "coverage": {
+    "RNA12 baseline": {
+      "n": 12,
+      "frac": 0.01101141924959217,
+      "n_covered": 162,
+      "gap_pct": 0.0,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_H1047R",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 7,
+        "IDH": 2,
+        "TP53": 2,
+        "PI3K": 1
+      }
+    },
+    "R66 off-target clean (all 15)": {
+      "n": 15,
+      "frac": 0.02188689505165851,
+      "n_covered": 322,
+      "gap_pct": 64.51612903225806,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 8,
+        "TP53": 3,
+        "PI3K": 2,
+        "IDH": 2
+      }
+    },
+    "R67 GOLD only (invasion-discriminating)": {
+      "n": 11,
+      "frac": 0.006729200652528548,
+      "n_covered": 99,
+      "gap_pct": -25.403225806451612,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_H1047R",
+        "TP53_R248W"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 8,
+        "IDH": 1,
+        "TP53": 1,
+        "PI3K": 1
+      }
+    },
+    "ALL16 ceiling": {
+      "n": 16,
+      "frac": 0.027868406742794997,
+      "n_covered": 410,
+      "gap_pct": 100.0,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R175H",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 8,
+        "TP53": 4,
+        "PI3K": 2,
+        "IDH": 2
+      }
+    }
+  },
+  "ceiling": [
+    "CDS-only off-target screen, 12-nt seed, as R65",
+    "hairpin floor and invasion bar are design choices, not measured physical limits; the numbers move if they move",
+    "only the top 30 by invasion ratio get a device record per driver",
+    "gold designs use a perfect stem (no stem mismatches) by construction"
+  ]
+}

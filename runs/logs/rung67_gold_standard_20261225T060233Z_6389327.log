@@ -1,0 +1,79 @@
+# cancer-recog-apoptosis — run log
+# step          : rung67_gold_standard
+# utc           : 20261225T060233Z
+# commit_short  : 6389327  (+uncommitted changes)
+# commit_full   : 63893275f1849b5b35268e9ae426779a4da8ed96
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\103_gold_standard_pass.py
+====================================================================================================
+RUNG-67 — gold standard: loads AND invasion-discriminates AND off-target clean
+====================================================================================================
+  sensors relying on LOADING discrimination (inv ratio < 3.0): 7
+     IDH1_R132C       inv ratio   1.06  corrected     706.5  src R63
+     IDH1_R132H       inv ratio   1.06  corrected     251.1  src R63
+     NRAS_Q61K        inv ratio   1.04  corrected   45882.5  src R66
+     NRAS_Q61R        inv ratio   1.09  corrected   14946.1  src R66
+     PIK3CA_E545K     inv ratio   1.00  corrected      52.3  src R63
+     TP53_R248Q       inv ratio   1.00  corrected      35.9  src R63
+     TP53_R273H       inv ratio   1.36  corrected     516.1  src R63
+  bars: hairpin <= -35.0, inv ratio >= 3.0, corrected ratio >= 5.0, off-target openers = 0
+
+----------------------------------------------------------------------------------------------------
+[1] SEARCH — rank by invasion ratio, then pay for the device record on the top 30
+----------------------------------------------------------------------------------------------------
+     IDH1_R132C       acc   430 -> floor  4123 -> invR>=3.0  371   BEST invR   34.21 hairpin  -61.70 corrected    441.7
+     IDH1_R132H       acc   882 -> floor  5335 -> invR>=3.0   45   no design clears every bar
+     NRAS_Q61K        acc  1415 -> floor 14078 -> invR>=3.0 1594   BEST invR   93.36 hairpin  -46.60 corrected   1997.5
+     NRAS_Q61R        acc  1181 -> floor 13157 -> invR>=3.0 3362   BEST invR 1523.79 hairpin  -59.60 corrected  18677.3
+     PIK3CA_E545K     acc   421 -> floor  3174 -> invR>=3.0   11   no design clears every bar
+     TP53_R248Q       acc   672 -> floor  5888 -> invR>=3.0   39   no design clears every bar
+     TP53_R273H       acc    86 -> floor   992 -> invR>=3.0    0   no design clears every bar
+
+----------------------------------------------------------------------------------------------------
+[2] OFF-TARGET SCREEN ON THE GOLD DESIGNS (same 123,845 transcripts)
+----------------------------------------------------------------------------------------------------
+  loading the transcriptome buffer ...
+     driver            sites  kept  tested  OPENS  worst off-target
+     IDH1_R132C          245    68      40      0            -34.50
+     NRAS_Q61K           958   184      40      0            -42.60
+     NRAS_Q61R           585   132      40      0            -45.50
+
+----------------------------------------------------------------------------------------------------
+[3] VERDICT — which drivers get a design that clears EVERY bar at once
+----------------------------------------------------------------------------------------------------
+     driver              invR  hairpin  corrected  openers  own  GOLD
+     IDH1_R132C         34.21   -61.70      441.7        0  yes   YES
+     IDH1_R132H             —        —          —        —    —    no
+     NRAS_Q61K          93.36   -46.60     1997.5        0  yes   YES
+     NRAS_Q61R        1523.79   -59.60    18677.3        0  yes   YES
+     PIK3CA_E545K           —        —          —        —    —    no
+     TP53_R248Q             —        —          —        —    —    no
+     TP53_R273H             —        —          —        —    —    no
+
+     P2 — what gold costs, against the loading-only design it replaces:
+     driver            loading ratio  gold ratio   factor
+     IDH1_R132C                706.5       441.7   0.625x
+     NRAS_Q61K               45882.5      1997.5   0.044x
+     NRAS_Q61R               14946.1     18677.3   1.250x
+
+----------------------------------------------------------------------------------------------------
+[4] COVERAGE — the fully hardened set
+----------------------------------------------------------------------------------------------------
+     RNA12 baseline                           n=12   162  0.0110  gap   0.0%  {'RTK_RAS_RAF': 7, 'IDH': 2, 'TP53': 2, 'PI3K': 1}
+     R66 off-target clean (all 15)            n=15   322  0.0219  gap  64.5%  {'RTK_RAS_RAF': 8, 'TP53': 3, 'PI3K': 2, 'IDH': 2}
+     R67 GOLD only (invasion-discriminating)  n=11    99  0.0067  gap -25.4%  {'RTK_RAS_RAF': 8, 'IDH': 1, 'TP53': 1, 'PI3K': 1}
+     ALL16 ceiling                            n=16   410  0.0279  gap 100.0%  {'RTK_RAS_RAF': 8, 'TP53': 4, 'PI3K': 2, 'IDH': 2}
+
+====================================================================================================
+  gold designs found : 3/7 of the loading-only sensors
+    IDH1_R132C, NRAS_Q61K, NRAS_Q61R
+  fully hardened, invasion-discriminating set: 11 sensors -> 0.0067
+  all-15 off-target-clean set (mixed mechanism): 0.0219
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung67_gold_standard\rung67_gold_standard.json
+====================================================================================================
+[exit 0]

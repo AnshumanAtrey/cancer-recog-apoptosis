@@ -22,6 +22,38 @@ own driver *mutation*. Two "keys" that recognize the mutation, then trigger deat
 | **SYSTEMIC REACH / METASTASES** (local cure or whole-body cure?) | immunogenic cell death → abscopal immunity | ✅ TESTED (R39, Shriya's H7) — the bystander wave is LOCAL; reaching untreated metastases needs **immunogenic** death (ICD), not clean apoptosis. Tolerogenic→local-only (metastases regrow); immunogenic-above-threshold→**abscopal cure**; heavy immunosuppression→needs R21 NK/checkpoint. **DESIGN REQ: engineer the kill for ICD.** 3rd clearance layer (wave R36 + ICD-immunity R39 + NK R21) |
 | **RESISTANCE / EVOLUTIONARY ESCAPE** (does the tumour evolve around the kill?) | escape race + agnostic cross-kill + collateral trap (H10) | ⚠️→✅ ANSWERED (R19/R21/R42) — the bare kill escapes at clinical size (R19, L=μ·N0); the **resistance-AGNOSTIC 2nd killer (R21 NK/wave) is the robust closer** (T+NK+wave 100%). The H10 **collateral-sensitivity trap (R42)** closes the *coupled* escape (curable-ceiling ×1/p_decouple, analytic-validated) but is **blind to the DECOUPLING escape** (new residual **p_decouple**) and **efficacy-dominated by the agnostic killer** at equal budget → a toxicity-sparing COMPLEMENT, not the answer. Robust resistance = R21 + R22 multi-target essential drivers; sharpen by recognising the **driver mutation itself** (min p_decouple) |
 
+## 🛡️ SAFETY SCREEN AND THE TRADE IT EXPOSES (R65/R66/R67)
+
+The RNA arm had **never been screened for off-targets.** R31b did it for the CRISPR guides; every
+rung from R53 to R64 asked only whether a sensor tells the mutant allele from the wild-type allele
+*of its own gene*. An off-target hit fires the apoptosis gate in a cell with no cancer mutation at
+all, and no amount of allele discrimination protects against that.
+
+| | finding |
+|---|---|
+| **R65 — off-target screen** | ⚠️ **13/15 clean, 2 dangerous.** 123,845 Ensembl CDS transcripts, 148.8 Mnt; seed → energetic filter against the sensor's own hairpin → the real switch. **Positive control 15/15** (every sensor finds its own gene), so the negatives are measured, not silent. **NRAS Q61K opens 32 off-target transcripts, NRAS Q61R opens 2 — including TBX10 at invasion 0.999**, a fully opened gate on an unrelated mRNA. **The cause is one number:** those two have the weakest hairpins in the set (−16.70, −22.20 vs median −53.80) and are the only two whose hairpin is weaker than their own best off-target duplex. Both are 25-nt sensors with a 15-nt toehold — a **10-nt stem**. **R63 showed weakening the stem destroys ALLELE discrimination; R65 shows it also destroys TRANSCRIPT specificity. One element, both roles.** Deeper cause: **R62 ranked by Kd, and Kd rewards a weak stem** — the liability was selected for |
+| **R66 — the rescue** | ✅ **both fixed, 0 openers, coverage restored 0.0203 → 0.0219.** C1 first: the refactored screen reproduces R65's 32 and 2 exactly before any rescue number is reported. But **the floor was not what fixed it** — −30, −35 and −40 all pick the *same* design, because ranking by the **device metric** instead of Kd selects a strong stem unaided (P4 therefore degenerate and reported as untestable). Costs affinity (Kd ~9.0e3× and ~5.2e7× worse). ⚠️ **And it downgrades the mechanism:** invade_wt 0.96 and 0.92, so both NRAS sensors moved from invasion to **loading** discrimination |
+| **R67 — the gold standard** | ⚠️ **3/7, and demanding it everywhere makes things worse.** Gold = loads **and** invasion-discriminates **and** hairpin ≤ −35 **and** zero off-target openers. Found for IDH1 R132C (invR 34), NRAS Q61K (93), NRAS Q61R (1524), all off-target clean. **P3 confirmed structurally:** successes have 371–3,362 candidates in the window between "stem too soft" and "sensor saturates"; failures have 45, 39, 11 and **zero**. **TP53 R273H fails a third independent search** (0 of 992). P2 only partly supported — gold costs ratio for 2 of 3 but NRAS Q61R gains |
+
+### The trade, stated as a decision rather than a number
+
+| set | n | coverage | gap closed |
+|---|---:|---:|---:|
+| RNA12 baseline | 12 | 0.0110 | 0% |
+| **off-target clean, mixed mechanism (R66)** | 15 | **0.0219** | **64.5%** |
+| **gold only, invasion-discriminating (R67)** | 11 | **0.0067** | **−25.4%** |
+
+**Demanding the most trustworthy mechanism everywhere drops coverage below the R51/R52 baseline**,
+because it removes IDH1 R132H, PIK3CA E545K, TP53 R248Q and TP53 R273H and collapses group
+diversity to IDH 1 · TP53 1 · PI3K 1. **The device can be broad, or it can rest entirely on its
+most trustworthy mechanism — with these designs, not both.** That is a design decision for a human
+to make, not a number to optimise away.
+
+**Still unscreened:** 5′/3′ UTRs and non-coding RNA; expression weighting; sequence liabilities
+(polyA signals, splice donors); R57 kinetics on the R63/R66/R67 designs.
+
+---
+
 ## 🧬 GROUP DIVERSITY RECOVERED (R63/R64) — 1.10% → 2.19%, on ONE criterion
 
 R58 left the arc with the occupancy constraint costing more coverage than the wobble rescue gained,
