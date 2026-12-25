@@ -1,0 +1,201 @@
+# cancer-recog-apoptosis — run log
+# step          : rung59_heterozygous
+# utc           : 20261225T035953Z
+# commit_short  : 2515c89  (+uncommitted changes)
+# commit_full   : 2515c89c7440459366ca365690309594e227956d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\95_heterozygous_competition.py
+================================================================================================
+RUNG-59 — the switch in a HETEROZYGOUS cell: wild type competes, it is not absent
+================================================================================================
+  three-species competitive equilibrium from ViennaRNA ensemble free energies
+  target mRNA 100 copies/cell; switch swept [10, 100, 1000, 10000] copies/cell
+  using R61 joint (accessibility-aware) designs for 15 drivers
+  drivers with a clean switch from R55: 15
+
+------------------------------------------------------------------------------------------------
+[1] BINDING FREE ENERGIES — the switch's preference for mutant over wild type
+------------------------------------------------------------------------------------------------
+     dG is the NET reaction energy and already includes paying to open the hairpin,
+     so Kd is what decides whether the switch is bound at all in a cell.
+     driver            dG(S:MUT)  dG(S:WT)     ddG     Kd(MUT)    K_M/K_W   productive
+     BRAF_V600E            -4.22     -2.08    2.14     0.00106       32.4          233
+     EGFR_L858R            -8.61     -6.39    2.22    8.56e-07       36.9     1.93e+04
+     IDH1_R132C            -4.99     -3.04    1.95    0.000307       23.6          765
+     IDH1_R132H            -5.65     -4.00    1.65    0.000105       14.4          205
+     KRAS_G12C            -15.20    -16.61   -1.41    1.93e-11      0.102        0.619
+     KRAS_G12D            -15.07    -16.61   -1.54    2.39e-11     0.0828        0.503
+     KRAS_G12V            -13.34    -16.61   -3.26    3.95e-10    0.00501       0.0305
+     KRAS_G13D            -15.25    -16.61   -1.36    1.79e-11       0.11        0.651
+     NRAS_Q61K             -7.23     -5.11    2.12    8.06e-06         31          331
+     NRAS_Q61R             -8.47     -5.26    3.21    1.08e-06        183     1.18e+04
+     PIK3CA_E545K          -5.18     -3.92    1.26    0.000225       7.74         38.2
+     PIK3CA_H1047R         -4.70     -1.53    3.17    0.000485        171     8.62e+03
+     TP53_R175H            -6.32     -7.71   -1.39    3.52e-05      0.105        0.569
+     TP53_R248Q            -6.14     -5.09    1.06    4.71e-05       5.54         24.4
+     TP53_R248W            -7.31     -5.09    2.22     7.1e-06       36.6          962
+
+------------------------------------------------------------------------------------------------
+[C] CONTROLS on the competition solver
+------------------------------------------------------------------------------------------------
+     probe = KRAS_G13D
+     C1 W_tot=0 gives zero leak              PASS
+     C2 mass balance (err 0.00e+00)     PASS
+     C3 ON is monotone decreasing in W_tot   PASS
+        ON across W:M [0.0, 0.33, 1.0, 3.0, 10.0] = 0.624, 0.488, 0.217, 0.047, 0.012
+
+------------------------------------------------------------------------------------------------
+[2] ON / LEAK ACROSS ALLELE RATIO AND SWITCH ABUNDANCE
+------------------------------------------------------------------------------------------------
+
+     [BRAF_V600E]  R55 one-ligand: MUT 0.88 / WT 0.12
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [EGFR_L858R]  R55 one-ligand: MUT 1.00 / WT 0.00
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [IDH1_R132C]  R55 one-ligand: MUT 0.95 / WT 0.03
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [IDH1_R132H]  R55 one-ligand: MUT 0.95 / WT 0.07
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [KRAS_G12C]  R55 one-ligand: MUT 0.99 / WT 0.16
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.789/0.000     0.256/0.111     0.097/0.144     0.033/0.157     0.010/0.161  
+            100    0.613/0.000     0.479/0.049     0.210/0.118     0.044/0.154     0.011/0.161  
+           1000    0.096/0.000     0.096/0.005     0.096/0.016     0.095/0.049     0.053/0.150  
+          10000    0.010/0.000     0.010/0.001     0.010/0.002     0.010/0.005     0.010/0.016  
+       -> heterozygous (W:M=1): best ratio 6.2:1 at 10000 copies (ON 0.010, LEAK 0.002, 99 switches opened)  USABLE
+
+     [KRAS_G12D]  R55 one-ligand: MUT 0.99 / WT 0.16
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.754/0.000     0.220/0.116     0.080/0.146     0.027/0.157     0.008/0.161  
+            100    0.582/0.000     0.452/0.049     0.189/0.121     0.037/0.155     0.009/0.161  
+           1000    0.096/0.000     0.096/0.005     0.096/0.016     0.094/0.049     0.049/0.150  
+          10000    0.010/0.000     0.010/0.001     0.010/0.002     0.010/0.005     0.010/0.016  
+       -> heterozygous (W:M=1): best ratio 6.2:1 at 10000 copies (ON 0.010, LEAK 0.002, 99 switches opened)  USABLE
+
+     [KRAS_G12V]  R55 one-ligand: MUT 0.99 / WT 0.16
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.169/0.000     0.018/0.145     0.005/0.158     0.002/0.161     0.000/0.162  
+            100    0.150/0.000     0.107/0.052     0.026/0.137     0.002/0.160     0.001/0.162  
+           1000    0.066/0.000     0.065/0.005     0.063/0.016     0.057/0.049     0.008/0.154  
+          10000    0.009/0.000     0.009/0.001     0.009/0.002     0.009/0.005     0.009/0.016  
+       -> heterozygous (W:M=1): best ratio 5.9:1 at 10000 copies (ON 0.009, LEAK 0.002, 94 switches opened)  USABLE
+
+     [KRAS_G13D]  R55 one-ligand: MUT 0.99 / WT 0.17
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.801/0.000     0.269/0.112     0.103/0.146     0.036/0.160     0.011/0.165  
+            100    0.624/0.000     0.488/0.049     0.217/0.120     0.047/0.157     0.012/0.164  
+           1000    0.097/0.000     0.097/0.005     0.096/0.017     0.096/0.050     0.055/0.153  
+          10000    0.010/0.000     0.010/0.001     0.010/0.002     0.010/0.005     0.010/0.017  
+       -> heterozygous (W:M=1): best ratio 5.8:1 at 10000 copies (ON 0.010, LEAK 0.002, 99 switches opened)  USABLE
+
+     [NRAS_Q61K]  R55 one-ligand: MUT 1.00 / WT 0.09
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [NRAS_Q61R]  R55 one-ligand: MUT 1.00 / WT 0.02
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [PIK3CA_E545K]  R55 one-ligand: MUT 0.84 / WT 0.17
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [PIK3CA_H1047R]  R55 one-ligand: MUT 0.99 / WT 0.02
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [TP53_R175H]  R55 one-ligand: MUT 0.91 / WT 0.17
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [TP53_R248Q]  R55 one-ligand: MUT 0.86 / WT 0.19
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+     [TP53_R248W]  R55 one-ligand: MUT 0.99 / WT 0.04
+         switch            W:M=0        W:M=0.33           W:M=1           W:M=3          W:M=10
+             10    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+            100    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+           1000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+          10000    0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000     0.000/0.000  
+       -> heterozygous (W:M=1): never reaches 10 opened switches with a measurable leak at any dose
+
+================================================================================================
+  OCCUPANCY SCREEN — a switch must actually be BOUND at cellular concentration.
+    Kd(MUT) > 100 nM, i.e. too weak to load at ~100 copies/cell: 11/15
+      BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R175H, TP53_R248Q, TP53_R248W
+    WHY SO MANY: a mammalian cell is ~2 pL, an E. coli ~1 fL -- about 2000x bigger.
+    So 100 transcript copies is ~83 pM here but would be
+    ~166 nM in a bacterium. Toehold switches were developed in bacteria;
+    ported unchanged into a mammalian cell the SAME design sits ~2000x below the
+    concentration it was tuned for. That is a cell-biology constraint on the port,
+    not a flaw in any individual sequence -- and it points at longer, tighter sensors.
+    This filter is INVISIBLE to R53-R61: the invasion probability is conditioned on
+    the complex having formed, so it measures selectivity GIVEN binding and cannot
+    see whether binding happens. It is a genuinely new constraint, not a re-test.
+
+  clean at switch level (R55/R61, one ligand at a time) : 15
+  reach ON/LEAK >= 5:1 when HETEROZYGOUS at some dose   : 4
+  cannot reach 5:1 against a wild-type competitor       : BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R175H, TP53_R248Q, TP53_R248W
+
+  Wild-type mRNA genuinely titrates the device -- that part is robust: for the probe,
+  ON falls monotonically as the wild-type allele is added (C3). What is NOT supported
+  is the first cut of this rung, which used a fixed ON >= 0.50 bar and reported 0/15.
+  Occupancy fraction is not the quantity an apoptosis gate runs on, and switch dose is
+  ours to choose, so the ratio achievable over dose is the honest measure.
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung59_heterozygous\rung59_heterozygous.json
+================================================================================================
+[exit 0]
