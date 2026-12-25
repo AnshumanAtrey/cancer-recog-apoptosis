@@ -1,0 +1,68 @@
+# cancer-recog-apoptosis — run log
+# step          : rung58_device_coverage
+# utc           : 20261225T035609Z
+# commit_short  : 2515c89  (+uncommitted changes)
+# commit_full   : 2515c89c7440459366ca365690309594e227956d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\94_device_level_coverage.py
+==============================================================================================
+RUNG-58 — patient coverage at DEVICE level (switch + accessibility), not duplex level
+==============================================================================================
+  RNA9   ( 9) : BRAF_V600E, EGFR_L858R, IDH1_R132C, KRAS_G12C, KRAS_G12V, NRAS_Q61K, NRAS_Q61R, PIK3CA_H1047R, TP53_R248W
+  RNA12  (12) : BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, NRAS_Q61K, NRAS_Q61R, PIK3CA_H1047R, TP53_R248W, TP53_R273H
+  SWITCH (15) : BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, KRAS_G13D, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R175H, TP53_R248Q, TP53_R248W
+  USABLE (15) : BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, KRAS_G13D, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R175H, TP53_R248Q, TP53_R248W   [R61 joint design]
+  POSTHOC( 5) : IDH1_R132C, IDH1_R132H, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K   [R56 post-hoc filter — lower bound only]
+  ALL16  (16) : nuclease ceiling
+
+  patients loaded from cache: 14712
+
+----------------------------------------------------------------------------------------------
+[C] CONTROLS — the pipeline must reproduce R52 exactly before any new number is believed
+----------------------------------------------------------------------------------------------
+     n_patients  published 14712   got 14712   PASS
+     RNA9        published 0.0046   got 0.0046   PASS
+     RNA12       published 0.011   got 0.011   PASS
+     ALL16       published 0.0279   got 0.0279   PASS
+     C4 monotonic ALL16 >= RNA12 >= RNA9   PASS
+
+----------------------------------------------------------------------------------------------
+[2] COVERAGE BY SENSOR SET
+----------------------------------------------------------------------------------------------
+     sensor set                   n  covered  fraction  vs RNA12
+     RNA9 (R27b duplex)           9       67    0.0046    0.41x
+     RNA12 (R51/R52 rescue)      12      162    0.0110    1.00x
+     SWITCH (R55 device)         15      354    0.0241    2.19x
+     POSTHOC (R56 filter)         5       23    0.0016    0.14x
+     USABLE (R61 joint)          15      354    0.0241    2.19x
+     ALL16 (nuclease ceiling)    16      410    0.0279    2.53x
+
+----------------------------------------------------------------------------------------------
+[3] PER-STUDY — where the device-level number differs from the duplex-level one
+----------------------------------------------------------------------------------------------
+     study                                   n    RNA12   device    delta
+     brca_tcga_pan_can_atlas_2018         1066   0.0038   0.0084  +0.0047
+     coadread_tcga_pan_can_atlas_2018      534   0.0506   0.1086  +0.0581
+     gbm_tcga_pan_can_atlas_2018           390   0.0026   0.0154  +0.0128
+     laml_tcga_pan_can_atlas_2018          200   0.0000   0.0000  +0.0000
+     lgg_tcga_pan_can_atlas_2018           514   0.0389   0.0447  +0.0058
+     luad_tcga_pan_can_atlas_2018          566   0.0018   0.0088  +0.0071
+     msk_impact_2017                     10336   0.0091   0.0224  +0.0134
+     paad_tcga_pan_can_atlas_2018          179   0.0279   0.0447  +0.0168
+     skcm_tcga_pan_can_atlas_2018          438   0.0228   0.0297  +0.0068
+     thca_tcga_pan_can_atlas_2018          489   0.0000   0.0000  +0.0000
+
+==============================================================================================
+  R52 published (duplex level)      : 0.0110  (162 patients)
+  DEVICE level (USABLE (R61 joint)    ): 0.0241  (354 patients)
+  nuclease ceiling (ALL16)          : 0.0279  (410 patients)
+  share of the nuclease gap closed  : 77.4%  (R52 claimed 27% at duplex level)
+  direction vs R52                  : UP — the duplex criterion was UNDER-counting the device
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung58_device_coverage\rung58_device_coverage.json
+==============================================================================================
+[exit 0]

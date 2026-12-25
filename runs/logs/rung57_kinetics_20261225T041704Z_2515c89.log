@@ -1,0 +1,23 @@
+# cancer-recog-apoptosis — run log
+# step          : rung57_kinetics
+# utc           : 20261225T041704Z
+# commit_short  : 2515c89  (+uncommitted changes)
+# commit_full   : 2515c89c7440459366ca365690309594e227956d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\93_switch_kinetics.py
+==============================================================================================
+RUNG-57 — is the discrimination KINETIC, or only thermodynamic?
+==============================================================================================
+  findpath gives an UPPER BOUND on the barrier:
+    low barrier  -> SOUND (device fires)        high barrier -> FLAG only, never a verdict
+  using R61 joint (accessibility-aware) designs for 15 drivers
+
+----------------------------------------------------------------------------------------------
+[C1] width-independence of the barrier (is the number a molecule or a heuristic?)
+----------------------------------------------------------------------------------------------
+     probe = KRAS_G12D  (T=6, win=25)
+       width  barrier(MUT)  barrier(WT)

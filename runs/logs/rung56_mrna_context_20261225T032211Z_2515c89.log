@@ -1,0 +1,105 @@
+# cancer-recog-apoptosis — run log
+# step          : rung56_mrna_context
+# utc           : 20261225T032211Z
+# commit_short  : 2515c89  (+uncommitted changes)
+# commit_full   : 2515c89c7440459366ca365690309594e227956d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\92_mrna_context_accessibility.py
+==============================================================================================
+RUNG-56 — does the winning window survive inside the real mRNA?
+==============================================================================================
+  RNAplfold local accessibility, W=80 L=40; swept in C2
+  usable := clean at switch level (R55) AND P(window unpaired) >= 0.01
+
+----------------------------------------------------------------------------------------------
+[C1] does the accessibility metric DISCRIMINATE, or is it flat?
+----------------------------------------------------------------------------------------------
+     TP53 CDS, 166 windows of 23 nt:
+       5th pct 8.457e-09   median 2.758e-05   95th pct 1.881e-02
+       dynamic range (95th/5th) = 2.22e+06x
+     C1 metric discriminates (>100x range)  PASS
+
+----------------------------------------------------------------------------------------------
+[C2] accessibility of each driver's R27b-centred window, across plfold parameters
+----------------------------------------------------------------------------------------------
+     driver                W60/L30     W80/L40    W120/L60    W150/L70
+     BRAF_V600E          2.348e-03   5.583e-04   1.611e-04   1.174e-05
+     EGFR_L858R          1.636e-06   2.028e-08   3.601e-08   5.666e-08
+     IDH1_R132C          1.006e-05   5.830e-07   4.146e-07   5.726e-07
+     IDH1_R132H          1.827e-06   5.913e-07   3.188e-07   3.214e-07
+     KRAS_G12C           2.261e-07   2.497e-11   1.626e-11   1.064e-11
+     KRAS_G12D           2.939e-07   2.933e-11   1.853e-11   1.315e-11
+     KRAS_G12V           2.939e-07   2.933e-11   1.853e-11   1.315e-11
+     KRAS_G13D           1.029e-07   2.408e-11   1.533e-11   1.685e-11
+     NRAS_Q61K           3.249e-03   2.282e-04   1.729e-04   1.044e-04
+     NRAS_Q61R           3.826e-03   2.388e-04   1.943e-04   1.275e-04
+     PIK3CA_E545K        1.277e-03   2.880e-04   1.475e-04   8.386e-05
+     PIK3CA_H1047R       7.951e-04   4.958e-05   2.351e-05   5.317e-05
+     TP53_R175H          6.278e-07   7.996e-07   4.952e-08   1.059e-08
+     TP53_R248Q          1.465e-06   1.372e-06   1.420e-06   1.576e-06
+     TP53_R248W          9.926e-07   1.108e-06   1.376e-06   1.395e-06
+     TP53_R273H          1.013e-06   1.590e-07   1.689e-07   8.288e-08
+     mean rank drift across parameter sets = 2.44 positions (of 16)
+
+----------------------------------------------------------------------------------------------
+[2] ACCESSIBILITY OF R55's WINNING WINDOWS — the join that can demote R55
+----------------------------------------------------------------------------------------------
+     driver            win  idx    acc(MUT)     acc(WT)    disc  verdict
+     BRAF_V600E         19    7   1.592e-03   1.907e-02   0.985  buried — fails accessibility
+     EGFR_L858R         19   12   1.361e-04   1.371e-04   0.998  buried — fails accessibility
+     IDH1_R132C         19    3   2.784e-05   3.762e-06   0.920  buried — fails accessibility
+     IDH1_R132H         19   13   7.171e-07   5.800e-07   0.888  buried — fails accessibility
+     KRAS_G12C          19    6   2.323e-09   6.203e-10   0.998  buried — fails accessibility
+     KRAS_G12D          21   10   7.841e-11   5.165e-11   0.998  buried — fails accessibility
+     KRAS_G12V          19    7   4.359e-10   6.203e-10   0.999  buried — fails accessibility
+     KRAS_G13D          19   10   2.441e-09   6.203e-10   0.992  buried — fails accessibility
+     NRAS_Q61K          19   11   1.785e-02   2.869e-03   0.914  USABLE
+     NRAS_Q61R          19    4   1.852e-03   3.806e-03   0.985  buried — fails accessibility
+     PIK3CA_E545K       25   20   1.517e-04   4.699e-05   0.670  buried — fails accessibility
+     PIK3CA_H1047R      19    4   1.240e-04   7.533e-04   0.981  buried — fails accessibility
+     TP53_R175H         25    2   8.769e-07   8.917e-08   0.904  buried — fails accessibility
+     TP53_R248Q         21   11   3.463e-06   1.442e-06   0.736  buried — fails accessibility
+     TP53_R248W         21   11   6.013e-07   1.269e-06   0.989  buried — fails accessibility
+     TP53_R273H          -    -           -           -       -  no clean switch at all
+
+     C3 median log10(acc_MUT/acc_WT) = +0.181  PASS — one base does not reorganise the transcript
+
+----------------------------------------------------------------------------------------------
+[3] SWITCH-SIDE READOUT — is the start codon actually gated? (R53's stated proxy)
+----------------------------------------------------------------------------------------------
+     driver            P(AUG free) closed     +MUT      +WT  gated?
+     BRAF_V600E                     0.890    0.807    0.432  NO — AUG already free when closed
+     EGFR_L858R                     0.902    0.646    0.924  NO — AUG already free when closed
+     IDH1_R132C                     0.997    0.073    0.229  NO — AUG already free when closed
+     IDH1_R132H                     0.957    0.050    0.064  NO — AUG already free when closed
+     KRAS_G12C                      0.978    0.030    0.638  NO — AUG already free when closed
+     KRAS_G12D                      0.978    0.710    0.662  NO — AUG already free when closed
+     KRAS_G12V                      0.989    0.663    0.639  NO — AUG already free when closed
+     KRAS_G13D                      0.978    0.507    0.638  NO — AUG already free when closed
+     NRAS_Q61K                      0.997    0.849    0.571  NO — AUG already free when closed
+     NRAS_Q61R                      0.509    0.681    0.961  yes
+     PIK3CA_E545K                   0.996    0.608    0.685  NO — AUG already free when closed
+     PIK3CA_H1047R                  0.712    0.579    0.012  NO — AUG already free when closed
+     TP53_R175H                     0.985    0.021    0.699  NO — AUG already free when closed
+     TP53_R248Q                     0.366    0.695    0.298  yes
+     TP53_R248W                     0.991    0.731    0.083  NO — AUG already free when closed
+
+     2/15 designs gate the start codon as well as the stem.
+     NOTE: a high P(AUG free) in the CLOSED state is a real finding, not a bug — the
+           mammalian design puts the AUG in a 3' tail OUTSIDE the stem on purpose, and
+           43S scanning is blocked by the upstream hairpin whether or not the AUG
+           itself is paired. It does mean stem opening is the correct readout and
+           AUG pairing is NOT an independent confirmation of it.
+
+==============================================================================================
+  R55 clean at switch level : 15/16
+  ALSO accessible in mRNA   : 1/16
+  DEMOTED by mRNA context   : BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, KRAS_G13D, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R175H, TP53_R248Q, TP53_R248W
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung56_mrna_context\rung56_mrna_context.json
+==============================================================================================
+[exit 0]

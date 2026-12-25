@@ -1,0 +1,58 @@
+# cancer-recog-apoptosis — run log
+# step          : rung57_kinetics
+# utc           : 20261225T043506Z
+# commit_short  : 2515c89  (+uncommitted changes)
+# commit_full   : 2515c89c7440459366ca365690309594e227956d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\93_switch_kinetics.py
+==============================================================================================
+RUNG-57 — is the discrimination KINETIC, or only thermodynamic?
+==============================================================================================
+  findpath gives an UPPER BOUND on the barrier:
+    low barrier  -> SOUND (device fires)        high barrier -> FLAG only, never a verdict
+  using R61 joint (accessibility-aware) designs for 15 drivers
+
+----------------------------------------------------------------------------------------------
+[C] CONTROLS
+----------------------------------------------------------------------------------------------
+     probe = BRAF_V600E (T=7, win=21)
+     C3 landscape ends at the full duplex energy   PASS
+     C4 migration is downhill overall (-25.90)   PASS
+     C5 profile has one point per migration step   PASS
+
+----------------------------------------------------------------------------------------------
+[2] NUCLEATION AND BRANCH MIGRATION FOR EVERY DRIVER WITH A CLEAN SWITCH
+----------------------------------------------------------------------------------------------
+     dG_nuc  = toehold nucleation energy (the KINETIC, allele-selective step if the
+               mutation lies in the toehold)
+     barrier = maximum of the branch-migration landscape above the nucleated state
+     driver             site  nuc MUT  nuc WT   dnuc  bar MUT  bar WT       regime
+     BRAF_V600E       toehold    -3.70    0.20  +3.90     0.00    0.00      KINETIC
+     EGFR_L858R       toehold    -6.90   -4.40  +2.50     0.00    0.00      KINETIC
+     IDH1_R132C         stem    -5.10   -5.10  +0.00     0.00    0.00 thermodynamic
+     IDH1_R132H       toehold    -3.60   -2.80  +0.80     0.00    0.00      KINETIC
+     KRAS_G12C          stem    -4.60   -4.60  +0.00     0.00    0.00 thermodynamic
+     KRAS_G12D          stem    -4.60   -4.60  +0.00     0.00    0.00 thermodynamic
+     KRAS_G12V          stem    -4.60   -4.60  +0.00     0.00    0.00 thermodynamic
+     KRAS_G13D          stem    -4.60   -4.60  +0.00     0.00    0.00 thermodynamic
+     NRAS_Q61K        toehold    -0.80   -0.50  +0.30     0.00    0.00      KINETIC
+     NRAS_Q61R        toehold    -2.00   -0.20  +1.80     0.00    0.00      KINETIC
+     PIK3CA_E545K     toehold    -1.90   -1.90  +0.00     0.00    0.00      KINETIC
+     PIK3CA_H1047R    toehold    -2.00    0.10  +2.10     0.00    0.00      KINETIC
+     TP53_R175H         stem   -16.10  -16.10  +0.00     0.00    0.00 thermodynamic
+     TP53_R248Q         stem    -6.70   -6.70  +0.00     0.00    0.00 thermodynamic
+     TP53_R248W         stem    -9.20   -9.20  +0.00     0.00    0.00 thermodynamic
+
+==============================================================================================
+  drivers evaluated                       : 15
+  selectivity is KINETIC (base in toehold): 7
+  selectivity is THERMODYNAMIC (in stem)  : 8
+  F2 KINETIC LEAK (wild type has the easier path): 0
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung57_kinetics\rung57_kinetics.json
+==============================================================================================
+[exit 0]

@@ -1,0 +1,36 @@
+# cancer-recog-apoptosis — run log
+# step          : rung57_kinetics
+# utc           : 20261225T041550Z
+# commit_short  : 2515c89  (+uncommitted changes)
+# commit_full   : 2515c89c7440459366ca365690309594e227956d
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\93_switch_kinetics.py
+==============================================================================================
+RUNG-57 — is the discrimination KINETIC, or only thermodynamic?
+==============================================================================================
+  findpath gives an UPPER BOUND on the barrier:
+    low barrier  -> SOUND (device fires)        high barrier -> FLAG only, never a verdict
+  using R61 joint (accessibility-aware) designs for 15 drivers
+
+----------------------------------------------------------------------------------------------
+[C1] width-independence of the barrier (is the number a molecule or a heuristic?)
+----------------------------------------------------------------------------------------------
+     probe = KRAS_G12D  (T=6, win=25)
+       width  barrier(MUT)  barrier(WT)
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\93_switch_kinetics.py", line 270, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\93_switch_kinetics.py", line 178, in main
+    bm = barrier(sw_p, pb["mut_window"], w)
+  File "C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\93_switch_kinetics.py", line 116, in barrier
+    sad = fc.path_findpath_saddle(s_start, s_end, opts)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\RNA\RNA.py", line 15378, in path_findpath_saddle
+    return _RNA.fold_compound_path_findpath_saddle(self, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: in method 'fold_compound_path_findpath_saddle', argument 4 of type 'int'
+[exit 1]
