@@ -1,0 +1,1034 @@
+{
+  "tag": "rung53_switch_level",
+  "utc": "20261225T005150Z",
+  "repo_sha": "c01ba1e",
+  "question": "Does R51's duplex-level 1-base rescue survive inside a hairpin switch, where the trigger must win a strand-displacement competition?",
+  "backend": "ViennaRNA 2.8.0 partition function (single + dimer)",
+  "architecture": {
+    "leader": "GGG",
+    "loop": "AACAAACAACA",
+    "tail": "GCCACCAUGGGA",
+    "toeholds_swept": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "note": "toehold length swept over the sourced literature range; mammalian Kozak tail, no Shine-Dalgarno"
+  },
+  "controls": {
+    "switch_closed": true,
+    "scramble_specific": true,
+    "mutant_opens": true,
+    "bars": {
+      "closed": 0.7,
+      "invade": 0.5,
+      "scramble": 0.1
+    }
+  },
+  "sensors": {
+    "KRAS_G12D": {
+      "baseline": "UGCCUACGCCAUCAGCUCCAACU",
+      "rescued": "UGCCUACGCCGUCAGCUCCAACU",
+      "note": "A->G at offset -1"
+    },
+    "KRAS_G12V": {
+      "baseline": "UGCCUACGCCAACAGCUCCAACU",
+      "rescued": null,
+      "note": ""
+    },
+    "KRAS_G12C": {
+      "baseline": "GCCUACGCCACAAGCUCCAACUA",
+      "rescued": null,
+      "note": ""
+    },
+    "KRAS_G13D": {
+      "baseline": "UCUUGCCUACGUCACCAGCUCCA",
+      "rescued": null,
+      "note": ""
+    },
+    "NRAS_Q61R": {
+      "baseline": "UGUACUCUUCUCGUCCAGCUGUA",
+      "rescued": null,
+      "note": ""
+    },
+    "NRAS_Q61K": {
+      "baseline": "GUACUCUUCUUUUCCAGCUGUAU",
+      "rescued": null,
+      "note": ""
+    },
+    "BRAF_V600E": {
+      "baseline": "AUCGAGAUUUCUCUGUAGCUAGA",
+      "rescued": null,
+      "note": ""
+    },
+    "IDH1_R132H": {
+      "baseline": "CAUAAGCAUGAUGACCUAUGAUG",
+      "rescued": "CAUAAGCAUGGUGACCUAUGAUG",
+      "note": "A->G at offset -1"
+    },
+    "IDH1_R132C": {
+      "baseline": "AUAAGCAUGACAACCUAUGAUGA",
+      "rescued": null,
+      "note": ""
+    },
+    "PIK3CA_E545K": {
+      "baseline": "UUUCUCCUGCUUAGUGAUUUCAG",
+      "rescued": null,
+      "note": ""
+    },
+    "PIK3CA_H1047R": {
+      "baseline": "AGCCACCAUGACGUGCAUCAUUC",
+      "rescued": null,
+      "note": ""
+    },
+    "EGFR_L858R": {
+      "baseline": "GCAGUUUGGCCCGCCCAAAAUCU",
+      "rescued": null,
+      "note": ""
+    },
+    "TP53_R175H": {
+      "baseline": "GGUGGGGGCAGUGCCUCACAACC",
+      "rescued": null,
+      "note": ""
+    },
+    "TP53_R248Q": {
+      "baseline": "GGAUGGGCCUCUGGUUCAUGCCG",
+      "rescued": null,
+      "note": ""
+    },
+    "TP53_R273H": {
+      "baseline": "AGGCACAAACAUGCACCUCAAAG",
+      "rescued": "AGGCACAAACGUGCACCUCAAAG",
+      "note": "A->G at offset -1"
+    },
+    "TP53_R248W": {
+      "baseline": "GAUGGGCCUCCAGUUCAUGCCGC",
+      "rescued": null,
+      "note": ""
+    }
+  },
+  "sweep": {
+    "KRAS_G12D": {
+      "baseline": {
+        "9": {
+          "closed": 0.996,
+          "invade_mut": 0.9877,
+          "invade_wt": 0.987,
+          "discrimination": 0.0007,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9934,
+          "invade_mut": 0.99,
+          "invade_wt": 0.9899,
+          "discrimination": 0.0002,
+          "ratio": 1.0
+        },
+        "11": {
+          "closed": 0.9858,
+          "invade_mut": 0.989,
+          "invade_wt": 0.9888,
+          "discrimination": 0.0002,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.9777,
+          "invade_mut": 0.9884,
+          "invade_wt": 0.9884,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9942,
+          "invade_mut": 0.9869,
+          "invade_wt": 0.9869,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9936,
+          "invade_mut": 0.9856,
+          "invade_wt": 0.9856,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9678,
+          "invade_mut": 0.9817,
+          "invade_wt": 0.9817,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      },
+      "rescued": {
+        "9": {
+          "closed": 0.996,
+          "invade_mut": 0.9851,
+          "invade_wt": 0.0299,
+          "discrimination": 0.9552,
+          "ratio": 32.97
+        },
+        "10": {
+          "closed": 0.9955,
+          "invade_mut": 0.9904,
+          "invade_wt": 0.5044,
+          "discrimination": 0.4861,
+          "ratio": 1.96
+        },
+        "11": {
+          "closed": 0.986,
+          "invade_mut": 0.989,
+          "invade_wt": 0.9719,
+          "discrimination": 0.0171,
+          "ratio": 1.02
+        },
+        "12": {
+          "closed": 0.9946,
+          "invade_mut": 0.9884,
+          "invade_wt": 0.9693,
+          "discrimination": 0.0191,
+          "ratio": 1.02
+        },
+        "13": {
+          "closed": 0.9943,
+          "invade_mut": 0.9869,
+          "invade_wt": 0.9868,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9936,
+          "invade_mut": 0.9856,
+          "invade_wt": 0.9856,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9663,
+          "invade_mut": 0.9817,
+          "invade_wt": 0.9817,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "KRAS_G13D": {
+      "baseline": {
+        "9": {
+          "closed": 0.9675,
+          "invade_mut": 0.9863,
+          "invade_wt": 0.986,
+          "discrimination": 0.0003,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9886,
+          "invade_mut": 0.9852,
+          "invade_wt": 0.96,
+          "discrimination": 0.0252,
+          "ratio": 1.03
+        },
+        "11": {
+          "closed": 0.9797,
+          "invade_mut": 0.984,
+          "invade_wt": 0.9839,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.9864,
+          "invade_mut": 0.9825,
+          "invade_wt": 0.9824,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.985,
+          "invade_mut": 0.9808,
+          "invade_wt": 0.9808,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9822,
+          "invade_mut": 0.9787,
+          "invade_wt": 0.9787,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9816,
+          "invade_mut": 0.9761,
+          "invade_wt": 0.9761,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "IDH1_R132H": {
+      "baseline": {
+        "9": {
+          "closed": 0.9988,
+          "invade_mut": 0.9987,
+          "invade_wt": 0.9985,
+          "discrimination": 0.0002,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9363,
+          "invade_mut": 0.9986,
+          "invade_wt": 0.9985,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "11": {
+          "closed": 0.9913,
+          "invade_mut": 0.9986,
+          "invade_wt": 0.9985,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.9987,
+          "invade_mut": 0.9985,
+          "invade_wt": 0.9985,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9863,
+          "invade_mut": 0.9984,
+          "invade_wt": 0.9984,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9986,
+          "invade_mut": 0.9982,
+          "invade_wt": 0.9982,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9985,
+          "invade_mut": 0.998,
+          "invade_wt": 0.998,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      },
+      "rescued": {
+        "9": {
+          "closed": 0.999,
+          "invade_mut": 0.9982,
+          "invade_wt": 0.5954,
+          "discrimination": 0.4028,
+          "ratio": 1.68
+        },
+        "10": {
+          "closed": 0.9983,
+          "invade_mut": 0.9984,
+          "invade_wt": 0.7761,
+          "discrimination": 0.2223,
+          "ratio": 1.29
+        },
+        "11": {
+          "closed": 0.9979,
+          "invade_mut": 0.9986,
+          "invade_wt": 0.9868,
+          "discrimination": 0.0118,
+          "ratio": 1.01
+        },
+        "12": {
+          "closed": 0.9988,
+          "invade_mut": 0.9984,
+          "invade_wt": 0.968,
+          "discrimination": 0.0303,
+          "ratio": 1.03
+        },
+        "13": {
+          "closed": 0.9869,
+          "invade_mut": 0.9984,
+          "invade_wt": 0.9984,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9986,
+          "invade_mut": 0.9982,
+          "invade_wt": 0.9982,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9985,
+          "invade_mut": 0.998,
+          "invade_wt": 0.9979,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "PIK3CA_E545K": {
+      "baseline": {
+        "9": {
+          "closed": 0.9967,
+          "invade_mut": 0.998,
+          "invade_wt": 0.998,
+          "discrimination": -0.0,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9983,
+          "invade_mut": 0.9978,
+          "invade_wt": 0.9978,
+          "discrimination": -0.0,
+          "ratio": 1.0
+        },
+        "11": {
+          "closed": 0.9648,
+          "invade_mut": 0.9977,
+          "invade_wt": 0.9977,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.9956,
+          "invade_mut": 0.9977,
+          "invade_wt": 0.9976,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9978,
+          "invade_mut": 0.9975,
+          "invade_wt": 0.9975,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9925,
+          "invade_mut": 0.9973,
+          "invade_wt": 0.9973,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9977,
+          "invade_mut": 0.997,
+          "invade_wt": 0.997,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "TP53_R175H": {
+      "baseline": {
+        "9": {
+          "closed": 0.9996,
+          "invade_mut": 0.9995,
+          "invade_wt": 0.9995,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9992,
+          "invade_mut": 0.9996,
+          "invade_wt": 0.9996,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "11": {
+          "closed": 0.9876,
+          "invade_mut": 0.9996,
+          "invade_wt": 0.9995,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.9991,
+          "invade_mut": 0.9996,
+          "invade_wt": 0.9996,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9993,
+          "invade_mut": 0.9995,
+          "invade_wt": 0.9995,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9994,
+          "invade_mut": 0.9994,
+          "invade_wt": 0.9994,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9896,
+          "invade_mut": 0.9993,
+          "invade_wt": 0.9993,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "TP53_R248Q": {
+      "baseline": {
+        "9": {
+          "closed": 0.9976,
+          "invade_mut": 0.9969,
+          "invade_wt": 0.9968,
+          "discrimination": 0.0002,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9223,
+          "invade_mut": 0.9967,
+          "invade_wt": 0.9966,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "11": {
+          "closed": 0.9954,
+          "invade_mut": 0.9965,
+          "invade_wt": 0.9964,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.997,
+          "invade_mut": 0.9962,
+          "invade_wt": 0.9962,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9954,
+          "invade_mut": 0.9958,
+          "invade_wt": 0.9958,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9944,
+          "invade_mut": 0.9954,
+          "invade_wt": 0.9954,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9962,
+          "invade_mut": 0.9949,
+          "invade_wt": 0.9949,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "TP53_R273H": {
+      "baseline": {
+        "9": {
+          "closed": 0.9934,
+          "invade_mut": 0.998,
+          "invade_wt": 0.9979,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "10": {
+          "closed": 0.9497,
+          "invade_mut": 0.9978,
+          "invade_wt": 0.9977,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "11": {
+          "closed": 0.9967,
+          "invade_mut": 0.9977,
+          "invade_wt": 0.9976,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "12": {
+          "closed": 0.9981,
+          "invade_mut": 0.9975,
+          "invade_wt": 0.9975,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9958,
+          "invade_mut": 0.9973,
+          "invade_wt": 0.9973,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9871,
+          "invade_mut": 0.997,
+          "invade_wt": 0.997,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.997,
+          "invade_mut": 0.9967,
+          "invade_wt": 0.9967,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      },
+      "rescued": {
+        "9": {
+          "closed": 0.9971,
+          "invade_mut": 0.9976,
+          "invade_wt": 0.7579,
+          "discrimination": 0.2397,
+          "ratio": 1.32
+        },
+        "10": {
+          "closed": 0.9983,
+          "invade_mut": 0.997,
+          "invade_wt": 0.6288,
+          "discrimination": 0.3682,
+          "ratio": 1.59
+        },
+        "11": {
+          "closed": 0.9965,
+          "invade_mut": 0.9977,
+          "invade_wt": 0.9871,
+          "discrimination": 0.0106,
+          "ratio": 1.01
+        },
+        "12": {
+          "closed": 0.9981,
+          "invade_mut": 0.9975,
+          "invade_wt": 0.9839,
+          "discrimination": 0.0136,
+          "ratio": 1.01
+        },
+        "13": {
+          "closed": 0.9957,
+          "invade_mut": 0.9973,
+          "invade_wt": 0.9973,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9941,
+          "invade_mut": 0.997,
+          "invade_wt": 0.9969,
+          "discrimination": 0.0001,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.996,
+          "invade_mut": 0.9967,
+          "invade_wt": 0.9967,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "KRAS_G12V": {
+      "baseline": {
+        "9": {
+          "closed": 0.9959,
+          "invade_mut": 0.9915,
+          "invade_wt": 0.8047,
+          "discrimination": 0.1868,
+          "ratio": 1.23
+        },
+        "10": {
+          "closed": 0.9924,
+          "invade_mut": 0.9909,
+          "invade_wt": 0.8906,
+          "discrimination": 0.1004,
+          "ratio": 1.11
+        },
+        "11": {
+          "closed": 0.9876,
+          "invade_mut": 0.9885,
+          "invade_wt": 0.8856,
+          "discrimination": 0.103,
+          "ratio": 1.12
+        },
+        "12": {
+          "closed": 0.9669,
+          "invade_mut": 0.9884,
+          "invade_wt": 0.9838,
+          "discrimination": 0.0047,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9944,
+          "invade_mut": 0.9869,
+          "invade_wt": 0.986,
+          "discrimination": 0.0009,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9936,
+          "invade_mut": 0.9856,
+          "invade_wt": 0.9856,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9546,
+          "invade_mut": 0.9817,
+          "invade_wt": 0.9817,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    },
+    "BRAF_V600E": {
+      "baseline": {
+        "9": {
+          "closed": 0.9901,
+          "invade_mut": 0.9905,
+          "invade_wt": 0.898,
+          "discrimination": 0.0926,
+          "ratio": 1.1
+        },
+        "10": {
+          "closed": 0.992,
+          "invade_mut": 0.9899,
+          "invade_wt": 0.9008,
+          "discrimination": 0.089,
+          "ratio": 1.1
+        },
+        "11": {
+          "closed": 0.991,
+          "invade_mut": 0.989,
+          "invade_wt": 0.9014,
+          "discrimination": 0.0876,
+          "ratio": 1.1
+        },
+        "12": {
+          "closed": 0.9893,
+          "invade_mut": 0.988,
+          "invade_wt": 0.9862,
+          "discrimination": 0.0018,
+          "ratio": 1.0
+        },
+        "13": {
+          "closed": 0.9834,
+          "invade_mut": 0.9868,
+          "invade_wt": 0.9866,
+          "discrimination": 0.0002,
+          "ratio": 1.0
+        },
+        "14": {
+          "closed": 0.9887,
+          "invade_mut": 0.9854,
+          "invade_wt": 0.9854,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        },
+        "15": {
+          "closed": 0.9718,
+          "invade_mut": 0.9836,
+          "invade_wt": 0.9836,
+          "discrimination": 0.0,
+          "ratio": 1.0
+        }
+      }
+    }
+  },
+  "verdict": {
+    "KRAS_G12D": {
+      "best_toehold": 9,
+      "baseline_best": {
+        "closed": 0.996,
+        "invade_mut": 0.9877,
+        "invade_wt": 0.987,
+        "discrimination": 0.0007,
+        "ratio": 1.0
+      },
+      "rescued_best": {
+        "closed": 0.996,
+        "invade_mut": 0.9851,
+        "invade_wt": 0.0299,
+        "discrimination": 0.9552,
+        "ratio": 32.97
+      },
+      "survives": true
+    },
+    "IDH1_R132H": {
+      "best_toehold": 9,
+      "baseline_best": {
+        "closed": 0.9988,
+        "invade_mut": 0.9987,
+        "invade_wt": 0.9985,
+        "discrimination": 0.0002,
+        "ratio": 1.0
+      },
+      "rescued_best": {
+        "closed": 0.999,
+        "invade_mut": 0.9982,
+        "invade_wt": 0.5954,
+        "discrimination": 0.4028,
+        "ratio": 1.68
+      },
+      "survives": true
+    },
+    "TP53_R273H": {
+      "best_toehold": 10,
+      "baseline_best": {
+        "closed": 0.9497,
+        "invade_mut": 0.9978,
+        "invade_wt": 0.9977,
+        "discrimination": 0.0001,
+        "ratio": 1.0
+      },
+      "rescued_best": {
+        "closed": 0.9983,
+        "invade_mut": 0.997,
+        "invade_wt": 0.6288,
+        "discrimination": 0.3682,
+        "ratio": 1.59
+      },
+      "survives": true
+    }
+  },
+  "controlA_matched_weakening": {
+    "KRAS_G12D": {
+      "matched_neutral_variants": [
+        {
+          "offset": 8,
+          "dg_penalty": 0.3,
+          "duplex_ddg": 0.6,
+          "switch_disc": 0.0498
+        },
+        {
+          "offset": 11,
+          "dg_penalty": 0.6,
+          "duplex_ddg": 0.6,
+          "switch_disc": 0.015
+        },
+        {
+          "offset": -11,
+          "dg_penalty": 0.2,
+          "duplex_ddg": 0.6,
+          "switch_disc": 0.0007
+        },
+        {
+          "offset": 11,
+          "dg_penalty": 0.2,
+          "duplex_ddg": 0.6,
+          "switch_disc": 0.0107
+        },
+        {
+          "offset": -11,
+          "dg_penalty": 0.1,
+          "duplex_ddg": 0.6,
+          "switch_disc": 0.0007
+        }
+      ],
+      "rescued": {
+        "offset": -1,
+        "dg_penalty": 0.4,
+        "duplex_ddg": 3.6,
+        "switch_disc": 0.9552
+      },
+      "max_neutral_disc": 0.0498
+    },
+    "IDH1_R132H": {
+      "matched_neutral_variants": [
+        {
+          "offset": 9,
+          "dg_penalty": 0.6,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0001
+        },
+        {
+          "offset": -4,
+          "dg_penalty": 0.4,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0002
+        },
+        {
+          "offset": -10,
+          "dg_penalty": 0.4,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0002
+        },
+        {
+          "offset": -7,
+          "dg_penalty": 0.3,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0002
+        },
+        {
+          "offset": 6,
+          "dg_penalty": 0.0,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0058
+        }
+      ],
+      "rescued": {
+        "offset": -1,
+        "dg_penalty": 0.6,
+        "duplex_ddg": 3.4,
+        "switch_disc": 0.4028
+      },
+      "max_neutral_disc": 0.0058
+    },
+    "TP53_R273H": {
+      "matched_neutral_variants": [
+        {
+          "offset": 3,
+          "dg_penalty": 0.4,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.001
+        },
+        {
+          "offset": -7,
+          "dg_penalty": 0.4,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0001
+        },
+        {
+          "offset": -11,
+          "dg_penalty": 0.4,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0001
+        },
+        {
+          "offset": 10,
+          "dg_penalty": 0.3,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0003
+        },
+        {
+          "offset": 8,
+          "dg_penalty": 0.3,
+          "duplex_ddg": 0.4,
+          "switch_disc": 0.0003
+        }
+      ],
+      "rescued": {
+        "offset": -1,
+        "dg_penalty": 0.4,
+        "duplex_ddg": 3.4,
+        "switch_disc": 0.3682
+      },
+      "max_neutral_disc": 0.001
+    }
+  },
+  "controlA_pass": true,
+  "controlB_temperature": {
+    "KRAS_G12D": {
+      "by_temperature": {
+        "33": {
+          "invade_mut": 0.987,
+          "invade_wt": 0.0354,
+          "discrimination": 0.9517
+        },
+        "35": {
+          "invade_mut": 0.986,
+          "invade_wt": 0.0323,
+          "discrimination": 0.9537
+        },
+        "37": {
+          "invade_mut": 0.9851,
+          "invade_wt": 0.0299,
+          "discrimination": 0.9552
+        },
+        "39": {
+          "invade_mut": 0.9841,
+          "invade_wt": 0.0279,
+          "discrimination": 0.9562
+        },
+        "41": {
+          "invade_mut": 0.9831,
+          "invade_wt": 0.0264,
+          "discrimination": 0.9567
+        }
+      },
+      "min_invade_mut": 0.9831
+    },
+    "IDH1_R132H": {
+      "by_temperature": {
+        "33": {
+          "invade_mut": 0.9988,
+          "invade_wt": 0.6213,
+          "discrimination": 0.3774
+        },
+        "35": {
+          "invade_mut": 0.9985,
+          "invade_wt": 0.6085,
+          "discrimination": 0.39
+        },
+        "37": {
+          "invade_mut": 0.9982,
+          "invade_wt": 0.5954,
+          "discrimination": 0.4028
+        },
+        "39": {
+          "invade_mut": 0.9978,
+          "invade_wt": 0.5818,
+          "discrimination": 0.416
+        },
+        "41": {
+          "invade_mut": 0.9973,
+          "invade_wt": 0.5678,
+          "discrimination": 0.4295
+        }
+      },
+      "min_invade_mut": 0.9973
+    },
+    "TP53_R273H": {
+      "by_temperature": {
+        "33": {
+          "invade_mut": 0.9981,
+          "invade_wt": 0.66,
+          "discrimination": 0.3381
+        },
+        "35": {
+          "invade_mut": 0.9976,
+          "invade_wt": 0.6451,
+          "discrimination": 0.3525
+        },
+        "37": {
+          "invade_mut": 0.997,
+          "invade_wt": 0.6288,
+          "discrimination": 0.3682
+        },
+        "39": {
+          "invade_mut": 0.9963,
+          "invade_wt": 0.6117,
+          "discrimination": 0.3846
+        },
+        "41": {
+          "invade_mut": 0.9954,
+          "invade_wt": 0.5942,
+          "discrimination": 0.4012
+        }
+      },
+      "min_invade_mut": 0.9954
+    }
+  },
+  "controlB_pass": true,
+  "n_survived": 3,
+  "n_clean_switch": 1,
+  "leak_bar": 0.2,
+  "n_rescued": 3,
+  "HEADLINE": "R51's rescue was a DUPLEX result; this asks whether it survives the strand-displacement competition inside an actual hairpin, which is the caveat R51 and R52 both carry. Modelling the sensor embedded in a toehold switch -- toehold length swept across the whole sourced literature range (9-15 nt), stem = 23 - toehold, readout = probability that stem-forming bases are captured by the trigger rather than by their intramolecular partner -- 3/3 of the rescued drivers keep a larger switch-level discrimination with the deliberately mismatched sensor than with the perfect complement, while still opening the switch for the mutant. Of those, 1/3 is a CLEAN switch (wild-type invasion <= 0.2); the other two still leak badly to wild type (0.60 and 0.63), so they are improvements, NOT finished designs. The mechanism is NOT merely 'a weaker sensor': matched dG-penalty substitutions at neutral positions reach only 0.050 discrimination against the rescued sensors' 0.368, so the duplex ddG has to be there first and the hairpin then AMPLIFIES it -- the stem acts as a THRESHOLD that converts a 3 kcal/mol duplex margin into a near all-or-nothing invasion difference. The sharpness lives in toehold LENGTH, a parameter we choose, not in conditions we cannot control: discrimination is flat across 33-41C. Controls: the switch is closed without trigger, a scrambled trigger does not invade, and the mutant trigger does open it -- the third matters most, because a switch that never fires would discriminate perfectly and be useless. Two departures from the classic design are deliberate and stated: this is a MAMMALIAN circuit so there is no Shine-Dalgarno RBS (a 5'UTR hairpin blocks 43S scanning regardless of AUG pairing), and the metric is stem invasion rather than RBS exposure so it does not depend on where an AUG is placed.",
+  "CEILING": [
+    "Equilibrium thermodynamics only (ViennaRNA partition function). Toehold switches are KINETIC devices -- strand displacement rate, co-transcriptional folding and ribosome traffic are not modelled, and for a real switch kinetics can dominate the equilibrium picture entirely. A design that looks good here can still fail in a cell for kinetic reasons.",
+    "The architecture is a reasonable toehold topology with the toehold length swept over the sourced range, NOT a reproduction of a specific published switch. Published designs disagree on dimensions, so no single one is claimed; loop and tail are fixed generic sequences and were not optimised per driver, which a real design pipeline would do.",
+    "The functional readout is stem invasion, which maps to 'the scanning ribosome is no longer blocked'. That mapping is reasonable for a mammalian 5'UTR hairpin but is NOT a measurement of protein output; absolute ON/OFF ratios in cells are not predicted here.",
+    "The trigger is the same 23-nt window R27b used, free in solution. In a cell the trigger is a full-length mRNA whose own structure and bound proteins can occlude the target site entirely -- the single largest unmodelled factor, and it applies to ALL sensors equally.",
+    "No sequence optimisation was performed. A real pipeline (NUPACK design, or Toeholder-style candidate enumeration) would search many switches per target and pick the best; this scores ONE switch per (driver, toehold length), so absolute values are pessimistic and only the BASELINE-vs-RESCUED comparison within a driver is meaningful.",
+    "This neither replaces nor substitutes for wet-lab validation; it removes one specific objection to R51 (that the hairpin would erase a 1-base signal) and nothing more."
+  ]
+}

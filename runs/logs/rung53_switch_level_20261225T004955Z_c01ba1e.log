@@ -1,0 +1,58 @@
+# cancer-recog-apoptosis — run log
+# step          : rung53_switch_level
+# utc           : 20261225T004955Z
+# commit_short  : c01ba1e  (+uncommitted changes)
+# commit_full   : c01ba1ea36a86e087a4c7933fccd9b28837514d5
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\89_toehold_switch_level.py
+======================================================================================
+RUNG-53 — does the RUNG-51 rescue survive inside a hairpin switch?
+======================================================================================
+  toehold swept 9-15 nt (sourced range); stem = 23 - toehold;
+  readout = stem invasion by trigger (mammalian 5'UTR hairpin blocks scanning).
+
+[C] CONTROLS — the switch must be closed, specific, and actually openable
+     toehold  closed(no trigger)  invade(MUT)  invade(scram)
+           9               0.996        0.985          0.000
+          10               0.996        0.990          0.000
+          11               0.986        0.989          0.001
+          12               0.995        0.988          0.000
+          13               0.994        0.987          0.000
+          14               0.994        0.986          0.000
+          15               0.966        0.982          0.000
+    C1 switch closed without trigger (>=0.7)   PASS
+    C2 scrambled trigger does not invade (<=0.1) PASS
+    C3 mutant trigger opens the switch (>=0.5)  PASS
+
+[1] DISCRIMINATION AT SWITCH LEVEL — invasion(MUT) - invasion(WT), per toehold length
+    driver         sensor          9     10     11     12     13     14     15
+    KRAS_G12D      baseline    0.001  0.000  0.000  0.000  0.000  0.000  0.000
+    KRAS_G12D      rescued     0.955  0.486  0.017  0.019  0.000  0.000  0.000
+    KRAS_G13D      baseline    0.000  0.025  0.000  0.000  0.000  0.000  0.000
+    IDH1_R132H     baseline    0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    IDH1_R132H     rescued     0.403  0.222  0.012  0.030  0.000  0.000  0.000
+    PIK3CA_E545K   baseline   -0.000 -0.000  0.000  0.000  0.000  0.000  0.000
+    TP53_R175H     baseline    0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    TP53_R248Q     baseline    0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    TP53_R273H     baseline    0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    TP53_R273H     rescued     0.240  0.368  0.011  0.014  0.000  0.000  0.000
+    KRAS_G12V      baseline    0.187  0.100  0.103  0.005  0.001  0.000  0.000
+    BRAF_V600E     baseline    0.093  0.089  0.088  0.002  0.000  0.000  0.000
+
+[2] DOES THE RESCUE SURVIVE? (best toehold per driver)
+    driver          duplex ddG  base disc  resc disc   invade M/W      verdict
+    KRAS_G12D             0.60      0.001      0.955  0.99/0.03       SURVIVES  (toehold 9)
+    IDH1_R132H            0.40      0.000      0.403  1.00/0.60       SURVIVES  (toehold 9)
+    TP53_R273H            0.40      0.000      0.368  1.00/0.63       SURVIVES  (toehold 10)
+
+======================================================================================
+HEADLINE
+======================================================================================
+R51's rescue was a DUPLEX result; this asks whether it survives the strand-displacement competition inside an actual hairpin, which is the caveat R51 and R52 both carry. Modelling the sensor embedded in a toehold switch -- toehold length swept across the whole sourced literature range (9-15 nt), stem = 23 - toehold, readout = probability that stem-forming bases are captured by the trigger rather than by their intramolecular partner -- 3/3 of the rescued drivers keep a larger switch-level discrimination with the deliberately mismatched sensor than with the perfect complement, while still opening the switch for the mutant. Controls: the switch is closed without trigger, a scrambled trigger does not invade, and the mutant trigger does open it -- the third matters most, because a switch that never fires would discriminate perfectly and be useless. Two departures from the classic design are deliberate and stated: this is a MAMMALIAN circuit so there is no Shine-Dalgarno RBS (a 5'UTR hairpin blocks 43S scanning regardless of AUG pairing), and the metric is stem invasion rather than RBS exposure so it does not depend on where an AUG is placed.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung53_switch_level\rung53_switch_level.json
+[exit 0]
