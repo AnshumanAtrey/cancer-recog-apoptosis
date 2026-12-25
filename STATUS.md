@@ -22,6 +22,33 @@ own driver *mutation*. Two "keys" that recognize the mutation, then trigger deat
 | **SYSTEMIC REACH / METASTASES** (local cure or whole-body cure?) | immunogenic cell death → abscopal immunity | ✅ TESTED (R39, Shriya's H7) — the bystander wave is LOCAL; reaching untreated metastases needs **immunogenic** death (ICD), not clean apoptosis. Tolerogenic→local-only (metastases regrow); immunogenic-above-threshold→**abscopal cure**; heavy immunosuppression→needs R21 NK/checkpoint. **DESIGN REQ: engineer the kill for ICD.** 3rd clearance layer (wave R36 + ICD-immunity R39 + NK R21) |
 | **RESISTANCE / EVOLUTIONARY ESCAPE** (does the tumour evolve around the kill?) | escape race + agnostic cross-kill + collateral trap (H10) | ⚠️→✅ ANSWERED (R19/R21/R42) — the bare kill escapes at clinical size (R19, L=μ·N0); the **resistance-AGNOSTIC 2nd killer (R21 NK/wave) is the robust closer** (T+NK+wave 100%). The H10 **collateral-sensitivity trap (R42)** closes the *coupled* escape (curable-ceiling ×1/p_decouple, analytic-validated) but is **blind to the DECOUPLING escape** (new residual **p_decouple**) and **efficacy-dominated by the agnostic killer** at equal budget → a toxicity-sparing COMPLEMENT, not the answer. Robust resistance = R21 + R22 multi-target essential drivers; sharpen by recognising the **driver mutation itself** (min p_decouple) |
 
+## ✅ FIRST CRACK IN THE PHYSICAL LAYER (R51/R52) — the wobble becomes the tool
+
+The whole physical layer below fails because of **one fact**: 7 of 16 drivers are **G>A**, so a
+sensor complementary to the mutant carries U where the wild type has G, and **G:U is a wobble that
+still stacks** → ΔΔG ≈ 0.4 vs a 2.0 bar. That one fact is what forces a nuclease into the vector,
+and the nuclease is what breaks R44, R46 and R49. So it was attacked directly.
+
+R27b's "no" is **real** — all 16 of its ΔΔG values reproduce **exactly** on ViennaRNA 2.8.0 — but it
+is a no about **one sensor**: its code hard-codes `sensor = rc(mut_window)` behind a categorical veto
+`rna_sensable = (not is_wobble) and ddg>=2.0`. A **deliberately mismatched** sensor defeats that
+veto's premise, so the energy becomes the arbiter. R27b's bar, RT and windows are inherited unchanged.
+
+| | finding |
+|---|---|
+| **R51 — sensor chemistry** | ✅ **3/7 rescued** above the same 2.0 bar (KRAS G12D, IDH1 R132H, TP53 R273H), false-fire in a *normal* cell **38–52% → 0.29–0.40%, a 130× cut**; all **9/9** already-sensable drivers preserved. **Mechanism is specific, not fitted:** the effect lives at exactly **one** position — the sensor base pairing 3′ of the mutation — and works by installing a **second G:U wobble** there, so the mutant carries one cheap wobble (0.4–0.6 kcal/mol) while the wild type carries **tandem** wobbles, which destabilise cooperatively. **The wobble that caused the problem becomes the tool that solves it.** Falsifiable rule — *rescuable iff the target base 3′ of the mutation is U* — predicts **7/7** of the outcomes and explains the 4 failures exactly (C, A, C, G there → a true mismatch costing 2.6–6.2 instead of a wobble). The remaining limit is **chemical, not search**: doubles add nothing (partner parks at the terminus), the budget sweep is **flat 2→10 kcal/mol**, and window length is **flat 9→29 nt** (the one axis R27b fixed). Scan also rediscovered, unprompted, that the interrogated base must stay U |
+| **R52 — real patients** | ✅ **0.46% → 1.10% (2.4×), closing 27% of the entire RNA-vs-nuclease gap** over R43's same 14,712 patients — **without a nuclease**, so carried by the **2,696 bp** toehold circuit that **fits one AAV** and has **none** of SpCas9's 633 epitopes. Controls reproduce R43 from scratch: 14,712 exactly, 0.0046 RNA-only, 0.0279 vs published 0.0278, 10/10 per-study. **Low-grade glioma goes from exactly 0.0000 to 0.0389** — IDH1 R132H defines that disease class |
+
+**Net: RNA-sensable drivers 9 → 12 of 16.** The single-AAV route is **not yet open** (4 drivers still
+need a nuclease), but the blocker changed character — from *a whole class of mutation* to *four
+specific sequence contexts*. And the addressable population is **no longer limited mainly by RNA
+chemistry**: it is now limited by how few patients carry two hotspots in different mutual-exclusivity
+groups at all, a **tumour-biology** limit sensor design cannot fix.
+
+**Load-bearing caveat:** R51 is a **duplex-level** result at exactly R27b's abstraction — *not* a
+validated toehold switch. **NUPACK-level design of the complete switch (hairpin included) is the next
+required step**; if it fails for a rescued driver, R52 falls back toward 0.46%.
+
 ## ⚠️ THE PHYSICAL LAYER — opened 2026-12-25 (R44/R46/R47), and it bites
 
 Every layer above is about INFORMATION: can the gate discriminate, do patients carry the inputs.
