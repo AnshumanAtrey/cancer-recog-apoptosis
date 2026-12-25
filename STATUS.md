@@ -45,9 +45,13 @@ specific sequence contexts*. And the addressable population is **no longer limit
 chemistry**: it is now limited by how few patients carry two hotspots in different mutual-exclusivity
 groups at all, a **tumour-biology** limit sensor design cannot fix.
 
-**Load-bearing caveat:** R51 is a **duplex-level** result at exactly R27b's abstraction — *not* a
-validated toehold switch. **NUPACK-level design of the complete switch (hairpin included) is the next
-required step**; if it fails for a rescued driver, R52 falls back toward 0.46%.
+| **R53 — switch level** | ✅ **the caveat below is PARTIALLY discharged.** Put the sensor inside a real hairpin, where the trigger must win a **strand-displacement race** against the stem (toehold swept 9–15 nt, the sourced range; readout = stem invasion). **3/3 improved, but only 1/3 is a CLEAN switch:** KRAS G12D hits **0.99 mutant vs 0.03 wild-type**; IDH1 R132H and TP53 R273H still **leak 0.60/0.63** — improvements, not finished designs (no per-driver optimisation was done, which a real pipeline would fix). **Two things visible only at switch level:** with a *perfect-complement* sensor the stem is **saturated — both alleles open it**, so baseline discrimination is ~0.000 even for KRAS G12V (ΔΔG 4.3) and BRAF V600E (ΔΔG 4.4); and the hairpin acts as a **threshold**, converting a ~3 kcal/mol duplex margin into near all-or-nothing invasion. **CONTROL A kills "it's just a weaker sensor":** neutral-position substitutions *matched on ΔG penalty* reach ≤**0.050** vs the rescued sensors' 0.368–0.955 — the ΔΔG must be there first. **CONTROL B:** flat across **33–41 °C**, so the sharpness is in toehold *length* (ours to choose), not conditions. Plus C1 closed-without-trigger, C2 scramble-specific, C3 mutant-opens |
+
+**Load-bearing caveat (now narrowed by R53, not removed):** R51 is **duplex-level**; R53 shows the
+signal survives hairpin competition but is **equilibrium thermodynamics, not kinetics** — and toehold
+switches are kinetic devices. The trigger is also a 23-nt window free in solution, whereas in a cell
+it is a full-length mRNA whose own structure can occlude the site: **the largest unmodelled factor**.
+Two of three rescued drivers are not yet clean switches.
 
 ## ⚠️ THE PHYSICAL LAYER — opened 2026-12-25 (R44/R46/R47), and it bites
 
