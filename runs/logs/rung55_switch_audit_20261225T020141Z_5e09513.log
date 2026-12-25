@@ -1,0 +1,203 @@
+# cancer-recog-apoptosis — run log
+# step          : rung55_switch_audit
+# utc           : 20261225T020141Z
+# commit_short  : 5e09513  (+uncommitted changes)
+# commit_full   : 5e095134b787a37510c6bc0315b0df3435694278
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\91_switch_level_audit.py
+==============================================================================================
+RUNG-55 — switch-level audit of the FULL sensable set + attack on the 4 'unrescuable'
+==============================================================================================
+  clean := invade(MUT) >= 0.8, invade(WT) <= 0.2, closed(no trigger) >= 0.7, invade(scram) <= 0.1
+  NOTE: the closedness requirement is NEW -- R54 scored clean without it (gap Q4).
+
+  driver classes: 7 wobble (3 rescued by R51, 4 declared unrescuable), 9 non-wobble
+    rescued     : KRAS_G12D, IDH1_R132H, TP53_R273H
+    UNRESCUABLE : KRAS_G13D, PIK3CA_E545K, TP53_R175H, TP53_R248Q   <- Q2, never tested at switch level
+    non-wobble  : KRAS_G12V, KRAS_G12C, NRAS_Q61R, NRAS_Q61K, BRAF_V600E, IDH1_R132C, PIK3CA_H1047R, EGFR_L858R, TP53_R248W   <- Q1, never audited at switch level
+
+----------------------------------------------------------------------------------------------
+[C] CONTROLS
+----------------------------------------------------------------------------------------------
+  C1  reproduce R53 centred discrimination (rescued sensors, toehold-best)
+      KRAS_G12D        T= 9  published 0.9552  got 0.9552  PASS
+      IDH1_R132H       T= 9  published 0.4028  got 0.4028  PASS
+      TP53_R273H       T=10  published 0.3682  got 0.3682  PASS
+
+  C5  perfect-complement sensor stays SATURATED at centred placement (mechanism positive control)
+      driver            duplex ΔΔG  best disc  inv MUT   inv WT
+      BRAF_V600E              4.40      0.114    0.992    0.878
+      EGFR_L858R              6.20      0.933    0.992    0.058
+      IDH1_R132C              4.20      0.134    0.990    0.856
+      IDH1_R132H              0.40      0.001    0.998    0.997
+      KRAS_G12C               4.20      0.946    0.992    0.046
+      KRAS_G12D               0.60      0.354    0.991    0.637
+      KRAS_G12V               4.30      0.987    0.993    0.006
+      KRAS_G13D               0.60      0.025    0.985    0.960
+      NRAS_Q61K               3.70      0.093    0.985    0.892
+      NRAS_Q61R               6.00      0.134    0.990    0.857
+      PIK3CA_E545K           -0.10     -0.000    0.998    0.998
+      PIK3CA_H1047R           5.80      0.967    0.996    0.030
+      TP53_R175H              0.40      0.005    1.000    0.995
+      TP53_R248Q              0.70      0.004    0.997    0.993
+      TP53_R248W              4.70      0.969    0.999    0.030
+      TP53_R273H              0.40      0.000    0.998    0.998
+      -> 10/16 drivers saturated (<0.20) with a perfect complement
+
+----------------------------------------------------------------------------------------------
+[1] AUDIT — are the 9 'RNA-sensable' non-wobble drivers clean at R27b's own placement?
+----------------------------------------------------------------------------------------------
+    This is what R43's 2.79% and R52's 1.10% implicitly assume.
+    driver           class          ΔΔG  R27b says  switch disc  clean?
+    BRAF_V600E       non_wobble    4.40   SENSABLE        0.114       -
+    EGFR_L858R       non_wobble    6.20   SENSABLE        0.933   CLEAN
+    IDH1_R132C       non_wobble    4.20   SENSABLE        0.134       -
+    IDH1_R132H       wobble        0.40         no        0.001       -
+    KRAS_G12C        non_wobble    4.20   SENSABLE        0.946   CLEAN
+    KRAS_G12D        wobble        0.60         no        0.354       -
+    KRAS_G12V        non_wobble    4.30   SENSABLE        0.987   CLEAN
+    KRAS_G13D        wobble        0.60         no        0.025       -
+    NRAS_Q61K        non_wobble    3.70   SENSABLE        0.093       -
+    NRAS_Q61R        non_wobble    6.00   SENSABLE        0.134       -
+    PIK3CA_E545K     wobble       -0.10         no       -0.000       -
+    PIK3CA_H1047R    non_wobble    5.80   SENSABLE        0.967   CLEAN
+    TP53_R175H       wobble        0.40         no        0.005       -
+    TP53_R248Q       wobble        0.70         no        0.004       -
+    TP53_R248W       non_wobble    4.70   SENSABLE        0.969   CLEAN
+    TP53_R273H       wobble        0.40         no        0.000       -
+
+    R27b/R43/R52 count 9/16 as RNA-sensable.
+    At switch level with R27b's own design, 5/16 are clean.
+    [checkpoint written]
+
+----------------------------------------------------------------------------------------------
+[2] FULL DESIGN SEARCH — offset x window length x toehold x mismatch position x base
+----------------------------------------------------------------------------------------------
+    P1: a deliberate mismatch should make NON-WOBBLE drivers clean too (desaturation).
+    P2: there should be an optimal duplex-weakening BAND, not 'weaker is better'.
+    BRAF_V600E       [non_wobble  ]   12 verified   disc 0.985  MUT 1.00 / WT 0.01  closed 1.00  T=9 win=19 idx=7 mm@-4
+    EGFR_L858R       [non_wobble  ]   12 verified   disc 0.998  MUT 1.00 / WT 0.00  closed 1.00  T=8 win=23 idx=17 mm@-4
+    IDH1_R132C       [non_wobble  ]   12 verified   disc 0.928  MUT 0.98 / WT 0.06  closed 1.00  T=6 win=19 idx=14 mm@-2
+    IDH1_R132H       [rescued     ]   12 verified   disc 0.888  MUT 0.95 / WT 0.07  closed 0.99  T=6 win=19 idx=13 mm@-1
+    KRAS_G12C        [non_wobble  ]   12 verified   disc 0.998  MUT 1.00 / WT 0.00  closed 1.00  T=7 win=19 idx=6 mm@3
+    KRAS_G12D        [rescued     ]   11 verified   disc 0.998  MUT 1.00 / WT 0.00  closed 1.00  T=7 win=25 idx=13 mm@-1
+    KRAS_G12V        [non_wobble  ]   12 verified   disc 0.999  MUT 1.00 / WT 0.00  closed 0.96  T=8 win=19 idx=7 mm@-4
+    KRAS_G13D        [UNRESCUABLE ]   10 verified   disc 0.992  MUT 1.00 / WT 0.00  closed 1.00  T=7 win=19 idx=10 mm@3
+    NRAS_Q61K        [non_wobble  ]   11 verified   disc 0.951  MUT 0.98 / WT 0.03  closed 0.99  T=6 win=25 idx=6 mm@2
+    NRAS_Q61R        [non_wobble  ]   10 verified   disc 0.985  MUT 0.99 / WT 0.01  closed 1.00  T=12 win=19 idx=4 mm@-4
+    PIK3CA_E545K     [UNRESCUABLE ]    1 verified   disc 0.670  MUT 0.84 / WT 0.17  closed 1.00  T=6 win=25 idx=20 mm@-1
+    PIK3CA_H1047R    [non_wobble  ]   12 verified   disc 0.981  MUT 0.99 / WT 0.01  closed 0.99  T=11 win=23 idx=11 mm@-4
+[exit 143]
+
+
+=== RESUME RUN (first run killed by SIGTERM at 12/16; checkpoint resumed) ===
+==============================================================================================
+RUNG-55 — switch-level audit of the FULL sensable set + attack on the 4 'unrescuable'
+==============================================================================================
+  clean := invade(MUT) >= 0.8, invade(WT) <= 0.2, closed(no trigger) >= 0.7, invade(scram) <= 0.1
+  NOTE: the closedness requirement is NEW -- R54 scored clean without it (gap Q4).
+
+  driver classes: 7 wobble (3 rescued by R51, 4 declared unrescuable), 9 non-wobble
+    rescued     : KRAS_G12D, IDH1_R132H, TP53_R273H
+    UNRESCUABLE : KRAS_G13D, PIK3CA_E545K, TP53_R175H, TP53_R248Q   <- Q2, never tested at switch level
+    non-wobble  : KRAS_G12V, KRAS_G12C, NRAS_Q61R, NRAS_Q61K, BRAF_V600E, IDH1_R132C, PIK3CA_H1047R, EGFR_L858R, TP53_R248W   <- Q1, never audited at switch level
+
+----------------------------------------------------------------------------------------------
+[C] CONTROLS
+----------------------------------------------------------------------------------------------
+  C1  reproduce R53 centred discrimination (rescued sensors, toehold-best)
+      KRAS_G12D        T= 9  published 0.9552  got 0.9552  PASS
+      IDH1_R132H       T= 9  published 0.4028  got 0.4028  PASS
+      TP53_R273H       T=10  published 0.3682  got 0.3682  PASS
+
+  C5  perfect-complement sensor stays SATURATED at centred placement (mechanism positive control)
+      driver            duplex ΔΔG  best disc  inv MUT   inv WT
+      BRAF_V600E              4.40      0.114    0.992    0.878
+      EGFR_L858R              6.20      0.933    0.992    0.058
+      IDH1_R132C              4.20      0.134    0.990    0.856
+      IDH1_R132H              0.40      0.001    0.998    0.997
+      KRAS_G12C               4.20      0.946    0.992    0.046
+      KRAS_G12D               0.60      0.354    0.991    0.637
+      KRAS_G12V               4.30      0.987    0.993    0.006
+      KRAS_G13D               0.60      0.025    0.985    0.960
+      NRAS_Q61K               3.70      0.093    0.985    0.892
+      NRAS_Q61R               6.00      0.134    0.990    0.857
+      PIK3CA_E545K           -0.10     -0.000    0.998    0.998
+      PIK3CA_H1047R           5.80      0.967    0.996    0.030
+      TP53_R175H              0.40      0.005    1.000    0.995
+      TP53_R248Q              0.70      0.004    0.997    0.993
+      TP53_R248W              4.70      0.969    0.999    0.030
+      TP53_R273H              0.40      0.000    0.998    0.998
+      -> 10/16 drivers saturated (<0.20) with a perfect complement
+
+----------------------------------------------------------------------------------------------
+[1] AUDIT — are the 9 'RNA-sensable' non-wobble drivers clean at R27b's own placement?
+----------------------------------------------------------------------------------------------
+    This is what R43's 2.79% and R52's 1.10% implicitly assume.
+    driver           class          ΔΔG  R27b says  switch disc  clean?
+    BRAF_V600E       non_wobble    4.40   SENSABLE        0.114       -
+    EGFR_L858R       non_wobble    6.20   SENSABLE        0.933   CLEAN
+    IDH1_R132C       non_wobble    4.20   SENSABLE        0.134       -
+    IDH1_R132H       wobble        0.40         no        0.001       -
+    KRAS_G12C        non_wobble    4.20   SENSABLE        0.946   CLEAN
+    KRAS_G12D        wobble        0.60         no        0.354       -
+    KRAS_G12V        non_wobble    4.30   SENSABLE        0.987   CLEAN
+    KRAS_G13D        wobble        0.60         no        0.025       -
+    NRAS_Q61K        non_wobble    3.70   SENSABLE        0.093       -
+    NRAS_Q61R        non_wobble    6.00   SENSABLE        0.134       -
+    PIK3CA_E545K     wobble       -0.10         no       -0.000       -
+    PIK3CA_H1047R    non_wobble    5.80   SENSABLE        0.967   CLEAN
+    TP53_R175H       wobble        0.40         no        0.005       -
+    TP53_R248Q       wobble        0.70         no        0.004       -
+    TP53_R248W       non_wobble    4.70   SENSABLE        0.969   CLEAN
+    TP53_R273H       wobble        0.40         no        0.000       -
+
+    R27b/R43/R52 count 9/16 as RNA-sensable.
+    At switch level with R27b's own design, 5/16 are clean.
+    [checkpoint written]
+
+----------------------------------------------------------------------------------------------
+[2] FULL DESIGN SEARCH — offset x window length x toehold x mismatch position x base
+----------------------------------------------------------------------------------------------
+    P1: a deliberate mismatch should make NON-WOBBLE drivers clean too (desaturation).
+    P2: there should be an optimal duplex-weakening BAND, not 'weaker is better'.
+    [resume] 12 driver(s) already complete: BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, KRAS_G13D, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R
+    BRAF_V600E       [non_wobble  ]   12 verified   (from checkpoint)
+    EGFR_L858R       [non_wobble  ]   12 verified   (from checkpoint)
+    IDH1_R132C       [non_wobble  ]   12 verified   (from checkpoint)
+    IDH1_R132H       [rescued     ]   12 verified   (from checkpoint)
+    KRAS_G12C        [non_wobble  ]   12 verified   (from checkpoint)
+    KRAS_G12D        [rescued     ]   11 verified   (from checkpoint)
+    KRAS_G12V        [non_wobble  ]   12 verified   (from checkpoint)
+    KRAS_G13D        [UNRESCUABLE ]   10 verified   (from checkpoint)
+    NRAS_Q61K        [non_wobble  ]   11 verified   (from checkpoint)
+    NRAS_Q61R        [non_wobble  ]   10 verified   (from checkpoint)
+    PIK3CA_E545K     [UNRESCUABLE ]    1 verified   (from checkpoint)
+    PIK3CA_H1047R    [non_wobble  ]   12 verified   (from checkpoint)
+    TP53_R175H       [UNRESCUABLE ]   11 verified   disc 0.904  MUT 0.93 / WT 0.02  closed 1.00  T=7 win=25 idx=2 mm@2
+    TP53_R248Q       [UNRESCUABLE ]   10 verified   disc 0.768  MUT 0.89 / WT 0.12  closed 1.00  T=8 win=23 idx=12 mm@-4
+    TP53_R248W       [non_wobble  ]   12 verified   disc 0.990  MUT 0.99 / WT 0.00  closed 1.00  T=6 win=23 idx=11 mm@-2
+    TP53_R273H       [rescued     ]    0 verified   — none
+
+    15/16 drivers have at least one VERIFIED clean switch.
+    P1: 9/9 clean NON-WOBBLE drivers required a deliberate mismatch -> P1 SUPPORTED
+    P2: winning mismatch penalties span 0.40 to 5.40 kcal/mol (median 2.90)
+
+----------------------------------------------------------------------------------------------
+[3] RE-CHECK R54's WINNERS under the closedness control it never applied (gap Q4)
+----------------------------------------------------------------------------------------------
+    KRAS_G12D        T= 8  closed 0.9991  PASS
+    IDH1_R132H       T= 7  closed 0.9911  PASS
+
+==============================================================================================
+  SWITCH-LEVEL SENSABLE SET: 15/16
+    BRAF_V600E, EGFR_L858R, IDH1_R132C, IDH1_R132H, KRAS_G12C, KRAS_G12D, KRAS_G12V, KRAS_G13D, NRAS_Q61K, NRAS_Q61R, PIK3CA_E545K, PIK3CA_H1047R, TP53_R175H, TP53_R248Q, TP53_R248W
+  GAINED vs R27b's duplex verdict (6): IDH1_R132H, KRAS_G12D, KRAS_G13D, PIK3CA_E545K, TP53_R175H, TP53_R248Q
+  Q2 ANSWERED: 4/4 of R51's 'unrescuable' drivers are clean at switch level: KRAS_G13D, PIK3CA_E545K, TP53_R175H, TP53_R248Q
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung55_switch_audit\rung55_switch_audit.json
+==============================================================================================
