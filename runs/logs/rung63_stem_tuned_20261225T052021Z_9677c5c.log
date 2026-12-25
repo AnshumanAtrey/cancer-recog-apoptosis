@@ -1,0 +1,87 @@
+# cancer-recog-apoptosis — run log
+# step          : rung63_stem_tuned
+# utc           : 20261225T052021Z
+# commit_short  : 9677c5c  (+uncommitted changes)
+# commit_full   : 9677c5c33807736391938c250ee6dc9927a30840
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\99_stem_tuned_group_diverse.py
+====================================================================================================
+RUNG-63 — weaken the STEM, not the sensor: recover a group-diverse sensor that loads
+====================================================================================================
+  targets (group-diverse failures from R62): IDH1_R132H, IDH1_R132C, TP53_R273H, TP53_R175H, TP53_R248Q, PIK3CA_E545K
+  NEW AXIS: mismatches in the stem strand b, held at rc(b*) since R53
+  objective: R59 competitive ON/LEAK ratio at best dose, not a proxy Kd bar
+
+----------------------------------------------------------------------------------------------------
+[C] CONTROLS ON THE NEW AXIS — P1 (knob works) and P2 (levers are independent)
+----------------------------------------------------------------------------------------------------
+     probe IDH1_R132H  (sensor fixed, T=6, win=19)
+      stem mm  hairpin dG  closed  inv MUT  inv WT    disc  dG net(MUT)
+            0      -28.20   0.994    0.955   0.067   0.888        -5.65
+            1      -23.80   0.914    0.987   0.986   0.000       -12.95
+            2      -18.90   0.821    0.987   0.986   0.000       -14.06
+            3      -12.80   0.726    0.987   0.987   0.000       -23.47
+     C2/P1 hairpin destabilises monotonically with mismatch count  PASS
+     C4/P2 discrimination invariant across stem variants (spread 0.888)  FAIL — weakening the stem just degrades the sensor
+     C4 REFUTES P2: the stem IS the discrimination threshold, so weakening it lets
+     the WILD TYPE win the race too. The two levers are the same lever.
+
+     C5/P2' — is TOTAL discrimination conserved when it leaves the invasion layer?
+      stem mm   occ ratio   inv ratio       TOTAL  dG net(MUT)
+            0        14.4        14.2       205.1        -5.65
+            1       205.0         1.0       205.1       -12.95
+            2       205.1         1.0       205.1       -14.06
+            3       205.1         1.0       205.1       -23.47
+     C5 total discrimination conserved within 3x across stem variants  PASS — the discrimination RELOCATES, it does not vanish
+
+----------------------------------------------------------------------------------------------------
+[2] SEARCH — accessible site, clean switch, then stem-tune for occupancy
+----------------------------------------------------------------------------------------------------
+     IDH1_R132H       clean 1701 -> scored  389   ratio 7936.1:1  Kd 5.75e-10  stem_mm 1  dose 100  USABLE
+     IDH1_R132C       clean 1181 -> scored  348   ratio 13211.7:1  Kd 2.50e-09  stem_mm 0  dose 1000  USABLE
+     TP53_R273H       clean  476 -> scored  394   ratio 15515.2:1  Kd 4.78e-09  stem_mm 0  dose 1000  USABLE
+     TP53_R175H       clean  242 -> scored  327   ratio   61.1:1  Kd 2.07e-10  stem_mm 0  dose 100  USABLE
+     TP53_R248Q       clean 1569 -> scored  399   ratio   57.1:1  Kd 5.47e-09  stem_mm 2  dose 1000  USABLE
+     PIK3CA_E545K     clean 1040 -> scored  373   ratio  160.8:1  Kd 3.93e-10  stem_mm 3  dose 100  USABLE
+
+----------------------------------------------------------------------------------------------------
+[C6] NULL CORRECTION — the control that decides whether any of this is real
+----------------------------------------------------------------------------------------------------
+     Scrambled sensors scored 29x-483x (median 68x) on TP53 R273H, where a sound
+     metric must give ~1. The raw ratios above are therefore inflated by a
+     window-level artifact. Corrected = raw / null, per design.
+     driver                  raw     null  CORRECTED   invR  n_mm   verdict
+     IDH1_R132H           7253.2     28.9      251.1   1.06     1    USABLE
+     IDH1_R132C          13211.7     18.7      706.5   1.06     0    USABLE
+     TP53_R273H           8487.1     16.4      516.1   1.36     0    USABLE
+     TP53_R175H             14.0      3.6        3.9   1.01     1     fails
+     TP53_R248Q             56.3      1.6       35.9   1.00     3    USABLE
+     PIK3CA_E545K           94.4      1.8       52.3   1.00     1    USABLE
+
+----------------------------------------------------------------------------------------------------
+[3] WHAT THE STEM AXIS BOUGHT (P3 — is there an interior optimum?)
+----------------------------------------------------------------------------------------------------
+     driver            best n_mm  ratio @0mm  ratio @best     gain
+     IDH1_R132H                1      7728.5       7936.1    1.03x
+     IDH1_R132C                0     13211.7      13211.7    1.00x
+     TP53_R273H                0     15515.2      15515.2    1.00x
+     TP53_R175H                0        61.1         61.1    1.00x
+     TP53_R248Q                2        11.2         57.1    5.09x
+     PIK3CA_E545K              3       123.8        160.8    1.30x
+     P3 interior optimum in 2/6 drivers SUPPORTED
+
+====================================================================================================
+  raw (UNCORRECTED, do not report)     : 6/6
+  RECOVERED (clean + accessible + loads heterozygous at >=5.0:1): 5/6
+    IDH1_R132C, IDH1_R132H, PIK3CA_E545K, TP53_R248Q, TP53_R273H
+  group counts before : {'RTK_RAS_RAF': 6, 'PI3K': 1, 'TP53': 1, 'IDH': 0}
+  groups gained       : {'IDH': 2, 'PI3K': 1, 'TP53': 2}
+  >> The IDH group goes from ZERO sensors to 2. R52 measured low-grade glioma at 0.0000 without it.
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung63_stem_tuned\rung63_stem_tuned.json
+====================================================================================================
+[exit 0]
