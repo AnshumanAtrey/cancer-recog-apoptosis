@@ -1,0 +1,4552 @@
+{
+  "tag": "rung54_switch_placement",
+  "utc": "20261225T005621Z",
+  "repo_sha": "f3f2c05",
+  "question": "Can the leaky switches be made clean by moving WHERE the mutation sits in the sensor, rather than changing the sensor?",
+  "backend": "ViennaRNA 2.8.0 partition function",
+  "window_nt": 23,
+  "toeholds": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "clean_bars": {
+    "invade_mut_min": 0.8,
+    "invade_wt_max": 0.2
+  },
+  "control_reproduces_r53": true,
+  "prediction": "clean configurations require the interrogated base in the stem",
+  "prediction_result": {
+    "clean_total": 46,
+    "clean_in_stem": 45,
+    "confirmed": false,
+    "per_driver_clean": {
+      "KRAS_G12D": {
+        "clean_configs": 45,
+        "in_stem": 45
+      },
+      "IDH1_R132H": {
+        "clean_configs": 1,
+        "in_stem": 0
+      },
+      "TP53_R273H": {
+        "clean_configs": 0,
+        "in_stem": 0
+      }
+    },
+    "counterexamples": [
+      {
+        "driver": "IDH1_R132H",
+        "mut_index_in_window": 19,
+        "toehold": 7,
+        "sensor_idx": 3,
+        "invade_mut": 0.9588,
+        "invade_wt": 0.164,
+        "disc": 0.7947
+      }
+    ],
+    "caveat": "aggregate config count is PSEUDO-REPLICATION: most clean cells belong to one driver; counted per driver it is 1 supporting, 1 contradicting"
+  },
+  "grid": {
+    "KRAS_G12D": {
+      "2": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9877,
+            "invade_wt": 0.3306,
+            "disc": 0.6571,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9869,
+            "invade_wt": 0.4071,
+            "disc": 0.5798,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.986,
+            "invade_wt": 0.3416,
+            "disc": 0.6445,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.985,
+            "invade_wt": 0.2416,
+            "disc": 0.7434,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9838,
+            "invade_wt": 0.3543,
+            "disc": 0.6295,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9823,
+            "invade_wt": 0.3538,
+            "disc": 0.6286,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9806,
+            "invade_wt": 0.2446,
+            "disc": 0.736,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9777,
+            "invade_wt": 0.1819,
+            "disc": 0.7959,
+            "clean": true,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9721,
+            "invade_wt": 0.1041,
+            "disc": 0.868,
+            "clean": true,
+            "sensor_idx": 20,
+            "in_stem": true
+          }
+        }
+      },
+      "3": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9865,
+            "invade_wt": 0.3155,
+            "disc": 0.671,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9773,
+            "invade_wt": 0.2902,
+            "disc": 0.6872,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9929,
+            "invade_wt": 0.2204,
+            "disc": 0.7725,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9979,
+            "invade_wt": 0.2759,
+            "disc": 0.722,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9978,
+            "invade_wt": 0.2514,
+            "disc": 0.7464,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9897,
+            "invade_wt": 0.2183,
+            "disc": 0.7714,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9107,
+            "invade_wt": 0.1636,
+            "disc": 0.7471,
+            "clean": true,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.8271,
+            "invade_wt": 0.0925,
+            "disc": 0.7346,
+            "clean": true,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.734,
+            "invade_wt": 0.0,
+            "disc": 0.734,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          }
+        }
+      },
+      "4": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9765,
+            "invade_wt": 0.272,
+            "disc": 0.7045,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9902,
+            "invade_wt": 0.2057,
+            "disc": 0.7845,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.2561,
+            "disc": 0.7425,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.232,
+            "disc": 0.7667,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9884,
+            "invade_wt": 0.2001,
+            "disc": 0.7883,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9683,
+            "invade_wt": 0.1487,
+            "disc": 0.8195,
+            "clean": true,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9831,
+            "invade_wt": 0.0832,
+            "disc": 0.8999,
+            "clean": true,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9186,
+            "invade_wt": 0.0,
+            "disc": 0.9186,
+            "clean": true,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9981,
+            "invade_wt": 0.0012,
+            "disc": 0.997,
+            "clean": true,
+            "sensor_idx": 18,
+            "in_stem": true
+          }
+        }
+      },
+      "5": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9693,
+            "invade_wt": 0.1928,
+            "disc": 0.7765,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9899,
+            "invade_wt": 0.239,
+            "disc": 0.7509,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9898,
+            "invade_wt": 0.2154,
+            "disc": 0.7744,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9631,
+            "invade_wt": 0.1847,
+            "disc": 0.7784,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9292,
+            "invade_wt": 0.1363,
+            "disc": 0.7929,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9552,
+            "invade_wt": 0.0757,
+            "disc": 0.8795,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.8278,
+            "invade_wt": 0.0,
+            "disc": 0.8278,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9847,
+            "invade_wt": 0.0006,
+            "disc": 0.9841,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.8453,
+            "invade_wt": 0.0014,
+            "disc": 0.8438,
+            "clean": true,
+            "sensor_idx": 17,
+            "in_stem": true
+          }
+        }
+      },
+      "6": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.2241,
+            "disc": 0.7741,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.2011,
+            "disc": 0.7973,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9872,
+            "invade_wt": 0.1715,
+            "disc": 0.8157,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9555,
+            "invade_wt": 0.1258,
+            "disc": 0.8296,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9914,
+            "invade_wt": 0.0694,
+            "disc": 0.922,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9227,
+            "invade_wt": 0.0,
+            "disc": 0.9227,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.0014,
+            "disc": 0.997,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.944,
+            "invade_wt": 0.0036,
+            "disc": 0.9404,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.1753,
+            "disc": 0.8236,
+            "clean": true,
+            "sensor_idx": 16,
+            "in_stem": true
+          }
+        }
+      },
+      "7": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.1886,
+            "disc": 0.8099,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9969,
+            "invade_wt": 0.1601,
+            "disc": 0.8367,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9756,
+            "invade_wt": 0.1169,
+            "disc": 0.8588,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.0643,
+            "disc": 0.9347,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9957,
+            "invade_wt": 0.0001,
+            "disc": 0.9956,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.0074,
+            "disc": 0.9919,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9913,
+            "invade_wt": 0.0236,
+            "disc": 0.9677,
+            "clean": true,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.4792,
+            "disc": 0.5202,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9996,
+            "invade_wt": 0.9801,
+            "disc": 0.0195,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          }
+        }
+      },
+      "8": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9878,
+            "invade_wt": 0.1976,
+            "disc": 0.7902,
+            "clean": true,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.987,
+            "invade_wt": 0.1106,
+            "disc": 0.8763,
+            "clean": true,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9862,
+            "invade_wt": 0.254,
+            "disc": 0.7322,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.985,
+            "invade_wt": 0.0017,
+            "disc": 0.9833,
+            "clean": true,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9839,
+            "invade_wt": 0.8437,
+            "disc": 0.1401,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9824,
+            "invade_wt": 0.921,
+            "disc": 0.0614,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9807,
+            "invade_wt": 0.9593,
+            "disc": 0.0213,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9787,
+            "invade_wt": 0.9686,
+            "disc": 0.0101,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.976,
+            "invade_wt": 0.9755,
+            "disc": 0.0005,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": false
+          }
+        }
+      },
+      "9": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9763,
+            "invade_wt": 0.1021,
+            "disc": 0.8742,
+            "clean": true,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9787,
+            "invade_wt": 0.059,
+            "disc": 0.9197,
+            "clean": true,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9768,
+            "invade_wt": 0.0007,
+            "disc": 0.9761,
+            "clean": true,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9754,
+            "invade_wt": 0.0856,
+            "disc": 0.8899,
+            "clean": true,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9728,
+            "invade_wt": 0.2218,
+            "disc": 0.7509,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.971,
+            "invade_wt": 0.8268,
+            "disc": 0.1442,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9682,
+            "invade_wt": 0.9568,
+            "disc": 0.0114,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9647,
+            "invade_wt": 0.9506,
+            "disc": 0.0142,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9604,
+            "invade_wt": 0.9603,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": false
+          }
+        }
+      },
+      "10": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.0529,
+            "disc": 0.9459,
+            "clean": true,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.0013,
+            "disc": 0.9977,
+            "clean": true,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.0314,
+            "disc": 0.9669,
+            "clean": true,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9977,
+            "invade_wt": 0.156,
+            "disc": 0.8418,
+            "clean": true,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9987,
+            "invade_wt": 0.8522,
+            "disc": 0.1465,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9895,
+            "disc": 0.0091,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.9974,
+            "disc": 0.0013,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.9982,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9945,
+            "invade_wt": 0.9945,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          }
+        }
+      },
+      "11": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9922,
+            "invade_wt": 0.0007,
+            "disc": 0.9915,
+            "clean": true,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9914,
+            "invade_wt": 0.0088,
+            "disc": 0.9826,
+            "clean": true,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9851,
+            "invade_wt": 0.0299,
+            "disc": 0.9552,
+            "clean": true,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9904,
+            "invade_wt": 0.5044,
+            "disc": 0.4861,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.989,
+            "invade_wt": 0.9719,
+            "disc": 0.0171,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9884,
+            "invade_wt": 0.9693,
+            "disc": 0.0191,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9869,
+            "invade_wt": 0.9868,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9856,
+            "invade_wt": 0.9856,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9817,
+            "invade_wt": 0.9817,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          }
+        }
+      },
+      "12": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9914,
+            "invade_wt": 0.0241,
+            "disc": 0.9672,
+            "clean": true,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9887,
+            "invade_wt": 0.0788,
+            "disc": 0.9098,
+            "clean": true,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9902,
+            "invade_wt": 0.8194,
+            "disc": 0.1707,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9896,
+            "invade_wt": 0.9809,
+            "disc": 0.0087,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9887,
+            "invade_wt": 0.986,
+            "disc": 0.0028,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9877,
+            "invade_wt": 0.9877,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9866,
+            "invade_wt": 0.9866,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9851,
+            "invade_wt": 0.9851,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9832,
+            "invade_wt": 0.9832,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          }
+        }
+      },
+      "13": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.2605,
+            "disc": 0.7383,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.899,
+            "disc": 0.1002,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9924,
+            "disc": 0.0069,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9984,
+            "disc": 0.0009,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9991,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.999,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          }
+        }
+      },
+      "14": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.708,
+            "disc": 0.2914,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9996,
+            "invade_wt": 0.9929,
+            "disc": 0.0066,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9995,
+            "invade_wt": 0.9988,
+            "disc": 0.0007,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9995,
+            "invade_wt": 0.9995,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.999,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9991,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          }
+        }
+      },
+      "15": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9878,
+            "invade_wt": 0.9822,
+            "disc": 0.0056,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.987,
+            "invade_wt": 0.987,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9861,
+            "invade_wt": 0.9861,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.985,
+            "invade_wt": 0.985,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9838,
+            "invade_wt": 0.9838,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9823,
+            "invade_wt": 0.9823,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9806,
+            "invade_wt": 0.9806,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9784,
+            "invade_wt": 0.9784,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9758,
+            "invade_wt": 0.9758,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          }
+        }
+      },
+      "16": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9995,
+            "invade_wt": 0.9994,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          }
+        }
+      },
+      "17": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9877,
+            "invade_wt": 0.9877,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9869,
+            "invade_wt": 0.9869,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.986,
+            "invade_wt": 0.986,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9849,
+            "invade_wt": 0.9849,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9837,
+            "invade_wt": 0.9837,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9822,
+            "invade_wt": 0.9822,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9805,
+            "invade_wt": 0.9805,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9784,
+            "invade_wt": 0.9784,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9758,
+            "invade_wt": 0.9758,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          }
+        }
+      },
+      "18": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.98,
+            "invade_wt": 0.98,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9786,
+            "invade_wt": 0.9786,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9771,
+            "invade_wt": 0.9771,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9754,
+            "invade_wt": 0.9754,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9733,
+            "invade_wt": 0.9733,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9709,
+            "invade_wt": 0.9709,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9681,
+            "invade_wt": 0.9681,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9646,
+            "invade_wt": 0.9646,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9602,
+            "invade_wt": 0.9602,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          }
+        }
+      },
+      "19": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9984,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.9982,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9981,
+            "invade_wt": 0.9981,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.998,
+            "invade_wt": 0.998,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9978,
+            "invade_wt": 0.9978,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9977,
+            "invade_wt": 0.9977,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9976,
+            "invade_wt": 0.9976,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9974,
+            "invade_wt": 0.9974,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9971,
+            "invade_wt": 0.9971,
+            "disc": -0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          }
+        }
+      },
+      "20": {
+        "duplex_ddg": 3.6,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9925,
+            "invade_wt": 0.9904,
+            "disc": 0.002,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.992,
+            "invade_wt": 0.992,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9914,
+            "invade_wt": 0.9914,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9908,
+            "invade_wt": 0.9908,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9901,
+            "invade_wt": 0.9901,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9894,
+            "invade_wt": 0.9894,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9883,
+            "invade_wt": 0.9883,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9871,
+            "invade_wt": 0.9871,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9855,
+            "invade_wt": 0.9855,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          }
+        }
+      }
+    },
+    "IDH1_R132H": {
+      "2": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9902,
+            "invade_wt": 0.8214,
+            "disc": 0.1688,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9899,
+            "invade_wt": 0.8492,
+            "disc": 0.1407,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9893,
+            "invade_wt": 0.8417,
+            "disc": 0.1476,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9894,
+            "invade_wt": 0.9557,
+            "disc": 0.0337,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9887,
+            "invade_wt": 0.9612,
+            "disc": 0.0274,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9878,
+            "invade_wt": 0.9623,
+            "disc": 0.0255,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9867,
+            "invade_wt": 0.9568,
+            "disc": 0.0299,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9854,
+            "invade_wt": 0.9552,
+            "disc": 0.0301,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9835,
+            "invade_wt": 0.9504,
+            "disc": 0.0331,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          }
+        }
+      },
+      "3": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.8724,
+            "disc": 0.1261,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.8672,
+            "disc": 0.1312,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9735,
+            "disc": 0.0256,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9793,
+            "disc": 0.0198,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9815,
+            "disc": 0.0177,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9786,
+            "disc": 0.0206,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9789,
+            "disc": 0.0204,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9773,
+            "disc": 0.0219,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9738,
+            "disc": 0.0253,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          }
+        }
+      },
+      "4": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.6589,
+            "disc": 0.3401,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9499,
+            "disc": 0.0493,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9727,
+            "disc": 0.0266,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9813,
+            "disc": 0.0181,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9737,
+            "disc": 0.0257,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9995,
+            "invade_wt": 0.9765,
+            "disc": 0.023,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9774,
+            "disc": 0.022,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9757,
+            "disc": 0.0237,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.8999,
+            "disc": 0.0993,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          }
+        }
+      },
+      "5": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9924,
+            "invade_wt": 0.9135,
+            "disc": 0.0789,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9921,
+            "invade_wt": 0.9545,
+            "disc": 0.0376,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9917,
+            "invade_wt": 0.9711,
+            "disc": 0.0206,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9911,
+            "invade_wt": 0.9592,
+            "disc": 0.0319,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9905,
+            "invade_wt": 0.9655,
+            "disc": 0.025,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9897,
+            "invade_wt": 0.9678,
+            "disc": 0.0219,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9886,
+            "invade_wt": 0.9653,
+            "disc": 0.0233,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9872,
+            "invade_wt": 0.8664,
+            "disc": 0.1208,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9856,
+            "invade_wt": 0.8193,
+            "disc": 0.1663,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          }
+        }
+      },
+      "6": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9912,
+            "invade_wt": 0.9579,
+            "disc": 0.0333,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9908,
+            "invade_wt": 0.9727,
+            "disc": 0.0181,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9902,
+            "invade_wt": 0.9655,
+            "disc": 0.0247,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9895,
+            "invade_wt": 0.9689,
+            "disc": 0.0207,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9887,
+            "invade_wt": 0.9697,
+            "disc": 0.019,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9877,
+            "invade_wt": 0.9675,
+            "disc": 0.0202,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9864,
+            "invade_wt": 0.9255,
+            "disc": 0.0609,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.985,
+            "invade_wt": 0.9055,
+            "disc": 0.0795,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9832,
+            "invade_wt": 0.9341,
+            "disc": 0.0491,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          }
+        }
+      },
+      "7": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9888,
+            "invade_wt": 0.9677,
+            "disc": 0.0212,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9882,
+            "invade_wt": 0.9574,
+            "disc": 0.0308,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9875,
+            "invade_wt": 0.9645,
+            "disc": 0.023,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9865,
+            "invade_wt": 0.9671,
+            "disc": 0.0194,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9854,
+            "invade_wt": 0.9652,
+            "disc": 0.0202,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9838,
+            "invade_wt": 0.827,
+            "disc": 0.1568,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9821,
+            "invade_wt": 0.7743,
+            "disc": 0.2078,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9802,
+            "invade_wt": 0.7823,
+            "disc": 0.1979,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9785,
+            "invade_wt": 0.9622,
+            "disc": 0.0162,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          }
+        }
+      },
+      "8": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9987,
+            "invade_wt": 0.9441,
+            "disc": 0.0546,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9987,
+            "invade_wt": 0.9627,
+            "disc": 0.036,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9696,
+            "disc": 0.029,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.9729,
+            "disc": 0.0257,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9983,
+            "invade_wt": 0.8075,
+            "disc": 0.1908,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.7646,
+            "disc": 0.2336,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.8778,
+            "disc": 0.1205,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9983,
+            "invade_wt": 0.9853,
+            "disc": 0.013,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9981,
+            "invade_wt": 0.9851,
+            "disc": 0.013,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": false
+          }
+        }
+      },
+      "9": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9915,
+            "invade_wt": 0.9126,
+            "disc": 0.079,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.991,
+            "invade_wt": 0.9318,
+            "disc": 0.0592,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9903,
+            "invade_wt": 0.9446,
+            "disc": 0.0457,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9894,
+            "invade_wt": 0.6451,
+            "disc": 0.3442,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9885,
+            "invade_wt": 0.5901,
+            "disc": 0.3984,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9878,
+            "invade_wt": 0.7699,
+            "disc": 0.2178,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9869,
+            "invade_wt": 0.9735,
+            "disc": 0.0134,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9853,
+            "invade_wt": 0.9564,
+            "disc": 0.029,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9837,
+            "invade_wt": 0.9836,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": false
+          }
+        }
+      },
+      "10": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9888,
+            "invade_wt": 0.9169,
+            "disc": 0.0719,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9881,
+            "invade_wt": 0.9327,
+            "disc": 0.0554,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9868,
+            "invade_wt": 0.546,
+            "disc": 0.4408,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9857,
+            "invade_wt": 0.4779,
+            "disc": 0.5078,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.985,
+            "invade_wt": 0.6877,
+            "disc": 0.2973,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9841,
+            "invade_wt": 0.9701,
+            "disc": 0.0141,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9824,
+            "invade_wt": 0.9387,
+            "disc": 0.0437,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9807,
+            "invade_wt": 0.9807,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9783,
+            "invade_wt": 0.9783,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          }
+        }
+      },
+      "11": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9966,
+            "invade_wt": 0.644,
+            "disc": 0.3526,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9983,
+            "invade_wt": 0.644,
+            "disc": 0.3543,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.5954,
+            "disc": 0.4028,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.7761,
+            "disc": 0.2223,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9868,
+            "disc": 0.0118,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.968,
+            "disc": 0.0303,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9984,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.9982,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.998,
+            "invade_wt": 0.9979,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          }
+        }
+      },
+      "12": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9912,
+            "invade_wt": 0.6596,
+            "disc": 0.3317,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9906,
+            "invade_wt": 0.6106,
+            "disc": 0.3801,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9903,
+            "invade_wt": 0.7983,
+            "disc": 0.192,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9898,
+            "invade_wt": 0.9792,
+            "disc": 0.0106,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9889,
+            "invade_wt": 0.9638,
+            "disc": 0.025,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.988,
+            "invade_wt": 0.988,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9868,
+            "invade_wt": 0.9868,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9853,
+            "invade_wt": 0.9853,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9835,
+            "invade_wt": 0.9835,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          }
+        }
+      },
+      "13": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9881,
+            "invade_wt": 0.458,
+            "disc": 0.5301,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9879,
+            "invade_wt": 0.687,
+            "disc": 0.3009,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9874,
+            "invade_wt": 0.9752,
+            "disc": 0.0122,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9863,
+            "invade_wt": 0.9404,
+            "disc": 0.0459,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9854,
+            "invade_wt": 0.9854,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9841,
+            "invade_wt": 0.9841,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9825,
+            "invade_wt": 0.9825,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9805,
+            "invade_wt": 0.9805,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9782,
+            "invade_wt": 0.9782,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          }
+        }
+      },
+      "14": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9905,
+            "invade_wt": 0.7704,
+            "disc": 0.2201,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9901,
+            "invade_wt": 0.9801,
+            "disc": 0.01,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9893,
+            "invade_wt": 0.959,
+            "disc": 0.0303,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9886,
+            "invade_wt": 0.9886,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9877,
+            "invade_wt": 0.9877,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9866,
+            "invade_wt": 0.9866,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9852,
+            "invade_wt": 0.9852,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9837,
+            "invade_wt": 0.9837,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9818,
+            "invade_wt": 0.9818,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          }
+        }
+      },
+      "15": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9892,
+            "disc": 0.0094,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9707,
+            "disc": 0.0277,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.9984,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9983,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9982,
+            "invade_wt": 0.9982,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.998,
+            "invade_wt": 0.998,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9979,
+            "invade_wt": 0.9979,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9977,
+            "invade_wt": 0.9977,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9976,
+            "invade_wt": 0.9976,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          }
+        }
+      },
+      "16": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9989,
+            "invade_wt": 0.965,
+            "disc": 0.0339,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.999,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9989,
+            "invade_wt": 0.9987,
+            "disc": 0.0002,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.9975,
+            "disc": 0.0013,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9987,
+            "invade_wt": 0.9986,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9986,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9986,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.9985,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9984,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          }
+        }
+      },
+      "17": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9926,
+            "invade_wt": 0.974,
+            "disc": 0.0185,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9917,
+            "invade_wt": 0.8778,
+            "disc": 0.1139,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9884,
+            "invade_wt": 0.5166,
+            "disc": 0.4718,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9909,
+            "invade_wt": 0.9747,
+            "disc": 0.0162,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9903,
+            "invade_wt": 0.9903,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9895,
+            "invade_wt": 0.9895,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9885,
+            "invade_wt": 0.9885,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9873,
+            "invade_wt": 0.9873,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9858,
+            "invade_wt": 0.9858,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          }
+        }
+      },
+      "18": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9844,
+            "invade_wt": 0.8397,
+            "disc": 0.1447,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9794,
+            "invade_wt": 0.4559,
+            "disc": 0.5235,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9829,
+            "invade_wt": 0.9626,
+            "disc": 0.0203,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9817,
+            "invade_wt": 0.9817,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9803,
+            "invade_wt": 0.9803,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9786,
+            "invade_wt": 0.9786,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9765,
+            "invade_wt": 0.9765,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9739,
+            "invade_wt": 0.9739,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9708,
+            "invade_wt": 0.9708,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          }
+        }
+      },
+      "19": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9588,
+            "invade_wt": 0.164,
+            "disc": 0.7947,
+            "clean": true,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9796,
+            "invade_wt": 0.8317,
+            "disc": 0.1479,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9793,
+            "invade_wt": 0.9786,
+            "disc": 0.0007,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9778,
+            "invade_wt": 0.9776,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.976,
+            "invade_wt": 0.976,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9739,
+            "invade_wt": 0.9739,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9714,
+            "invade_wt": 0.9714,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9683,
+            "invade_wt": 0.9683,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9643,
+            "invade_wt": 0.9643,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          }
+        }
+      },
+      "20": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.6,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9802,
+            "invade_wt": 0.9564,
+            "disc": 0.0237,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9793,
+            "invade_wt": 0.9793,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9779,
+            "invade_wt": 0.9779,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9763,
+            "invade_wt": 0.9763,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9743,
+            "invade_wt": 0.9743,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9721,
+            "invade_wt": 0.9721,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9693,
+            "invade_wt": 0.9693,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.966,
+            "invade_wt": 0.966,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9618,
+            "invade_wt": 0.9618,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          }
+        }
+      }
+    },
+    "TP53_R273H": {
+      "2": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9867,
+            "disc": 0.0127,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9831,
+            "disc": 0.0162,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9831,
+            "disc": 0.0161,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9786,
+            "disc": 0.0206,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9983,
+            "invade_wt": 0.8851,
+            "disc": 0.1133,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.9755,
+            "disc": 0.0235,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.9737,
+            "disc": 0.0254,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.9753,
+            "disc": 0.0237,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9989,
+            "invade_wt": 0.9715,
+            "disc": 0.0274,
+            "clean": false,
+            "sensor_idx": 20,
+            "in_stem": true
+          }
+        }
+      },
+      "3": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9874,
+            "invade_wt": 0.958,
+            "disc": 0.0294,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9867,
+            "invade_wt": 0.9728,
+            "disc": 0.0139,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9858,
+            "invade_wt": 0.9685,
+            "disc": 0.0173,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9847,
+            "invade_wt": 0.9671,
+            "disc": 0.0176,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9834,
+            "invade_wt": 0.9631,
+            "disc": 0.0203,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.982,
+            "invade_wt": 0.9624,
+            "disc": 0.0196,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9801,
+            "invade_wt": 0.9534,
+            "disc": 0.0267,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9777,
+            "invade_wt": 0.9378,
+            "disc": 0.0399,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9753,
+            "invade_wt": 0.9379,
+            "disc": 0.0374,
+            "clean": false,
+            "sensor_idx": 19,
+            "in_stem": true
+          }
+        }
+      },
+      "4": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9868,
+            "disc": 0.0124,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9832,
+            "disc": 0.016,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9846,
+            "disc": 0.0146,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9989,
+            "invade_wt": 0.98,
+            "disc": 0.0188,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.9817,
+            "disc": 0.0173,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.9691,
+            "disc": 0.0299,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.9587,
+            "disc": 0.0402,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9415,
+            "disc": 0.057,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.998,
+            "invade_wt": 0.8715,
+            "disc": 0.1265,
+            "clean": false,
+            "sensor_idx": 18,
+            "in_stem": true
+          }
+        }
+      },
+      "5": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.8565,
+            "disc": 0.1427,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9855,
+            "disc": 0.0138,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9799,
+            "disc": 0.0194,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9836,
+            "disc": 0.0157,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9454,
+            "disc": 0.0538,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.96,
+            "disc": 0.0391,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.941,
+            "disc": 0.0581,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9975,
+            "invade_wt": 0.8816,
+            "disc": 0.1159,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.8617,
+            "disc": 0.1377,
+            "clean": false,
+            "sensor_idx": 17,
+            "in_stem": true
+          }
+        }
+      },
+      "6": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9926,
+            "invade_wt": 0.9794,
+            "disc": 0.0132,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9922,
+            "invade_wt": 0.9745,
+            "disc": 0.0177,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9916,
+            "invade_wt": 0.977,
+            "disc": 0.0146,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.991,
+            "invade_wt": 0.9422,
+            "disc": 0.0488,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9902,
+            "invade_wt": 0.9546,
+            "disc": 0.0356,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9893,
+            "invade_wt": 0.9362,
+            "disc": 0.0531,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.987,
+            "invade_wt": 0.8812,
+            "disc": 0.1058,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9874,
+            "invade_wt": 0.8621,
+            "disc": 0.1253,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9857,
+            "invade_wt": 0.7749,
+            "disc": 0.2108,
+            "clean": false,
+            "sensor_idx": 16,
+            "in_stem": true
+          }
+        }
+      },
+      "7": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9825,
+            "disc": 0.0168,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9855,
+            "disc": 0.0138,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9508,
+            "disc": 0.0484,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9636,
+            "disc": 0.0356,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9449,
+            "disc": 0.0542,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9976,
+            "invade_wt": 0.887,
+            "disc": 0.1105,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.8704,
+            "disc": 0.129,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.7819,
+            "disc": 0.2172,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.9995,
+            "invade_wt": 0.9861,
+            "disc": 0.0134,
+            "clean": false,
+            "sensor_idx": 15,
+            "in_stem": true
+          }
+        }
+      },
+      "8": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9875,
+            "invade_wt": 0.975,
+            "disc": 0.0126,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9867,
+            "invade_wt": 0.9592,
+            "disc": 0.0275,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9858,
+            "invade_wt": 0.9675,
+            "disc": 0.0183,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9848,
+            "invade_wt": 0.9613,
+            "disc": 0.0235,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9834,
+            "invade_wt": 0.947,
+            "disc": 0.0364,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9823,
+            "invade_wt": 0.9314,
+            "disc": 0.051,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9805,
+            "invade_wt": 0.8595,
+            "disc": 0.121,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9786,
+            "invade_wt": 0.9668,
+            "disc": 0.0118,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": true
+          },
+          "15": {
+            "invade_mut": 0.976,
+            "invade_wt": 0.97,
+            "disc": 0.006,
+            "clean": false,
+            "sensor_idx": 14,
+            "in_stem": false
+          }
+        }
+      },
+      "9": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9796,
+            "invade_wt": 0.8806,
+            "disc": 0.099,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9782,
+            "invade_wt": 0.92,
+            "disc": 0.0582,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9766,
+            "invade_wt": 0.8864,
+            "disc": 0.0903,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9717,
+            "invade_wt": 0.7977,
+            "disc": 0.174,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9731,
+            "invade_wt": 0.7851,
+            "disc": 0.188,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9704,
+            "invade_wt": 0.6523,
+            "disc": 0.3181,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9682,
+            "invade_wt": 0.9563,
+            "disc": 0.0119,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": true
+          },
+          "14": {
+            "invade_mut": 0.9647,
+            "invade_wt": 0.9506,
+            "disc": 0.014,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9603,
+            "invade_wt": 0.9603,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 13,
+            "in_stem": false
+          }
+        }
+      },
+      "10": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9762,
+            "invade_wt": 0.9137,
+            "disc": 0.0625,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9746,
+            "invade_wt": 0.8732,
+            "disc": 0.1014,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9688,
+            "invade_wt": 0.7728,
+            "disc": 0.196,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.971,
+            "invade_wt": 0.7363,
+            "disc": 0.2347,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9683,
+            "invade_wt": 0.598,
+            "disc": 0.3703,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9663,
+            "invade_wt": 0.955,
+            "disc": 0.0113,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": true
+          },
+          "13": {
+            "invade_mut": 0.9629,
+            "invade_wt": 0.9471,
+            "disc": 0.0157,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9588,
+            "invade_wt": 0.9588,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9536,
+            "invade_wt": 0.9529,
+            "disc": 0.0007,
+            "clean": false,
+            "sensor_idx": 12,
+            "in_stem": false
+          }
+        }
+      },
+      "11": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9976,
+            "invade_wt": 0.898,
+            "disc": 0.0996,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9933,
+            "invade_wt": 0.7855,
+            "disc": 0.2078,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9976,
+            "invade_wt": 0.7579,
+            "disc": 0.2397,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.997,
+            "invade_wt": 0.6288,
+            "disc": 0.3682,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9977,
+            "invade_wt": 0.9871,
+            "disc": 0.0106,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": true
+          },
+          "12": {
+            "invade_mut": 0.9975,
+            "invade_wt": 0.9839,
+            "disc": 0.0136,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9973,
+            "invade_wt": 0.9973,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.997,
+            "invade_wt": 0.9969,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9967,
+            "invade_wt": 0.9967,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 11,
+            "in_stem": false
+          }
+        }
+      },
+      "12": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.995,
+            "invade_wt": 0.7984,
+            "disc": 0.1966,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.7786,
+            "disc": 0.2204,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.6498,
+            "disc": 0.3488,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9896,
+            "disc": 0.0097,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": true
+          },
+          "11": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9857,
+            "disc": 0.0136,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9988,
+            "disc": 0.0004,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.999,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 10,
+            "in_stem": false
+          }
+        }
+      },
+      "13": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.992,
+            "invade_wt": 0.6499,
+            "disc": 0.3421,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9908,
+            "invade_wt": 0.49,
+            "disc": 0.5008,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9917,
+            "invade_wt": 0.9806,
+            "disc": 0.0111,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": true
+          },
+          "10": {
+            "invade_mut": 0.9909,
+            "invade_wt": 0.9649,
+            "disc": 0.0261,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9903,
+            "invade_wt": 0.9902,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9894,
+            "invade_wt": 0.9882,
+            "disc": 0.0011,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9884,
+            "invade_wt": 0.9884,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9871,
+            "invade_wt": 0.9871,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9856,
+            "invade_wt": 0.9856,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 9,
+            "in_stem": false
+          }
+        }
+      },
+      "14": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9978,
+            "invade_wt": 0.5638,
+            "disc": 0.434,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9988,
+            "invade_wt": 0.9892,
+            "disc": 0.0095,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": true
+          },
+          "9": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9808,
+            "disc": 0.0178,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9986,
+            "invade_wt": 0.9986,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9985,
+            "invade_wt": 0.9981,
+            "disc": 0.0004,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9984,
+            "invade_wt": 0.9984,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9983,
+            "invade_wt": 0.9983,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9981,
+            "invade_wt": 0.9981,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9977,
+            "invade_wt": 0.9977,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 8,
+            "in_stem": false
+          }
+        }
+      },
+      "15": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9925,
+            "invade_wt": 0.9816,
+            "disc": 0.0109,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": true
+          },
+          "8": {
+            "invade_mut": 0.9919,
+            "invade_wt": 0.9617,
+            "disc": 0.0303,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9915,
+            "invade_wt": 0.9915,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9909,
+            "invade_wt": 0.99,
+            "disc": 0.0009,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9902,
+            "invade_wt": 0.9902,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9893,
+            "invade_wt": 0.9893,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9882,
+            "invade_wt": 0.9882,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.987,
+            "invade_wt": 0.987,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9853,
+            "invade_wt": 0.9853,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 7,
+            "in_stem": false
+          }
+        }
+      },
+      "16": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9849,
+            "invade_wt": 0.9565,
+            "disc": 0.0284,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9841,
+            "invade_wt": 0.984,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9829,
+            "invade_wt": 0.9823,
+            "disc": 0.0006,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9816,
+            "invade_wt": 0.9816,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9801,
+            "invade_wt": 0.9801,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9783,
+            "invade_wt": 0.9783,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9762,
+            "invade_wt": 0.9762,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9736,
+            "invade_wt": 0.9736,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9704,
+            "invade_wt": 0.9704,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 6,
+            "in_stem": false
+          }
+        }
+      },
+      "17": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9992,
+            "disc": 0.0001,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9978,
+            "disc": 0.0014,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9991,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9991,
+            "invade_wt": 0.9991,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.999,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.999,
+            "invade_wt": 0.999,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 5,
+            "in_stem": false
+          }
+        }
+      },
+      "18": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.996,
+            "disc": 0.0033,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9993,
+            "invade_wt": 0.9993,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9992,
+            "invade_wt": 0.9992,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9994,
+            "invade_wt": 0.9994,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9995,
+            "invade_wt": 0.9995,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 4,
+            "in_stem": false
+          }
+        }
+      },
+      "19": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9971,
+            "invade_wt": 0.9971,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9969,
+            "invade_wt": 0.9969,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.9967,
+            "invade_wt": 0.9967,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9964,
+            "invade_wt": 0.9964,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9962,
+            "invade_wt": 0.9962,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9959,
+            "invade_wt": 0.9959,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9958,
+            "invade_wt": 0.9958,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9955,
+            "invade_wt": 0.9955,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9949,
+            "invade_wt": 0.9949,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 3,
+            "in_stem": false
+          }
+        }
+      },
+      "20": {
+        "duplex_ddg": 3.4,
+        "dg_penalty": 0.4,
+        "by_toehold": {
+          "7": {
+            "invade_mut": 0.9921,
+            "invade_wt": 0.9917,
+            "disc": 0.0003,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "8": {
+            "invade_mut": 0.9915,
+            "invade_wt": 0.9915,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "9": {
+            "invade_mut": 0.991,
+            "invade_wt": 0.991,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "10": {
+            "invade_mut": 0.9903,
+            "invade_wt": 0.9903,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "11": {
+            "invade_mut": 0.9895,
+            "invade_wt": 0.9895,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "12": {
+            "invade_mut": 0.9888,
+            "invade_wt": 0.9888,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "13": {
+            "invade_mut": 0.9879,
+            "invade_wt": 0.9879,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "14": {
+            "invade_mut": 0.9865,
+            "invade_wt": 0.9865,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          },
+          "15": {
+            "invade_mut": 0.9848,
+            "invade_wt": 0.9848,
+            "disc": 0.0,
+            "clean": false,
+            "sensor_idx": 2,
+            "in_stem": false
+          }
+        }
+      }
+    }
+  },
+  "best_clean": {
+    "KRAS_G12D": {
+      "mut_index_in_window": 10,
+      "toehold": 8,
+      "sensor_idx": 12,
+      "in_stem": true,
+      "invade_mut": 0.999,
+      "invade_wt": 0.0013,
+      "disc": 0.9977,
+      "duplex_ddg": 3.6,
+      "dg_penalty": 0.4,
+      "sensor": "UUGCCUACGCCGUCAGCUCCAAC",
+      "wt_window": "GUUGGAGCUGGUGGCGUAGGCAA",
+      "mut_window": "GUUGGAGCUGAUGGCGUAGGCAA"
+    },
+    "IDH1_R132H": {
+      "mut_index_in_window": 19,
+      "toehold": 7,
+      "sensor_idx": 3,
+      "in_stem": false,
+      "invade_mut": 0.9588,
+      "invade_wt": 0.164,
+      "disc": 0.7947,
+      "duplex_ddg": 3.4,
+      "dg_penalty": 0.6,
+      "sensor": "UGGUGACCUAUGAUGAUAGGUUU",
+      "wt_window": "AAACCUAUCAUCAUAGGUCGUCA",
+      "mut_window": "AAACCUAUCAUCAUAGGUCAUCA"
+    },
+    "TP53_R273H": null
+  },
+  "n_clean_drivers": 2,
+  "n_rescued": 3,
+  "HEADLINE": "R53 left 2 of 3 rescued drivers leaking to wild type and named the reason: no per-driver optimisation. R53's own sweep held the clue -- discrimination was high at short toeholds and gone by toehold 13, which for R27b's CENTRED windows means it is high exactly when the interrogated base sits in the STEM rather than the toehold. That is the opposite of the naive expectation, and it is the right way round: a mismatch in the toehold barely dents nucleation, and branch migration then runs through a matched stem, so the selective step is the strand displacement itself. R27b centred its windows for no stated reason, so this rung scanned the parameter nobody had varied -- WHERE the mutation sits in the sensor -- crossed with toehold length. RESULT: 2/3 drivers now have a CLEAN switch (invade MUT >= 0.8, WT <= 0.2), up from 1/3 in R53 -- and purely by moving the window, with no change to the molecule. KRAS G12D reaches 1.00/0.00 at mutation index 10 with a toehold of 8, and IDH1 R132H crosses into clean at 0.96/0.16. TP53 R273H has NO clean configuration anywhere in the scan. THE PRE-REGISTERED PREDICTION IS REFUTED, and the aggregate count hides why: of 46 clean configurations 45 have the interrogated base in the stem, but 45 of them belong to a SINGLE driver (KRAS G12D), so they are grid cells of one solution rather than independent observations -- pseudo-replication. Counted per driver the evidence is one driver supporting the rule and one contradicting it: IDH1 R132H's ONLY clean configuration puts the interrogated base in the TOEHOLD, four nucleotides inside it. Stem placement is therefore a useful heuristic for finding clean switches, NOT an established requirement, and the real transferable finding is simpler: WHERE the window is cut matters as much as what the sensor is made of, and R27b's centring was an unexamined default that was costing us clean designs.",
+  "CEILING": [
+    "Inherits every ceiling of R53 unchanged, most importantly that this is EQUILIBRIUM thermodynamics while toehold switches are KINETIC devices, and that the trigger is a 23-nt window free in solution rather than a full-length cellular mRNA whose own structure can occlude the site.",
+    "Moving the window is not free in ways this model cannot see: an off-centre window shifts which flanking sequence is used, and in a real transcript some offsets will be occluded by mRNA structure or bound protein. The scan says a good placement EXISTS, not that it is accessible in vivo.",
+    "The clean-switch bars (invade MUT >= 0.80, WT <= 0.20) are stated up front but are modelling thresholds on a thermodynamic proxy, not measured ON/OFF ratios in cells.",
+    "Only window OFFSET and toehold length were scanned, with window length fixed at R27b's 23 nt and the loop and tail fixed. A full design pipeline would also vary those, so these results remain a lower bound on what optimisation can achieve.",
+    "The prediction was formed after seeing R53's toehold sweep, so it is a post-hoc hypothesis tested on a new scan -- stronger than fitting, weaker than a pre-registered test on independent data. It was REFUTED, and must be checked on the non-wobble drivers before the stem heuristic is treated as general.",
+    "n = 3 drivers. Clean-configuration COUNTS must not be read as sample size: 45 of the 46 belong to KRAS G12D alone, so they describe the size of one driver's solution basin, not the weight of evidence for a rule."
+  ]
+}

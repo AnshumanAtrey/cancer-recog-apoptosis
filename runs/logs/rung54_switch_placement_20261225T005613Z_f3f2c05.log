@@ -1,0 +1,113 @@
+# cancer-recog-apoptosis — run log
+# step          : rung54_switch_placement
+# utc           : 20261225T005613Z
+# commit_short  : f3f2c05  (+uncommitted changes)
+# commit_full   : f3f2c053375d93e2f641b0e89207fbd99ef31927
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -X utf8 -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\90_switch_placement_opt.py
+========================================================================================
+RUNG-54 — make the leaky switches clean by MOVING the mutation, not changing it
+========================================================================================
+  clean switch := invade(MUT) >= 0.8 AND invade(WT) <= 0.2
+  PRE-REGISTERED: clean requires the interrogated base in the STEM (index >= toehold),
+                  and discrimination should improve with depth past that boundary.
+
+[KRAS_G12D] discrimination = invade(MUT) - invade(WT); '*' = CLEAN switch
+    mut idx       7      8      9     10     11     12     13     14     15   (toehold nt)
+          2   0.657  0.580  0.644  0.743  0.630  0.629  0.736* 0.796* 0.868
+          3   0.671  0.687  0.773  0.722  0.746  0.771* 0.747* 0.735  0.734
+          4   0.705  0.785  0.742  0.767  0.788* 0.820* 0.900* 0.919* 0.997
+          5 * 0.776  0.751  0.774* 0.778* 0.793* 0.880* 0.828* 0.984* 0.844
+          6   0.774  0.797* 0.816* 0.830* 0.922* 0.923* 0.997* 0.940* 0.824
+          7 * 0.810* 0.837* 0.859* 0.935* 0.996* 0.992* 0.968  0.520  0.019
+          8 * 0.790* 0.876  0.732* 0.983  0.140  0.061  0.021  0.010  0.001
+          9 * 0.874* 0.920* 0.976* 0.890  0.751  0.144  0.011  0.014  0.000
+         10 * 0.946* 0.998* 0.967* 0.842  0.146  0.009  0.001  0.000  0.000
+         11 * 0.992* 0.983* 0.955  0.486  0.017  0.019  0.000  0.000  0.000
+         12 * 0.967* 0.910  0.171  0.009  0.003  0.000  0.000  0.000  0.000
+         13   0.738  0.100  0.007  0.001  0.000  0.000  0.000  0.000  0.000
+         14   0.291  0.007  0.001  0.000  0.000  0.000  0.000  0.000  0.000
+         15   0.006  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         16   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         17   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         18   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         19   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000 -0.000
+         20   0.002  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    -> 45 clean configuration(s); best disc 0.998 at mut index 10, toehold 8
+
+[IDH1_R132H] discrimination = invade(MUT) - invade(WT); '*' = CLEAN switch
+    mut idx       7      8      9     10     11     12     13     14     15   (toehold nt)
+          2   0.169  0.141  0.148  0.034  0.027  0.026  0.030  0.030  0.033
+          3   0.126  0.131  0.026  0.020  0.018  0.021  0.020  0.022  0.025
+          4   0.340  0.049  0.027  0.018  0.026  0.023  0.022  0.024  0.099
+          5   0.079  0.038  0.021  0.032  0.025  0.022  0.023  0.121  0.166
+          6   0.033  0.018  0.025  0.021  0.019  0.020  0.061  0.079  0.049
+          7   0.021  0.031  0.023  0.019  0.020  0.157  0.208  0.198  0.016
+          8   0.055  0.036  0.029  0.026  0.191  0.234  0.120  0.013  0.013
+          9   0.079  0.059  0.046  0.344  0.398  0.218  0.013  0.029  0.000
+         10   0.072  0.055  0.441  0.508  0.297  0.014  0.044  0.000  0.000
+         11   0.353  0.354  0.403  0.222  0.012  0.030  0.000  0.000  0.000
+         12   0.332  0.380  0.192  0.011  0.025  0.000  0.000  0.000  0.000
+         13   0.530  0.301  0.012  0.046  0.000  0.000  0.000  0.000  0.000
+         14   0.220  0.010  0.030  0.000  0.000  0.000  0.000  0.000  0.000
+         15   0.009  0.028  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         16   0.034  0.000  0.000  0.001  0.000  0.000  0.000  0.000  0.000
+         17   0.019  0.114  0.472  0.016  0.000  0.000  0.000  0.000  0.000
+         18   0.145  0.523  0.020  0.000  0.000  0.000  0.000  0.000  0.000
+         19 * 0.795  0.148  0.001  0.000  0.000  0.000  0.000  0.000  0.000
+         20   0.024  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    -> 1 clean configuration(s); best disc 0.795 at mut index 19, toehold 7
+
+[TP53_R273H] discrimination = invade(MUT) - invade(WT); '*' = CLEAN switch
+    mut idx       7      8      9     10     11     12     13     14     15   (toehold nt)
+          2   0.013  0.016  0.016  0.021  0.113  0.024  0.025  0.024  0.027
+          3   0.029  0.014  0.017  0.018  0.020  0.020  0.027  0.040  0.037
+          4   0.012  0.016  0.015  0.019  0.017  0.030  0.040  0.057  0.127
+          5   0.143  0.014  0.019  0.016  0.054  0.039  0.058  0.116  0.138
+          6   0.013  0.018  0.015  0.049  0.036  0.053  0.106  0.125  0.211
+          7   0.017  0.014  0.048  0.036  0.054  0.111  0.129  0.217  0.013
+          8   0.013  0.028  0.018  0.023  0.036  0.051  0.121  0.012  0.006
+          9   0.099  0.058  0.090  0.174  0.188  0.318  0.012  0.014  0.000
+         10   0.062  0.101  0.196  0.235  0.370  0.011  0.016  0.000  0.001
+         11   0.100  0.208  0.240  0.368  0.011  0.014  0.000  0.000  0.000
+         12   0.197  0.220  0.349  0.010  0.014  0.000  0.000  0.000  0.000
+         13   0.342  0.501  0.011  0.026  0.000  0.001  0.000  0.000  0.000
+         14   0.434  0.010  0.018  0.000  0.000  0.000  0.000  0.000  0.000
+         15   0.011  0.030  0.000  0.001  0.000  0.000  0.000  0.000  0.000
+         16   0.028  0.000  0.001  0.000  0.000  0.000  0.000  0.000  0.000
+         17   0.000  0.001  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         18   0.003  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         19   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+         20   0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+    -> 0 clean configuration(s)
+
+[C] CONTROL — centred window (index 11) must reproduce R53
+    KRAS_G12D      toehold  9  R53  0.955  here  0.955  PASS
+    IDH1_R132H     toehold  9  R53  0.403  here  0.403  PASS
+    TP53_R273H     toehold 10  R53  0.368  here  0.368  PASS
+
+[1] PREDICTION TEST — are clean configurations confined to the STEM?
+    clean configurations: 46;  interrogated base IN THE STEM: 45  -> REFUTED
+      KRAS_G12D       45 clean (45 in stem)
+      IDH1_R132H       1 clean (0 in stem)
+      TP53_R273H       0 clean (0 in stem)
+    !! the aggregate count is PSEUDO-REPLICATION: the configurations are not independent
+       observations -- they are grid cells of the same few drivers.
+    COUNTEREXAMPLE: IDH1_R132H mut idx 19, toehold 7, sensor idx 3 -> base is in the TOEHOLD, yet clean (0.96/0.16)
+
+[2] RESULT — clean switches per driver: 2/3  (R53 had 1/3)
+    KRAS_G12D      mut idx 10, toehold  8  -> invade 1.00/0.00  disc 0.998  (duplex ddG 3.60)
+    IDH1_R132H     mut idx 19, toehold  7  -> invade 0.96/0.16  disc 0.795  (duplex ddG 3.40)
+    TP53_R273H     no clean configuration found
+
+========================================================================================
+HEADLINE
+========================================================================================
+R53 left 2 of 3 rescued drivers leaking to wild type and named the reason: no per-driver optimisation. R53's own sweep held the clue -- discrimination was high at short toeholds and gone by toehold 13, which for R27b's CENTRED windows means it is high exactly when the interrogated base sits in the STEM rather than the toehold. That is the opposite of the naive expectation, and it is the right way round: a mismatch in the toehold barely dents nucleation, and branch migration then runs through a matched stem, so the selective step is the strand displacement itself. R27b centred its windows for no stated reason, so this rung scanned the parameter nobody had varied -- WHERE the mutation sits in the sensor -- crossed with toehold length. RESULT: 2/3 drivers now have a CLEAN switch (invade MUT >= 0.8, WT <= 0.2), up from 1/3 in R53 -- and purely by moving the window, with no change to the molecule. KRAS G12D reaches 1.00/0.00 at mutation index 10 with a toehold of 8, and IDH1 R132H crosses into clean at 0.96/0.16. TP53 R273H has NO clean configuration anywhere in the scan. THE PRE-REGISTERED PREDICTION IS REFUTED, and the aggregate count hides why: of 46 clean configurations 45 have the interrogated base in the stem, but 45 of them belong to a SINGLE driver (KRAS G12D), so they are grid cells of one solution rather than independent observations -- pseudo-replication. Counted per driver the evidence is one driver supporting the rule and one contradicting it: IDH1 R132H's ONLY clean configuration puts the interrogated base in the TOEHOLD, four nucleotides inside it. Stem placement is therefore a useful heuristic for finding clean switches, NOT an established requirement, and the real transferable finding is simpler: WHERE the window is cut matters as much as what the sensor is made of, and R27b's centring was an unexamined default that was costing us clean designs.
+
+[out] C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung54_switch_placement\rung54_switch_placement.json
+[exit 0]
