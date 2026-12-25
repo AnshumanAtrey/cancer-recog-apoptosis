@@ -22,6 +22,44 @@ own driver *mutation*. Two "keys" that recognize the mutation, then trigger deat
 | **SYSTEMIC REACH / METASTASES** (local cure or whole-body cure?) | immunogenic cell death → abscopal immunity | ✅ TESTED (R39, Shriya's H7) — the bystander wave is LOCAL; reaching untreated metastases needs **immunogenic** death (ICD), not clean apoptosis. Tolerogenic→local-only (metastases regrow); immunogenic-above-threshold→**abscopal cure**; heavy immunosuppression→needs R21 NK/checkpoint. **DESIGN REQ: engineer the kill for ICD.** 3rd clearance layer (wave R36 + ICD-immunity R39 + NK R21) |
 | **RESISTANCE / EVOLUTIONARY ESCAPE** (does the tumour evolve around the kill?) | escape race + agnostic cross-kill + collateral trap (H10) | ⚠️→✅ ANSWERED (R19/R21/R42) — the bare kill escapes at clinical size (R19, L=μ·N0); the **resistance-AGNOSTIC 2nd killer (R21 NK/wave) is the robust closer** (T+NK+wave 100%). The H10 **collateral-sensitivity trap (R42)** closes the *coupled* escape (curable-ceiling ×1/p_decouple, analytic-validated) but is **blind to the DECOUPLING escape** (new residual **p_decouple**) and **efficacy-dominated by the agnostic killer** at equal budget → a toxicity-sparing COMPLEMENT, not the answer. Robust resistance = R21 + R22 multi-target essential drivers; sharpen by recognising the **driver mutation itself** (min p_decouple) |
 
+## 🔬 THE DEVICE LAYER (R55–R62) — duplex ΔΔG is not the predictor, and three new constraints
+
+R51/R52 below are **duplex-level**. R53 showed that layer does not predict the device in **either**
+direction, so the whole sensable set was re-derived at switch level and three constraints that no
+earlier rung could see were added. Net: the arc below is **superseded, not extended**.
+
+| | finding |
+|---|---|
+| **R55 — switch-level audit** | ✅ **15/16 clean at switch level**, and **R51's four "unrescuable" drivers are 4/4 clean** — that negative was a false negative, because R51 judged it on duplex ΔΔG and the hairpin amplifies. PIK3CA E545K has a **negative** duplex ΔΔG and still yields a clean switch. ⚠️ **It cuts both ways:** of the 9 drivers R27b/R43/R52 count as sensable, only **5/16 are clean using R27b's own design** — BRAF V600E, IDH1 R132C, NRAS Q61K/Q61R fail at switch level despite ΔΔG 3.7–6.0. **P1 confirmed: 9/9 clean non-wobble drivers needed a deliberate mismatch**, so R51's mechanism is **desaturation**, not wobble chemistry — it generalises to every driver. Penalty band 0.40–5.40, median 2.90. Closed R54's control gap (closedness never checked); R54's winners pass. **TP53 R273H — the driver R51 *rescued* — has no clean switch anywhere.** |
+| **R56 — mRNA context** | ⚠️ **method-corrected twice, and the second correction is in R61.** First cut required the *whole* window unpaired against a bar of 0.01 → 1/16; its own C1 control showed that bar sits **above the 95th percentile of every window in the transcript**, and that strand displacement only needs the **toehold** accessible. Corrected → 5/16. Also established that **stem opening is the right readout**: 13/15 designs leave the AUG unpaired when closed, which is the intended mammalian architecture (AUG in a 3′ tail outside the stem), so AUG pairing is **not** independent confirmation |
+| **R61 — joint design** | ✅ **15/16 clean AND accessible.** R56's 5/16 was **my search, not the biology**: R55 optimised discrimination alone, so it landed in structural valleys. KRAS G12D's chosen site had accessibility **4.6e-05 (1.4th pct)** while the best site containing the same base — **in the space R55 already had** — scores **2.3e-01 (~92nd pct)**, a **~5,000×** difference. Optimising both together recovers everything for a discrimination cost that keeps it clean (G12D 0.998→0.827). Inverting the search (accessibility is an O(1) lookup, a switch eval is 8 ms) makes it cheaper than R55 |
+| **R57 — kinetics** | ✅ **both kinetic failure modes absent.** **0/15 kinetic leaks** (F2 — the mode equilibrium analysis structurally cannot see) and every migration landscape is downhill, so nothing is kinetically dead (F1). **5 designs are kinetically selective** (mutation in the toehold: BRAF **560×**, EGFR 58×, PIK3CA H1047R 30×, NRAS Q61R 19×, IDH1 R132H 4×); **10 are purely thermodynamic** — both alleles nucleate **identically** (ΔG_nuc gap exactly 0.00) and all selectivity sits in branch migration. All KRAS and TP53 designs are in the second class. Sitting in the toehold is **necessary but not sufficient**: a wobble there can cost nucleation nothing |
+| **R60 — AND composition** | ✅ **R40's correlation assumption is NOT supported for thermodynamic shared modes** — and R40 said "**plausibly** correlated", never measured it. Joint-leak inflation vs independence: **0.999×**. The leaks *do* correlate in sign (median r −0.756) but fluctuations are **0.17% of the mean**, and inflation = 1 + r·(sd/μ)·(sd/μ), so a large r on a tiny wiggle cannot make an AND-gate leakier. Positive control (same-driver pair) r = **+1.000**, so the instrument can see correlation. **Narrows R40, does not overturn it** — copy number, transcription rate and RBP load are unmodelled. Best real pair **BRAF V600E + PIK3CA H1047R**, therapeutic index **356** |
+| **R59 — heterozygosity** | ⚠️ **a new constraint invisible to every rung before it.** Hotspots are heterozygous, so wild-type mRNA **competes**, it is not absent. Solved as a three-species equilibrium: **ON collapses 0.624 → 0.217 → 0.012** as wild-type excess goes 0 → 1:1 → 10:1. And **11/15 designs have Kd > 100 nM against a target at ~83 pM** — they never load. **Cause is a unit conversion nobody had done:** a mammalian cell is ~2 pL, an *E. coli* ~1 fL, so 100 transcript copies is **83 pM here but ~166 nM in a bacterium**. Toehold switches were tuned in bacteria; ported unchanged they sit **~2000× below** their design concentration. The invasion probability is **conditioned on the complex having formed**, so R53–R61 are structurally unable to ask this |
+| **R62 — longer sensors** | ✅ **8/16 clean AND accessible AND loadable**, double R59's 4/15. R27b fixed the window at 23 nt and R55/R61 swept only 19–25; extending to 25–45 nt drops Kd by orders of magnitude (EGFR 8.6e-07 → **3.7e-21**, BRAF 1.1e-03 → **9.5e-12**) and **ON does not collapse** anywhere in range. Cargo fits: two switches = **212 bp** against **2,004 bp** headroom. **The real structure of the problem: a perfect complement binds at femtomolar; the mismatch that creates discrimination costs 4–7 orders of magnitude of affinity.** ⚠️ **Lower bound** — search was capped and coarse |
+| **R58 — device coverage** | **Two honest headlines.** All four R52 controls reproduce **exactly** (14,712 / 0.0046 / 0.0110 / 0.0279). At switch level with discrimination + accessibility (R61): **0.0110 → 0.0241, closing 77.4% of the entire RNA-vs-nuclease gap** (R52 claimed 27%); CRC **0.0506 → 0.1086**. But adding R59's occupancy constraint (R62): **0.0027 — below R52's own number** |
+
+### The binding constraint right now, stated plainly
+
+**The occupancy constraint costs more coverage than the wobble rescue ever gained.** Not because the
+sensors are bad, but for a **structural** reason: R62's eight survivors cluster in **one**
+mutual-exclusivity group (6 of 8 are RTK/RAS/RAF), and the AND-gate needs **group diversity, not
+sensor count**. Occupancy knocked out exactly the IDH1 and TP53 sensors that supplied the diversity.
+
+**Highest-value next move:** recover **one** group-diverse sensor (IDH1 or TP53) that also loads.
+One such partner is worth more than several more RAS-pathway sensors. R62's search was capped
+(`MAX_EVAL_PER_DRIVER=900`, coarse grid), so this is **not a closed negative**.
+
+### A pattern worth naming
+
+Three times in this arc a strong negative turned out to be an **uncalibrated absolute threshold** on
+a quantity whose natural scale had never been measured: R56's accessibility bar (above the 95th
+percentile of all windows), R59's `ON ≥ 0.50` (occupancy fraction is not what an apoptosis gate runs
+on), and R60's gate on |r| (scale-free statistic, wrong quantity). Each produced a dramatic
+false negative. **Measure the distribution before setting the bar.**
+
+---
+
 ## ✅ FIRST CRACK IN THE PHYSICAL LAYER (R51/R52) — the wobble becomes the tool
 
 The whole physical layer below fails because of **one fact**: 7 of 16 drivers are **G>A**, so a

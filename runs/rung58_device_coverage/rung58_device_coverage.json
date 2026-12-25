@@ -1,0 +1,613 @@
+{
+  "generated_utc": "20261225T041412Z",
+  "git_sha": "2515c89",
+  "n_patients": 14712,
+  "controls_reproduce_r52": true,
+  "monotonic": true,
+  "sensor_sets": {
+    "RNA9": [
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "KRAS_G12C",
+      "KRAS_G12V",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_H1047R",
+      "TP53_R248W"
+    ],
+    "RNA12": [
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "IDH1_R132H",
+      "KRAS_G12C",
+      "KRAS_G12D",
+      "KRAS_G12V",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_H1047R",
+      "TP53_R248W",
+      "TP53_R273H"
+    ],
+    "SWITCH": [
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "IDH1_R132H",
+      "KRAS_G12C",
+      "KRAS_G12D",
+      "KRAS_G12V",
+      "KRAS_G13D",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_E545K",
+      "PIK3CA_H1047R",
+      "TP53_R175H",
+      "TP53_R248Q",
+      "TP53_R248W"
+    ],
+    "POSTHOC": [
+      "IDH1_R132C",
+      "IDH1_R132H",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_E545K"
+    ],
+    "USABLE": [
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "IDH1_R132H",
+      "KRAS_G12C",
+      "KRAS_G12D",
+      "KRAS_G12V",
+      "KRAS_G13D",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_E545K",
+      "PIK3CA_H1047R",
+      "TP53_R175H",
+      "TP53_R248Q",
+      "TP53_R248W"
+    ],
+    "LOADABLE": [
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "KRAS_G12C",
+      "KRAS_G13D",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_H1047R",
+      "TP53_R248W"
+    ],
+    "ALL16": [
+      "BRAF_V600E",
+      "EGFR_L858R",
+      "IDH1_R132C",
+      "IDH1_R132H",
+      "KRAS_G12C",
+      "KRAS_G12D",
+      "KRAS_G12V",
+      "KRAS_G13D",
+      "NRAS_Q61K",
+      "NRAS_Q61R",
+      "PIK3CA_E545K",
+      "PIK3CA_H1047R",
+      "TP53_R175H",
+      "TP53_R248Q",
+      "TP53_R248W",
+      "TP53_R273H"
+    ]
+  },
+  "results": {
+    "RNA9 (R27b duplex)": {
+      "sensors": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "KRAS_G12C",
+        "KRAS_G12V",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_H1047R",
+        "TP53_R248W"
+      ],
+      "n_sensors": 9,
+      "n_patients": 14712,
+      "n_covered": 67,
+      "frac": 0.00455410549211528,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 1,
+          "frac": 0.0009380863039399625
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 16,
+          "frac": 0.0299625468164794
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 39,
+          "frac": 0.0037732198142414863
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 1,
+          "frac": 0.00558659217877095
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 10,
+          "frac": 0.0228310502283105
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "RNA12 (R51/R52 rescue)": {
+      "sensors": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_H1047R",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "n_sensors": 12,
+      "n_patients": 14712,
+      "n_covered": 162,
+      "frac": 0.01101141924959217,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 4,
+          "frac": 0.00375234521575985
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 27,
+          "frac": 0.05056179775280899
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 1,
+          "frac": 0.002564102564102564
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 20,
+          "frac": 0.038910505836575876
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 1,
+          "frac": 0.0017667844522968198
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 94,
+          "frac": 0.009094427244582043
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 5,
+          "frac": 0.027932960893854747
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 10,
+          "frac": 0.0228310502283105
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "SWITCH (R55 device)": {
+      "sensors": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R175H",
+        "TP53_R248Q",
+        "TP53_R248W"
+      ],
+      "n_sensors": 15,
+      "n_patients": 14712,
+      "n_covered": 354,
+      "frac": 0.02406199021207178,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 9,
+          "frac": 0.008442776735459663
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 58,
+          "frac": 0.10861423220973783
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 6,
+          "frac": 0.015384615384615385
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 23,
+          "frac": 0.04474708171206226
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 5,
+          "frac": 0.0088339222614841
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 232,
+          "frac": 0.02244582043343653
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 8,
+          "frac": 0.0446927374301676
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 13,
+          "frac": 0.02968036529680365
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "POSTHOC (R56 filter)": {
+      "sensors": [
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K"
+      ],
+      "n_sensors": 5,
+      "n_patients": 14712,
+      "n_covered": 23,
+      "frac": 0.0015633496465470365,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 2,
+          "frac": 0.003745318352059925
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 1,
+          "frac": 0.002564102564102564
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 4,
+          "frac": 0.007782101167315175
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 10,
+          "frac": 0.0009674922600619195
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 6,
+          "frac": 0.0136986301369863
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "USABLE (R61 joint)": {
+      "sensors": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R175H",
+        "TP53_R248Q",
+        "TP53_R248W"
+      ],
+      "n_sensors": 15,
+      "n_patients": 14712,
+      "n_covered": 354,
+      "frac": 0.02406199021207178,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 9,
+          "frac": 0.008442776735459663
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 58,
+          "frac": 0.10861423220973783
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 6,
+          "frac": 0.015384615384615385
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 23,
+          "frac": 0.04474708171206226
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 5,
+          "frac": 0.0088339222614841
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 232,
+          "frac": 0.02244582043343653
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 8,
+          "frac": 0.0446927374301676
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 13,
+          "frac": 0.02968036529680365
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "LOADABLE (R62 3-obj)": {
+      "sensors": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "KRAS_G12C",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_H1047R",
+        "TP53_R248W"
+      ],
+      "n_sensors": 8,
+      "n_patients": 14712,
+      "n_covered": 40,
+      "frac": 0.0027188689505165853,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 14,
+          "frac": 0.026217228464419477
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 24,
+          "frac": 0.0023219814241486067
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 2,
+          "frac": 0.0045662100456621
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "ALL16 (nuclease ceiling)": {
+      "sensors": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R175H",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "n_sensors": 16,
+      "n_patients": 14712,
+      "n_covered": 410,
+      "frac": 0.027868406742794997,
+      "by_study": {
+        "brca_tcga_pan_can_atlas_2018": {
+          "n": 1066,
+          "covered": 11,
+          "frac": 0.010318949343339587
+        },
+        "coadread_tcga_pan_can_atlas_2018": {
+          "n": 534,
+          "covered": 69,
+          "frac": 0.12921348314606743
+        },
+        "gbm_tcga_pan_can_atlas_2018": {
+          "n": 390,
+          "covered": 7,
+          "frac": 0.017948717948717947
+        },
+        "laml_tcga_pan_can_atlas_2018": {
+          "n": 200,
+          "covered": 0,
+          "frac": 0.0
+        },
+        "lgg_tcga_pan_can_atlas_2018": {
+          "n": 514,
+          "covered": 33,
+          "frac": 0.06420233463035019
+        },
+        "luad_tcga_pan_can_atlas_2018": {
+          "n": 566,
+          "covered": 5,
+          "frac": 0.0088339222614841
+        },
+        "msk_impact_2017": {
+          "n": 10336,
+          "covered": 262,
+          "frac": 0.025348297213622292
+        },
+        "paad_tcga_pan_can_atlas_2018": {
+          "n": 179,
+          "covered": 10,
+          "frac": 0.055865921787709494
+        },
+        "skcm_tcga_pan_can_atlas_2018": {
+          "n": 438,
+          "covered": 13,
+          "frac": 0.02968036529680365
+        },
+        "thca_tcga_pan_can_atlas_2018": {
+          "n": 489,
+          "covered": 0,
+          "frac": 0.0
+        }
+      }
+    }
+  },
+  "device_key": "LOADABLE (R62 3-obj)",
+  "verdict": {
+    "r52_duplex_frac": 0.01101141924959217,
+    "device_frac": 0.0027188689505165853,
+    "ceiling_frac": 0.027868406742794997,
+    "direction": "DOWN \u2014 the duplex criterion was OVER-counting the device",
+    "gap_closed_frac": -0.4919354838709675
+  }
+}
