@@ -231,3 +231,188 @@ misfire cannot be estimated from 10⁶ cells without an unvalidatable copula ass
 
 **But ρ's floor, sign and order of magnitude are computable this month.** That is the single biggest change in our
 position today, and T1-1 is how we collect it.
+
+---
+
+# 8. UNIVERSALITY SWEEP — can this cure every cancer, at every age? (added 2026-12-25)
+
+Six scouts, scoped to report published work only. **Read the evidence grades: every scout hit NCBI/PMC
+bot-blocks and read search summaries, not full papers.** `[V]` = I verified it myself at source this session.
+`[P]` = scout read the paper or abstract. `[S]` = scout read news/summary only. `[R]` = scout recall, unchecked —
+**treat `[R]` as a lead, never as a foundation.**
+
+## 8.1 The one-line answer
+
+**Keep the architecture. Change what it reads, and change what it kills with.**
+
+Sense-inside-the-cell → AND gate → kill is *correct* and is the only such design reaching humans. But the
+**recognition layer is reading the wrong class of mutation to be universal**, and the **effector kills about one
+log when cure needs nine to twelve**.
+
+## 8.2 The coverage ceiling — our SNV panel cannot be universal
+
+| Fact | Number | Grade |
+|---|---|---|
+| **All 470 statistically significant hotspots**, 11,119 tumours, 41 types (Chang 2016, Nat Biotechnol) | reach **54.8% of tumours** | `[P]` |
+| 85% of those hotspots are mutated in <5% of tumours of their own type | long tail | `[P]` |
+| Best single hotspot, KRAS G12 | 736/11,119 ≈ **6.6%** | `[P]` |
+| TP53 top 6–8 codons as a share of all TP53 mutations | **~25–28%** | `[S]` |
+| TP53 alterations that are truncating/splice (invisible to a missense reader) | **~33%** | `[S]` |
+| Tumours with no identified driver of any kind (PCAWG, 2,583 genomes) | **~5%** | `[P]` |
+
+**The arithmetic that matters:** if *all 470* known hotspots reach 54.8%, our **7–12** driver panel reaches a
+small fraction of that — and that is *before* clonality. Pooled subclonal driver share is ~7–9% (Dentro 2021,
+PCAWG) but **IDH1 in GBM is >20% subclonal and PIK3CA >10%** `[S]`. A sensor reading one mutation kills only the
+cells carrying it.
+
+## 8.3 Children — our current design has close to zero reach
+
+| Fact | Number | Grade |
+|---|---|---|
+| Paediatric vs adult coding mutation burden (Gröbner 2018, Nature 555:321–327, 961 tumours) | **0.13 vs 1.8 /Mb — 14× lower** | **`[V]`** |
+| Significantly mutated genes overlapping between paediatric and adult cancers | **only ~30%** | **`[V]`** |
+| Paediatric drivers that are copy-number or structural, not SNV (Ma 2018, 1,699 cases) | **62%** | `[S]` |
+| Paediatric driver genes matching adult pan-cancer drivers (Ma 2018) | **45% of 142** | `[S]` |
+| Median mutation rate, AML and Wilms tumour (Ma 2018) | **0.17/Mb** | `[S]` |
+
+**This is the sharpest finding of the sweep.** Our seven G>A wobble drivers were chosen from adult carcinoma
+genetics. In children the drivers are *fusions, MYCN amplification, and histone mutations* — and only ~30% of
+driver genes even overlap. **An SNV-only sensor is not "weaker" in paediatrics; it is largely blind there.**
+
+## 8.4 The fix that also makes the AND gate free — FUSION BREAKPOINTS
+
+This is the highest-value change available and it is a strict upgrade on what we already build.
+
+A fusion junction is a DNA sequence **that exists nowhere in the normal genome**. Our entire R27/R30 effort is
+about squeezing discrimination out of a *one-base* difference at a seed position. A fusion replaces that
+thermodynamic fight with a categorical one: **present or absent.**
+
+**Martinez-Lage et al. 2020, Nat Commun 11:5060** — "In vivo CRISPR/Cas9 targeting of fusion oncogenes for
+selective elimination of cancer cells" `[V, verified at source]`:
+- Guides are placed in the **introns flanking** the breakpoint (EWSR1 introns 3 and 6; FLI1 introns 6 and 8), so
+  one guide pair covers **all isoforms** — and, by construction, any breakpoint falling anywhere in those introns.
+- The authors state intron-directed guides **preserve the germline configuration of non-rearranged alleles**, so
+  wild-type expression is retained in healthy cells.
+- Delivered by lentivirus in vitro and adenovirus in vivo; reduced proliferation and tumour growth. A peer review
+  called the effects **"short lived"** and raised off-target concerns `[S]` — an honest negative, recorded.
+
+**The structural insight we should steal:** excision requires **two cuts in cis**. In a normal cell those two
+introns sit on two different chromosomes and cutting both deletes nothing. **The AND gate is physical, not
+circuitry** — no leak parameters, no ρ, no promoter crosstalk. That removes the entire failure mode T1-1 exists
+to measure.
+
+Also published: dual intron-targeted Cas9 on RUNX1-RUNX1T1 in AML `[P, title]`; PspCas13b silencing six fusions
+by breakpoint recognition incl. BCR::ABL1, EWSR1::FLI1, PAX3::FOXO1 (Sci Adv 2026) `[S]`; CD99-targeted
+nanoparticles carrying EWSR1-FLI1 sgRNA-RNP giving "subtotal tumour clearance" in Ewing xenografts `[S]`.
+**No fusion-breakpoint editing has entered the clinic** `[S]`.
+
+## 8.5 Two more openings our existing machinery already fits
+
+**H3K27M is a point mutation.** The diffuse-midline-glioma driver is an A>T change in *H3-3A* — **exactly the
+class our allele-specific CRISPR work already handles**, and the scout found **no published sensor or CRISPR
+reader for it** `[S]`. What exists is ASOs and a peptide vaccine (8 adults, immune response in 5, one complete
+remission >31 months) `[S]`. DIPG is uniformly fatal. This is white space sitting directly in our wheelhouse.
+
+**Loss of heterozygosity is an unused, irreversible second input.** `[V]`
+- **>91% of TP53-mutant cancers show second-allele loss** (Donehower 2019, 10,225 TCGA patients) `[S]`; PCAWG:
+  736/954 (77%) biallelic `[P]`.
+- **Hwang et al. 2021, PNAS** already proved the NOT-gate: activating receptor on the retained allele, inhibitory
+  on the lost one, tested with HLA-A\*02:01 and A\*03:01. The paper notes allelic deletions occur in **>90% of
+  human cancers** and that **LOH is irreversible** `[V]`.
+- Pan-cancer HLA LOH ~18% (DASH); ~18.8% median for HLA-A across 9 tumour types; **paediatric HLA class I LOH
+  only ~6–8%**, rising to ~15–25% in osteosarcoma and GBM `[V]`.
+
+**Why this matters more than it looks:** every escape route we model is a cell *turning something off*. LOH is a
+deletion — **the cancer cannot put it back**. An AND input that cannot be reverted is categorically stronger
+than one that can.
+
+## 8.6 The effector is a bigger problem than the sensor — VERIFIED
+
+I checked this myself because it is decisive `[V]`:
+
+- First AP1903 dose eliminates **~90–95% of iCasp9 cells in humans** (>90% within 30 min), **75–94% in rhesus**.
+- **~1% remain and regrow.** At three months residual cells had **expanded >8-fold with *lower* iC9 expression**.
+- The rhesus study attributes incomplete ablation to **low iCasp9 expression in the survivors**, and reports
+  **Bcl-2 upregulation** in transduced cells resistant to ablation.
+- Each repeat dose eliminates **a diminishing percentage** of what remains.
+
+**So our chosen effector delivers roughly one log of kill and then selects for cells that express less of it.**
+Cure requires **9–12 logs** with no survivor (Skipper–Schabel; ~10⁹ cells per cm³, ~10¹² at lethal burden) `[R]`.
+
+*Correction to the scout:* it attributed survival to cells being non-activated. The sources **do not test that**;
+they attribute it to **expression level**. That matters, and in our favour — expression stability is an
+engineering problem we can attack, whereas quiescence would have been biology we cannot.
+
+## 8.7 The real ceiling is delivery, and it has not moved in a decade
+
+| Fact | Number | Grade |
+|---|---|---|
+| Median injected dose reaching a solid tumour, 117 studies (Wilhelm 2016, Nat Rev Mater) | **0.7%** — **no improvement over 10 years** | `[S]` |
+| Published "% of tumour cells actually modified" by systemic delivery | **no figure exists** | `[S]` |
+| Our cargo vs AAV capacity | **9.4–10.5 kb vs 4.7 kb** | `[S]` |
+| Anti-SpCas9 antibodies in humans | **58%** (Charlesworth) vs **2.5%** (Simhadri) — assay-dependent; T cells 67–78% | `[S]` |
+| AAV-PHP.eB brain crossing | depends on **mouse LY6A**; primates lack it; **AAV9-like in NHP** | `[S]` |
+
+**2025 gene-therapy deaths, and they were mostly children** `[S]`: a 16-year-old died of acute liver failure
+after Elevidys (AAVrh74); the FDA reported two deaths in non-ambulatory paediatric DMD patients; a third in an
+adult LGMD trial; Sarepta paused US shipments 21 July 2025. **Any claim we make about treating children carries
+this as its safety baseline.**
+
+## 8.8 What the best medicine actually achieves — the bar we are measured against
+
+- **Logic gating works in humans.** SENTI-202 (CAR-NK, CD33 **OR** FLT3 activating, **NOT** gate sparing healthy
+  HSPCs), R/R AML: **4 of 7 evaluable reached complete remission** at AACR 2025; Phase 1 enrolment completed
+  Feb 2026 at 22 patients; a **50% composite CR rate** in the donor-X cohort; FDA RMAT meeting, registrational
+  trial planned `[V, but company-reported — no peer-reviewed paper]`. **This is the closest published relative of
+  our architecture, and it is in humans.**
+- **CAR-T in solid tumours: pooled ORR 13.4% / 8% / 9%** across three meta-analyses `[P]`. Liquid tumours only is
+  the rule, not the exception.
+- **CD19-negative relapse is 30–60% of post-CAR-T relapses** `[R]`; dual CD19/CD22 **reduced but did not abolish**
+  antigen-negative escape (CHOP: 5 of 14 relapses CD19−/CD22+) `[S]`.
+- **On-target off-tumour has killed people**: MAGE-A3 a3a TCR, two deaths from acute cardiac failure in 5 days
+  via a **titin** cross-reaction differing at 4 of 9 positions, missed by normal-tissue screens `[P]`.
+- **Mass kill is itself dangerous**: grade 3–4 CRS in 46% (ELIANA); venetoclax TLS 3/116 with one death `[R]`.
+- **No modality is broad across children and adults.** The scout found none; every one depends on a lineage
+  antigen or biomarker `[S]`.
+
+## 8.9 VERDICT — what to change, ranked
+
+| # | Change | Why | Cost |
+|---|---|---|---|
+| **U1** | **Add fusion-breakpoint sensing beside SNV sensing.** Start with intron-flanking guide pairs for EWSR1-FLI1, PAX3/7-FOXO1, ETV6-RUNX1, BCR-ABL1. | Only route into paediatrics; categorical rather than thermodynamic specificity; **the AND gate becomes physical and free**. | Guide design is the same pipeline we already run. Days. |
+| **U2** | **Add LOH as the second AND input** instead of a second mutation. | **Irreversible** — the one input escape cannot revert. >91% of TP53-mutant tumours already satisfy it. Proven in humans as a NOT gate. | Re-scope the existing AND-gate model. |
+| **U3** | **Replace or fix iCasp9.** | It gives ~1 log and **selects for low-expressors with Bcl-2 up**. Cure needs 9–12. | Already queued as T2-3 (gasdermin); this raises it to **P0**. |
+| **U4** | **Build the H3K27M reader.** | It is an SNV, our machinery fits, **nobody has published one**, and DIPG is uniformly fatal. | Reuses R27 directly. |
+| **U5** | **Stop modelling delivery as a scalar.** | 0.7% of dose, unchanged in 10 years; our cargo is 2.1× the AAV limit. | Already T2-1. |
+
+## 8.10 The honest reframe
+
+**"Cure every cancer in every age group" is not a goal any single modality currently supports**, and the sweep
+found no exception. What *is* defensible, and still unclaimed:
+
+> A recognition layer that reads **more than one class of alteration** — point mutation, fusion junction, and
+> irreversible allelic loss — wired to an AND gate that is **partly physical rather than entirely circuit-borne**,
+> and to an effector that does not select for its own silencing.
+
+That is a reachable contribution. "Cures 100% of cells" in a lattice at knob values we chose is not, and §8.6
+now puts a published number on why: **one log, not twelve.**
+
+## 8.11 What I verified myself, and what I did not
+
+**Verified at source this session `[V]`:** Gröbner 2018 TMB figures and the ~30% driver-gene overlap; the
+Martinez-Lage intron-guide design and germline-preservation claim (**and corrected the scout: the papers describe
+isoform coverage and germline preservation, not an explicit patient-breakpoint claim**); iCasp9 ablation
+percentages, residual re-expansion, the expression-level mechanism and Bcl-2 (**and corrected the scout's
+"non-activated cells" attribution — not tested in the sources**); Hwang 2021 PNAS LOH NOT-gate and the HLA LOH
+frequencies; SENTI-202's clinical numbers and that they are **company-reported, not peer-reviewed**.
+
+**NOT verified — do not build on these without checking:** the full top-N hotspot coverage curve **does not exist
+in the literature** (54.8% is for all 470 hotspots, Chang 2016 — our panel's true reach is *unpublished and
+unknown*); per-driver clonal fractions for KRAS and TP53; the 30–60% CD19-negative relapse split `[R]`; the
+log-kill arithmetic `[R]`; every delivery %ID figure except Wilhelm; paediatric LNP pharmacokinetics (**no data
+found at all**); what fraction of tumours carry defects downstream of caspase-9 (**no published figure**).
+
+**Searched for and apparently does not exist:** any synthetic circuit sensing aneuploidy or whole-chromosome
+gain; any cancer-methylation-reading circuit (one bacterial proof of concept only); any published measurement of
+**correlation between AND-gate inputs in stressed primary cells** — which is exactly what T1-1 would produce, and
+strengthens the case that T1-1 is novel rather than merely diligent.
