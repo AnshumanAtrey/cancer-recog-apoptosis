@@ -1,0 +1,36 @@
+# cancer-recog-apoptosis — run log
+# step          : rung63_stem_tuned
+# utc           : 20261225T045834Z
+# commit_short  : 2359f3a  (+uncommitted changes)
+# commit_full   : 2359f3a197b52c74e1d39bbaf958be45acb3e476
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\99_stem_tuned_group_diverse.py
+====================================================================================================
+RUNG-63 — weaken the STEM, not the sensor: recover a group-diverse sensor that loads
+====================================================================================================
+  targets (group-diverse failures from R62): IDH1_R132H, IDH1_R132C, TP53_R273H, TP53_R175H, TP53_R248Q, PIK3CA_E545K
+  NEW AXIS: mismatches in the stem strand b, held at rc(b*) since R53
+  objective: R59 competitive ON/LEAK ratio at best dose, not a proxy Kd bar
+
+----------------------------------------------------------------------------------------------------
+[C] CONTROLS ON THE NEW AXIS — P1 (knob works) and P2 (levers are independent)
+----------------------------------------------------------------------------------------------------
+     probe IDH1_R132H  (sensor fixed, T=6, win=19)
+      stem mm  hairpin dG  closed  inv MUT  inv WT    disc  dG net(MUT)
+            0      -28.20   0.994    0.955   0.067   0.888        -5.65
+            1      -23.80   0.914    0.987   0.986   0.000       -12.95
+            2      -18.90   0.821    0.987   0.986   0.000       -14.06
+            3      -12.80   0.726    0.987   0.987   0.000       -23.47
+     C2/P1 hairpin destabilises monotonically with mismatch count  PASS
+     C4/P2 discrimination invariant across stem variants (spread 0.888)  FAIL — weakening the stem just degrades the sensor
+     !! P2 is the premise of this rung. Results below are reported but the
+        independence claim must NOT be made.
+
+----------------------------------------------------------------------------------------------------
+[2] SEARCH — accessible site, clean switch, then stem-tune for occupancy
+----------------------------------------------------------------------------------------------------
+     IDH1_R132H       clean    1 -> scored    0   — none
