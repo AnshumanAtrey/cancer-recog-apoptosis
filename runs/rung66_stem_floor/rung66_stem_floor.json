@@ -1,0 +1,782 @@
+{
+  "generated_utc": "20261225T055917Z",
+  "git_sha": "6389327",
+  "controls": {
+    "C1_refactor_reproduces_R65": true,
+    "C1_expected": {
+      "NRAS_Q61K": 32,
+      "NRAS_Q61R": 2
+    },
+    "C1_got": {
+      "NRAS_Q61K": 32,
+      "NRAS_Q61R": 2
+    }
+  },
+  "hairpin_floors": [
+    -30.0,
+    -35.0,
+    -40.0
+  ],
+  "toeholds": [
+    6,
+    8,
+    10,
+    12
+  ],
+  "found": {
+    "NRAS_Q61K": {
+      "-30.0": {
+        "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "closed": 0.9877,
+        "invade_mut": 0.999,
+        "invade_wt": 0.9641,
+        "inv_ratio": 1.036,
+        "null_occ": 1.14,
+        "raw_ratio": 52490.3,
+        "corrected_ratio": 45882.5,
+        "Kd_mut": 1.477548340205606e-11,
+        "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+        "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+      },
+      "-35.0": {
+        "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "closed": 0.9877,
+        "invade_mut": 0.999,
+        "invade_wt": 0.9641,
+        "inv_ratio": 1.036,
+        "null_occ": 1.14,
+        "raw_ratio": 52490.3,
+        "corrected_ratio": 45882.5,
+        "Kd_mut": 1.477548340205606e-11,
+        "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+        "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+      },
+      "-40.0": {
+        "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "closed": 0.9877,
+        "invade_mut": 0.999,
+        "invade_wt": 0.9641,
+        "inv_ratio": 1.036,
+        "null_occ": 1.14,
+        "raw_ratio": 52490.3,
+        "corrected_ratio": 45882.5,
+        "Kd_mut": 1.477548340205606e-11,
+        "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+        "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+      }
+    },
+    "NRAS_Q61R": {
+      "-30.0": {
+        "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "closed": 0.9989,
+        "invade_mut": 0.9995,
+        "invade_wt": 0.917,
+        "inv_ratio": 1.09,
+        "null_occ": 1.49,
+        "raw_ratio": 22205.7,
+        "corrected_ratio": 14946.1,
+        "Kd_mut": 1.743669743965289e-10,
+        "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+        "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+      },
+      "-35.0": {
+        "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "closed": 0.9989,
+        "invade_mut": 0.9995,
+        "invade_wt": 0.917,
+        "inv_ratio": 1.09,
+        "null_occ": 1.49,
+        "raw_ratio": 22205.7,
+        "corrected_ratio": 14946.1,
+        "Kd_mut": 1.743669743965289e-10,
+        "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+        "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+      },
+      "-40.0": {
+        "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "closed": 0.9989,
+        "invade_mut": 0.9995,
+        "invade_wt": 0.917,
+        "inv_ratio": 1.09,
+        "null_occ": 1.49,
+        "raw_ratio": 22205.7,
+        "corrected_ratio": 14946.1,
+        "Kd_mut": 1.743669743965289e-10,
+        "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+        "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+      }
+    }
+  },
+  "screened": {
+    "NRAS_Q61K@-30": {
+      "floor": -30.0,
+      "driver": "NRAS_Q61K",
+      "design": {
+        "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "closed": 0.9877,
+        "invade_mut": 0.999,
+        "invade_wt": 0.9641,
+        "inv_ratio": 1.036,
+        "null_occ": 1.14,
+        "raw_ratio": 52490.3,
+        "corrected_ratio": 45882.5,
+        "Kd_mut": 1.477548340205606e-11,
+        "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+        "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+      },
+      "screen": {
+        "n_sites": 1425,
+        "n_kept": 25,
+        "n_tested": 25,
+        "n_opens_offtarget": 0,
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "own_gene_found": true,
+        "worst_offtarget_dG": -41.1,
+        "offtarget_openers": [],
+        "top_offtargets": [
+          {
+            "tx": "ENST00000368323.8|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000539040.6|RIT1",
+            "start": 94,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000368322.7|RIT1",
+            "start": 253,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000609492.1|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000651833.1|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          }
+        ]
+      },
+      "own_gene_found": true
+    },
+    "NRAS_Q61K@-35": {
+      "floor": -35.0,
+      "driver": "NRAS_Q61K",
+      "design": {
+        "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "closed": 0.9877,
+        "invade_mut": 0.999,
+        "invade_wt": 0.9641,
+        "inv_ratio": 1.036,
+        "null_occ": 1.14,
+        "raw_ratio": 52490.3,
+        "corrected_ratio": 45882.5,
+        "Kd_mut": 1.477548340205606e-11,
+        "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+        "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+      },
+      "screen": {
+        "n_sites": 1425,
+        "n_kept": 25,
+        "n_tested": 25,
+        "n_opens_offtarget": 0,
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "own_gene_found": true,
+        "worst_offtarget_dG": -41.1,
+        "offtarget_openers": [],
+        "top_offtargets": [
+          {
+            "tx": "ENST00000368323.8|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000539040.6|RIT1",
+            "start": 94,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000368322.7|RIT1",
+            "start": 253,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000609492.1|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000651833.1|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          }
+        ]
+      },
+      "own_gene_found": true
+    },
+    "NRAS_Q61K@-40": {
+      "floor": -40.0,
+      "driver": "NRAS_Q61K",
+      "design": {
+        "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "closed": 0.9877,
+        "invade_mut": 0.999,
+        "invade_wt": 0.9641,
+        "inv_ratio": 1.036,
+        "null_occ": 1.14,
+        "raw_ratio": 52490.3,
+        "corrected_ratio": 45882.5,
+        "Kd_mut": 1.477548340205606e-11,
+        "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+        "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+      },
+      "screen": {
+        "n_sites": 1425,
+        "n_kept": 25,
+        "n_tested": 25,
+        "n_opens_offtarget": 0,
+        "hairpin_dG": -62.2,
+        "on_target_dG": -70.5,
+        "own_gene_found": true,
+        "worst_offtarget_dG": -41.1,
+        "offtarget_openers": [],
+        "top_offtargets": [
+          {
+            "tx": "ENST00000368323.8|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000539040.6|RIT1",
+            "start": 94,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000368322.7|RIT1",
+            "start": 253,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000609492.1|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000651833.1|RIT1",
+            "start": 202,
+            "window": "CUGCCAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCGG",
+            "duplex_dG": -41.1,
+            "is_own_gene": false,
+            "invasion": 0.0
+          }
+        ]
+      },
+      "own_gene_found": true
+    },
+    "NRAS_Q61R@-30": {
+      "floor": -30.0,
+      "driver": "NRAS_Q61R",
+      "design": {
+        "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "closed": 0.9989,
+        "invade_mut": 0.9995,
+        "invade_wt": 0.917,
+        "inv_ratio": 1.09,
+        "null_occ": 1.49,
+        "raw_ratio": 22205.7,
+        "corrected_ratio": 14946.1,
+        "Kd_mut": 1.743669743965289e-10,
+        "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+        "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+      },
+      "screen": {
+        "n_sites": 860,
+        "n_kept": 135,
+        "n_tested": 40,
+        "n_opens_offtarget": 0,
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "own_gene_found": true,
+        "worst_offtarget_dG": -48.7,
+        "offtarget_openers": [],
+        "top_offtargets": [
+          {
+            "tx": "ENST00000368323.8|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000539040.6|RIT1",
+            "start": 98,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000368322.7|RIT1",
+            "start": 257,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000609492.1|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000651833.1|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          }
+        ]
+      },
+      "own_gene_found": true
+    },
+    "NRAS_Q61R@-35": {
+      "floor": -35.0,
+      "driver": "NRAS_Q61R",
+      "design": {
+        "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "closed": 0.9989,
+        "invade_mut": 0.9995,
+        "invade_wt": 0.917,
+        "inv_ratio": 1.09,
+        "null_occ": 1.49,
+        "raw_ratio": 22205.7,
+        "corrected_ratio": 14946.1,
+        "Kd_mut": 1.743669743965289e-10,
+        "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+        "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+      },
+      "screen": {
+        "n_sites": 860,
+        "n_kept": 135,
+        "n_tested": 40,
+        "n_opens_offtarget": 0,
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "own_gene_found": true,
+        "worst_offtarget_dG": -48.7,
+        "offtarget_openers": [],
+        "top_offtargets": [
+          {
+            "tx": "ENST00000368323.8|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000539040.6|RIT1",
+            "start": 98,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000368322.7|RIT1",
+            "start": 257,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000609492.1|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000651833.1|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          }
+        ]
+      },
+      "own_gene_found": true
+    },
+    "NRAS_Q61R@-40": {
+      "floor": -40.0,
+      "driver": "NRAS_Q61R",
+      "design": {
+        "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+        "toehold": 6,
+        "stem_mm": [],
+        "gene": "NRAS",
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "closed": 0.9989,
+        "invade_mut": 0.9995,
+        "invade_wt": 0.917,
+        "inv_ratio": 1.09,
+        "null_occ": 1.49,
+        "raw_ratio": 22205.7,
+        "corrected_ratio": 14946.1,
+        "Kd_mut": 1.743669743965289e-10,
+        "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+        "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+      },
+      "screen": {
+        "n_sites": 860,
+        "n_kept": 135,
+        "n_tested": 40,
+        "n_opens_offtarget": 0,
+        "hairpin_dG": -58.4,
+        "on_target_dG": -68.4,
+        "own_gene_found": true,
+        "worst_offtarget_dG": -48.7,
+        "offtarget_openers": [],
+        "top_offtargets": [
+          {
+            "tx": "ENST00000368323.8|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000539040.6|RIT1",
+            "start": 98,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000368322.7|RIT1",
+            "start": 257,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000609492.1|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          },
+          {
+            "tx": "ENST00000651833.1|RIT1",
+            "start": 206,
+            "window": "CAAUCUGGACAUUUUGGAUACAGCUGGACAGGCAGAGUUUACAGCCAUGCG",
+            "duplex_dG": -48.7,
+            "is_own_gene": false,
+            "invasion": 0.0
+          }
+        ]
+      },
+      "own_gene_found": true
+    }
+  },
+  "rescued": {
+    "NRAS_Q61K": {
+      "sensor": "UCUUCUUUUUCAGCUGUAUCCAGUAUGUCCAACAAACAGG",
+      "toehold": 6,
+      "stem_mm": [],
+      "gene": "NRAS",
+      "hairpin_dG": -62.2,
+      "on_target_dG": -70.5,
+      "closed": 0.9877,
+      "invade_mut": 0.999,
+      "invade_wt": 0.9641,
+      "inv_ratio": 1.036,
+      "null_occ": 1.14,
+      "raw_ratio": 52490.3,
+      "corrected_ratio": 45882.5,
+      "Kd_mut": 1.477548340205606e-11,
+      "mut_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGAAAAGAAGA",
+      "wt_window": "CCUGUUUGUUGGACAUACUGGAUACAGCUGGACAAGAAGA"
+    },
+    "NRAS_Q61R": {
+      "sensor": "ACUCUUCUCGUCCAGCUGUAUCCAGUAUGUCCAAC",
+      "toehold": 6,
+      "stem_mm": [],
+      "gene": "NRAS",
+      "hairpin_dG": -58.4,
+      "on_target_dG": -68.4,
+      "closed": 0.9989,
+      "invade_mut": 0.9995,
+      "invade_wt": 0.917,
+      "inv_ratio": 1.09,
+      "null_occ": 1.49,
+      "raw_ratio": 22205.7,
+      "corrected_ratio": 14946.1,
+      "Kd_mut": 1.743669743965289e-10,
+      "mut_window": "GUUGGACAUACUGGAUACAGCUGGACGAGAAGAGU",
+      "wt_window": "GUUGGACAUACUGGAUACAGCUGGACAAGAAGAGU"
+    }
+  },
+  "coverage": {
+    "RNA12 (R51/R52 baseline)": {
+      "n": 12,
+      "frac": 0.01101141924959217,
+      "n_covered": 162,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_H1047R",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 7,
+        "IDH": 2,
+        "TP53": 2,
+        "PI3K": 1
+      }
+    },
+    "R64 unified, UNSCREENED": {
+      "n": 15,
+      "frac": 0.02188689505165851,
+      "n_covered": 322,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 8,
+        "IDH": 2,
+        "TP53": 3,
+        "PI3K": 2
+      }
+    },
+    "R65 off-target-clean (drop 2)": {
+      "n": 13,
+      "frac": 0.020323545405111474,
+      "n_covered": 299,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 6,
+        "IDH": 2,
+        "TP53": 3,
+        "PI3K": 2
+      }
+    },
+    "R66 rescued + clean": {
+      "n": 15,
+      "frac": 0.02188689505165851,
+      "n_covered": 322,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 8,
+        "IDH": 2,
+        "PI3K": 2,
+        "TP53": 3
+      }
+    },
+    "ALL16 ceiling": {
+      "n": 16,
+      "frac": 0.027868406742794997,
+      "n_covered": 410,
+      "members": [
+        "BRAF_V600E",
+        "EGFR_L858R",
+        "IDH1_R132C",
+        "IDH1_R132H",
+        "KRAS_G12C",
+        "KRAS_G12D",
+        "KRAS_G12V",
+        "KRAS_G13D",
+        "NRAS_Q61K",
+        "NRAS_Q61R",
+        "PIK3CA_E545K",
+        "PIK3CA_H1047R",
+        "TP53_R175H",
+        "TP53_R248Q",
+        "TP53_R248W",
+        "TP53_R273H"
+      ],
+      "groups": {
+        "RTK_RAS_RAF": 8,
+        "IDH": 2,
+        "TP53": 4,
+        "PI3K": 2
+      }
+    }
+  },
+  "final_fraction": 0.02188689505165851,
+  "gap_closed_pct": 64.51612903225806,
+  "ceiling": [
+    "CDS only; UTRs and non-coding RNA still unscreened",
+    "12-nt seed scope as in R65",
+    "the floor is applied to the top 400 candidates by duplex ddG, not exhaustively",
+    "expression is not weighted"
+  ]
+}

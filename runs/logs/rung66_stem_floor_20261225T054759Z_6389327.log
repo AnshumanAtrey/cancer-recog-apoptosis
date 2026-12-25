@@ -1,0 +1,81 @@
+# cancer-recog-apoptosis — run log
+# step          : rung66_stem_floor
+# utc           : 20261225T054759Z
+# commit_short  : 6389327  (+uncommitted changes)
+# commit_full   : 63893275f1849b5b35268e9ae426779a4da8ed96
+# branch        : main
+# python        : 3.13.2
+# platform      : Windows-11-10.0.26300-SP0
+#================================================================
+
+$ C:\Python313\python.exe -u C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\scripts\102_stem_floor_rescue.py
+====================================================================================================
+RUNG-66 — the stem is the specificity element: put a floor under it, then re-screen
+====================================================================================================
+  R65 found 34 off-target openers in 2 sensors: NRAS_Q61K, NRAS_Q61R
+  both are 25 nt with a 15-nt toehold -> a 10-nt stem, the two weakest hairpins in the set
+
+  loading the transcriptome buffer ...
+  123845 transcripts, 148.8 Mnt
+
+----------------------------------------------------------------------------------------------------
+[C1] VALIDATE THE REFACTORED SCREEN — re-screen the ORIGINAL dirty designs
+----------------------------------------------------------------------------------------------------
+     driver            sites  kept  tested  OPENS  worst off-target
+     NRAS_Q61K           829   829      40     32            -31.90
+     NRAS_Q61R           201   201      40      2            -33.60
+     R65 reported {'NRAS_Q61K': 32, 'NRAS_Q61R': 2}; this pipeline gives {'NRAS_Q61K': 32, 'NRAS_Q61R': 2}  PASS
+
+----------------------------------------------------------------------------------------------------
+[2] SEARCH WITH A HAIRPIN FLOOR (toehold capped at 12 — 15 is what broke it)
+----------------------------------------------------------------------------------------------------
+     NRAS_Q61K: 4167 accessible candidates before the floor
+       floor  -30.0:  367 pass the floor -> best hairpin  -62.20  ratio  45882.5  Kd 1.48e-11  T=6 len=40
+       floor  -35.0:  337 pass the floor -> best hairpin  -62.20  ratio  45882.5  Kd 1.48e-11  T=6 len=40
+       floor  -40.0:  300 pass the floor -> best hairpin  -62.20  ratio  45882.5  Kd 1.48e-11  T=6 len=40
+     NRAS_Q61R: 3405 accessible candidates before the floor
+       floor  -30.0:  371 pass the floor -> best hairpin  -58.40  ratio  14946.1  Kd 1.74e-10  T=6 len=35
+       floor  -35.0:  308 pass the floor -> best hairpin  -58.40  ratio  14946.1  Kd 1.74e-10  T=6 len=35
+       floor  -40.0:  244 pass the floor -> best hairpin  -58.40  ratio  14946.1  Kd 1.74e-10  T=6 len=35
+
+----------------------------------------------------------------------------------------------------
+[3] RE-SCREEN EVERY RESCUED DESIGN AGAINST THE SAME 123,845 TRANSCRIPTS
+----------------------------------------------------------------------------------------------------
+     design                        sites  kept  tested  OPENS  worst off-target
+     NRAS_Q61K@-30      1425    25      25      0            -41.10
+     NRAS_Q61K@-35      1425    25      25      0            -41.10
+     NRAS_Q61K@-40      1425    25      25      0            -41.10
+     NRAS_Q61R@-30       860   135      40      0            -48.70
+     NRAS_Q61R@-35       860   135      40      0            -48.70
+     NRAS_Q61R@-40       860   135      40      0            -48.70
+
+----------------------------------------------------------------------------------------------------
+[4] P4 — does the off-target count fall as the floor rises?
+----------------------------------------------------------------------------------------------------
+     driver           floor  hairpin  openers     ratio         Kd  own gene
+     NRAS_Q61K        (R65)   -16.70       32         —          —       yes
+                      -30.0   -62.20        0   45882.5   1.48e-11       yes
+                      -35.0   -62.20        0   45882.5   1.48e-11       yes
+                      -40.0   -62.20        0   45882.5   1.48e-11       yes
+     NRAS_Q61R        (R65)   -22.20        2         —          —       yes
+                      -30.0   -58.40        0   14946.1   1.74e-10       yes
+                      -35.0   -58.40        0   14946.1   1.74e-10       yes
+                      -40.0   -58.40        0   14946.1   1.74e-10       yes
+
+----------------------------------------------------------------------------------------------------
+[5] COVERAGE WITH AN OFF-TARGET-CLEAN SET
+----------------------------------------------------------------------------------------------------
+     RNA12 (R51/R52 baseline)         n=12   162  0.0110  gap   0.0%   {'RTK_RAS_RAF': 7, 'IDH': 2, 'TP53': 2, 'PI3K': 1}
+     R64 unified, UNSCREENED          n=15   322  0.0219  gap  64.5%   {'RTK_RAS_RAF': 8, 'IDH': 2, 'TP53': 3, 'PI3K': 2}
+     R65 off-target-clean (drop 2)    n=13   299  0.0203  gap  55.2%   {'RTK_RAS_RAF': 6, 'IDH': 2, 'TP53': 3, 'PI3K': 2}
+     R66 rescued + clean              n=15   322  0.0219  gap  64.5%   {'RTK_RAS_RAF': 8, 'IDH': 2, 'PI3K': 2, 'TP53': 3}
+     ALL16 ceiling                    n=16   410  0.0279  gap 100.0%   {'RTK_RAS_RAF': 8, 'IDH': 2, 'TP53': 4, 'PI3K': 2}
+
+====================================================================================================
+  rescued: ['NRAS_Q61K', 'NRAS_Q61R']
+  FINAL off-target-screened set: 15 sensors -> 0.0219 (64.5% of the RNA-vs-nuclease gap)
+  every sensor in it has been screened against 123,845 human CDS transcripts
+
+  wrote C:\Users\DELL\Desktop\code\research\cancer-recog-apoptosis\runs\rung66_stem_floor\rung66_stem_floor.json
+====================================================================================================
+[exit 0]
